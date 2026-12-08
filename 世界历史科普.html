@@ -1,0 +1,2412 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="世界历史科普：用六大时代、一百多个关键时刻、文明摇篮地图和小测验，一页读懂人类从史前到今天的故事。">
+<meta name="theme-color" content="#f4eee2" id="theme-color">
+<title>世界历史漫游 · 一页读懂人类的故事</title>
+<script>try{var t=localStorage.getItem('wh-theme');document.documentElement.setAttribute('data-theme',t==='dark'||t==='light'?t:(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));}catch(e){}</script>
+
+<style>
+/* ============ 设计变量 ============ */
+:root{
+  color-scheme:light;
+  --bg:#f4eee2; --bg-2:#ece4d4; --panel:#fbf7ef; --panel-2:#f1e9da;
+  --ink:#1f1b16; --ink-2:#574e43; --ink-3:#8a7f70;
+  --line:#ddd2bf; --line-2:#cbbfa8;
+  --accent:#b23a26; --accent-ink:#9a2f1d; --gold:#b8892b;
+  --shadow:0 1px 2px rgba(50,35,15,.06), 0 14px 34px -18px rgba(50,35,15,.32);
+  --serif:"Times New Roman","Noto Serif SC","Source Han Serif SC","Songti SC","STZhongsong","SimSun",serif;
+  --sans:"PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --c-pre:#8a5a2b; --c-anc:#96680c; --c-mid:#47693f; --c-em:#245d86; --c-ind:#9d3838; --c-con:#584a99;
+  --land:#e2d7c1; --sea:#efe8da;
+  --radius:16px; --nav-h:60px;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#151310; --bg-2:#1a1714; --panel:#1f1b17; --panel-2:#282219;
+  --ink:#ece3d3; --ink-2:#b5a996; --ink-3:#877b6a;
+  --line:#332d26; --line-2:#4a4136;
+  --accent:#e2694e; --accent-ink:#f08f78; --gold:#d9a94a;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 18px 38px -20px rgba(0,0,0,.75);
+  --c-pre:#d49a5c; --c-anc:#dcb14f; --c-mid:#8cc07f; --c-em:#6fb1dc; --c-ind:#e47a7a; --c-con:#ab9bee;
+  --land:#2f2922; --sea:#1a1714;
+}
+
+/* ============ 基础 ============ */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:74px;-webkit-text-size-adjust:100%;overflow-x:clip;-webkit-tap-highlight-color:transparent;scrollbar-gutter:stable}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+:root[data-theme="dark"] body::before{mix-blend-mode:screen;opacity:.3}
+main,footer,.nav{position:relative;z-index:1}
+img,svg{max-width:100%}
+button{font-family:inherit}
+a{color:var(--accent-ink)}
+.container{max-width:1360px;margin:0 auto;padding:0 clamp(16px,4vw,40px);padding-left:max(clamp(16px,4vw,40px),env(safe-area-inset-left));padding-right:max(clamp(16px,4vw,40px),env(safe-area-inset-right))}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;top:-60px;left:16px;z-index:100;padding:10px 16px;border-radius:10px;background:var(--ink);color:var(--bg);text-decoration:none;transition:top .2s}
+.skip:focus{top:12px}
+::selection{background:var(--accent);color:#fff}
+
+/* ============ 按钮 ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;border:1px solid transparent;background:var(--ink);color:var(--bg);font:600 15px/1 var(--sans);text-decoration:none;cursor:pointer;transition:transform .18s,box-shadow .18s,background-color .18s,border-color .18s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn:active{transform:translateY(0)}
+.btn.accent{background:var(--accent);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-2)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn.sm{padding:9px 15px;font-size:14px}
+.icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink-2);display:grid;place-items:center;cursor:pointer;flex:none;transition:.2s}
+.icon-btn:hover{color:var(--ink);border-color:var(--line-2)}
+.icon-btn svg{width:18px;height:18px}
+:root[data-theme="light"] .icon-btn .i-moon,:root[data-theme="dark"] .icon-btn .i-sun{display:none}
+
+/* ============ 顶部导航 ============ */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:70}
+.nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:60;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
+  .nav{background:rgba(244,238,226,.8);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px)}
+  :root[data-theme="dark"] .nav{background:rgba(21,19,16,.78)}
+}
+.nav.scrolled{border-color:var(--line);box-shadow:0 8px 24px -18px rgba(0,0,0,.4)}
+.nav-inner{max-width:1400px;margin:0 auto;height:100%;padding:0 max(clamp(14px,3vw,32px),env(safe-area-inset-right)) 0 max(clamp(14px,3vw,32px),env(safe-area-inset-left));display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:17px;color:var(--ink);text-decoration:none;white-space:nowrap;letter-spacing:.04em}
+.brand i{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:var(--accent);color:#fff;font-style:normal;font-size:17px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.nav-links{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{padding:6px 11px;border-radius:999px;font-size:14px;color:var(--ink-2);text-decoration:none;white-space:nowrap;transition:background-color .2s,color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--ink);background:var(--panel-2)}
+@media (max-width:720px){
+  .brand span{display:none}
+  .nav-inner{gap:8px}
+  .nav-links{padding:0 14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
+  .nav-links a{padding:6px 9px;font-size:13px}
+}
+
+/* ============ 首屏 ============ */
+.hero{position:relative;padding:calc(var(--nav-h) + clamp(36px,7vh,84px)) 0 clamp(40px,7vh,80px);overflow:hidden;
+  background:radial-gradient(1100px 560px at 88% -8%,rgba(184,137,43,.16),transparent 62%),radial-gradient(900px 520px at -8% 108%,rgba(178,58,38,.13),transparent 60%)}
+.hero-bg{position:absolute;left:50%;bottom:-4%;width:min(1600px,124vw);transform:translateX(-50%);pointer-events:none;opacity:.55;
+  -webkit-mask-image:linear-gradient(180deg,transparent 2%,#000 70%);mask-image:linear-gradient(180deg,transparent 2%,#000 70%)}
+.hero-bg svg{display:block;width:100%;height:auto}
+.hero-bg path{fill:var(--line-2)}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(24px,5vw,72px);align-items:center;min-height:min(76vh,760px)}
+.eyebrow{margin:0;font:600 12.5px/1.4 var(--sans);letter-spacing:.22em;color:var(--accent-ink);text-transform:uppercase}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(38px,6.2vw,78px);line-height:1.14;letter-spacing:.01em;margin:16px 0 22px}
+.hl{color:var(--accent);position:relative;white-space:nowrap}
+/* 窄屏上标题折行时，别让“更”和“辽阔”被拆开 */
+.hero .nw{white-space:nowrap}
+.hl::after{content:"";position:absolute;left:2%;right:2%;bottom:.04em;height:.16em;background:var(--gold);opacity:.45;z-index:-1;border-radius:3px}
+.hero-lead{max-width:34em;margin:0 0 30px;font-size:clamp(16px,1.35vw,19px);color:var(--ink-2)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:clamp(18px,3vw,44px);margin:40px 0 0;padding:22px 0 0;border-top:1px solid var(--line)}
+.hero-stats .stat{min-width:0}
+.hero-stats .v{margin:0;font:700 clamp(24px,2.6vw,34px)/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.hero-stats .v small{font:600 14px/1 var(--sans);margin-left:3px;color:var(--ink-2)}
+.hero-stats .k{margin:6px 0 0;font-size:13px;color:var(--ink-3);white-space:nowrap}
+.sub-h{font-family:var(--serif);font-size:21px;font-weight:700;margin:0 0 14px}
+.ring-card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,2.4vw,30px);box-shadow:var(--shadow)}
+.ring{position:relative;width:min(360px,100%);margin:0 auto;aspect-ratio:1}
+.ring svg{display:block;width:100%;height:100%;transform:rotate(-90deg)}
+.ring svg circle{fill:none;stroke-width:20}
+.ring svg line{stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.ring-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
+.ring-center b{display:block;font-family:var(--serif);font-size:46px;line-height:1.1;font-weight:700}
+.ring-center span{font-size:14px;color:var(--ink-3)}
+.ring-cap{margin:18px 0 10px;text-align:center;font-size:14px;color:var(--ink-2)}
+.ring-legend{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13.5px}
+.ring-legend li{display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:center;color:var(--ink-2)}
+.ring-legend i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.ring-legend b{font-variant-numeric:tabular-nums;font-family:var(--serif);font-weight:700;color:var(--ink)}
+
+/* ============ 区块标题 ============ */
+.sec{padding:clamp(56px,9vw,108px) 0;border-top:1px solid var(--line)}
+.sec-alt{background:var(--bg-2)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 56px;align-items:end;margin-bottom:clamp(24px,4vw,44px)}
+.sec-no{margin:0;font:700 12.5px/1 var(--sans);letter-spacing:.22em;color:var(--accent-ink)}
+.sec-title{font-family:var(--serif);font-size:clamp(27px,3.6vw,44px);line-height:1.22;margin:12px 0 0;font-weight:700}
+.sec-desc{color:var(--ink-2);font-size:16px;margin:0;max-width:40em}
+@media (max-width:820px){.sec-head{grid-template-columns:1fr}}
+
+/* ============ 卡片 ============ */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.2vw,28px);box-shadow:var(--shadow)}
+.card h3{font-family:var(--serif);font-size:21px;margin:0 0 10px;line-height:1.35;font-weight:700}
+.card p{margin:0 0 10px;color:var(--ink-2);font-size:15px}
+.card ul{margin:0;padding-left:1.1em;color:var(--ink-2);font-size:15px}
+.card li{margin-bottom:8px;padding-left:4px}
+.card li::marker{color:var(--accent)}
+
+/* ============ 01 读懂年代 ============ */
+.lesson-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.lesson-grid>.card:nth-child(1){grid-column:span 5}
+.lesson-grid>.card:nth-child(2){grid-column:span 7}
+.lesson-grid>.card:nth-child(3){grid-column:span 7}
+.lesson-grid>.card:nth-child(4){grid-column:span 5}
+@media (max-width:900px){.lesson-grid>.card:nth-child(n){grid-column:span 12}}
+.bce-line{position:relative;display:flex;justify-content:space-between;align-items:flex-start;margin:20px 0 4px;padding-top:24px}
+.bce-line::before{content:"";position:absolute;left:0;right:0;top:19px;height:2px;background:var(--line-2)}
+.bce-line span{position:relative;padding-top:10px;font:600 14px/1 var(--serif);font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.bce-line span::before{content:"";position:absolute;left:50%;top:-5px;width:2px;height:12px;margin-left:-1px;background:var(--ink-3)}
+.bce-line span.b{color:var(--c-anc)}
+.bce-line .zero{margin-top:-22px;padding:0 4px;font:600 11px/1.5 var(--sans);color:var(--accent);white-space:nowrap}
+.bce-line .zero::before{top:20px;height:12px;margin-left:-1px;width:0;background:none;border-left:2px dashed var(--accent)}
+.bce-arr{display:flex;justify-content:space-between;margin:0;font-size:12.5px;color:var(--ink-3)}
+.conv{margin-top:14px;padding:14px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.conv-row{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.seg{display:inline-flex;padding:3px;border-radius:10px;background:var(--panel-2);border:1px solid var(--line)}
+.seg button{border:0;background:transparent;padding:8px 14px;border-radius:8px;font:600 14px/1 var(--sans);color:var(--ink-2);cursor:pointer;transition:.15s}
+.seg button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.conv-field{display:inline-flex;align-items:center;gap:6px;padding:0 12px;border-radius:10px;background:var(--panel);border:1px solid var(--line);font-weight:600;color:var(--ink-2)}
+.conv-field:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(178,58,38,.16)}
+.conv-field input{width:92px;border:0;background:transparent;padding:9px 0;font:600 16px var(--sans);color:var(--ink);outline:none;font-variant-numeric:tabular-nums}
+.conv-field input::-webkit-outer-spin-button,.conv-field input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.conv-field input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.conv-result{margin-top:14px}
+.conv-big{display:block;font-family:var(--serif);font-size:30px;font-weight:700;line-height:1.25}
+.conv-big em{font-style:normal;font-size:20px;margin-left:6px;color:var(--accent-ink)}
+.conv-big.err{font-family:var(--sans);font-size:16px;color:var(--c-ind)}
+.conv-meta{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px;font-size:14px;color:var(--ink-2)}
+.conv-meta b{color:var(--ink);font-weight:600}
+.cbar{position:relative;height:34px;margin-top:12px;border-radius:8px;border:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);align-items:end;font-size:11.5px;color:var(--ink-3);text-align:center;
+  background:linear-gradient(90deg,var(--panel) 0 33.333%,var(--panel-2) 33.333% 66.666%,var(--panel) 66.666%)}
+.cbar span{padding-bottom:3px}
+.cbar i{position:absolute;top:-10px;width:15px;height:15px;margin-left:-7.5px;border-radius:50% 50% 0 50%;transform:rotate(45deg);background:var(--accent);transition:left .35s cubic-bezier(.2,.8,.2,1)}
+.conv-eg{margin:12px 0 0;font-size:13px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.conv-eg button{padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink-2);font:500 12.5px/1 var(--sans);cursor:pointer;transition:.15s}
+.conv-eg button:hover{border-color:var(--accent);color:var(--accent-ink)}
+.cosmic{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px;font-size:14.5px}
+.cosmic li{display:grid;grid-template-columns:132px 1fr auto;gap:10px;align-items:baseline;border-bottom:1px dashed var(--line);padding-bottom:6px;color:var(--ink-2)}
+.cosmic b{font-family:var(--serif);color:var(--accent-ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cosmic em{font-style:normal;color:var(--ink-3);font-size:12.5px;white-space:nowrap}
+.card .note{margin:12px 0 0;font-size:13.5px;color:var(--ink-3)}
+
+/* ============ 02 时间线 ============ */
+.era-cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.era-card{text-align:left;padding:16px 16px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);cursor:pointer;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,opacity .2s;font:inherit;color:inherit}
+.era-card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c)}
+.era-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.era-card b{display:block;font-family:var(--serif);font-size:18px;color:var(--c)}
+.era-card small{display:block;font-size:12px;color:var(--ink-3);margin-top:2px;font-variant-numeric:tabular-nums}
+.era-card span{display:block;font-size:13px;color:var(--ink-2);line-height:1.5;margin-top:10px}
+.era-card i{display:block;font-style:normal;font-size:12px;color:var(--ink-3);margin-top:8px}
+@media (max-width:1100px){.era-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:620px){.era-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tl-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:start}
+.tl-main{min-width:0}
+.tl-toolbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:500 13px/1 var(--sans);padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink-2);cursor:pointer;transition:.18s}
+.chip:hover{border-color:var(--line-2);color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{position:relative;margin-left:auto}
+.search input{width:230px;max-width:64vw;padding:9px 34px 9px 36px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:14px var(--sans);outline:none;transition:.18s}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(178,58,38,.16)}
+.search input::placeholder{color:var(--ink-3)}
+.search>svg{position:absolute;left:12px;top:50%;width:15px;height:15px;transform:translateY(-50%);color:var(--ink-3);pointer-events:none}
+.search .clear{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:0;border-radius:50%;background:transparent;color:var(--ink-3);cursor:pointer;display:none;place-items:center;font-size:16px;line-height:1}
+.search .clear:hover{background:var(--panel-2);color:var(--ink)}
+.search .clear.show{display:grid}
+.tl-count{font-size:13.5px;color:var(--ink-3);margin:0 0 10px;min-height:1.5em;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.tl-count b{color:var(--ink-2);font-weight:600}
+body.locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
+.text-btn{border:0;background:none;padding:0;color:var(--accent-ink);font:600 13.5px/1.5 var(--sans);cursor:pointer;text-decoration:underline;text-decoration-color:rgba(178,58,38,.35);text-underline-offset:3px}
+.text-btn:hover{text-decoration-color:currentColor}
+.tl-wrap{position:relative;overflow-x:auto;overflow-y:hidden;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);cursor:grab;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent;touch-action:pan-x pan-y;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.tl-wrap.drag{cursor:grabbing}
+.tl-wrap.drag *{user-select:none}
+.tl-wrap::-webkit-scrollbar{height:8px}
+.tl-wrap::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:4px}
+/* 两端渐隐，提示时间线可以左右滑动（滚到头时对应一侧的渐隐消失） */
+.tl-shell{position:relative}
+.tl-shell::before,.tl-shell::after{content:"";position:absolute;top:1px;bottom:9px;width:36px;pointer-events:none;z-index:3;transition:opacity .3s}
+.tl-shell::before{left:1px;border-radius:var(--radius) 0 0 var(--radius);background:linear-gradient(90deg,var(--panel),transparent)}
+.tl-shell::after{right:1px;border-radius:0 var(--radius) var(--radius) 0;background:linear-gradient(270deg,var(--panel),transparent)}
+.tl-shell.at-start::before{opacity:0}
+.tl-shell.at-end::after{opacity:0}
+.tl-track{position:relative;height:var(--tl-h,340px);display:flex;width:max-content;min-width:100%}
+.era{position:relative;flex:0 0 auto;height:100%;--era-c:var(--c-anc)}
+.era[data-era="pre"]{--era-c:var(--c-pre)}
+.era[data-era="mid"]{--era-c:var(--c-mid)}
+.era[data-era="em"]{--era-c:var(--c-em)}
+.era[data-era="ind"]{--era-c:var(--c-ind)}
+.era[data-era="con"]{--era-c:var(--c-con)}
+.era+.era{box-shadow:-1px 0 0 var(--line)}
+.era-head{position:absolute;top:16px;left:18px;right:18px;display:flex;align-items:baseline;gap:10px;pointer-events:none;z-index:2}
+.era-head b{font-family:var(--serif);font-size:17px;color:var(--era-c);white-space:nowrap}
+.era-head span{font-size:12.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.axis{position:absolute;left:0;right:0;top:calc(var(--axis-y,190px) - 1.5px);height:3px;background:var(--line-2)}
+@supports (color:color-mix(in srgb,red,blue)){.axis{background:color-mix(in srgb,var(--era-c) 50%,var(--line))}}
+.ev{position:absolute;top:0;height:100%;width:0;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;--off:0px;--stem:7px}
+.ev .dot{position:absolute;left:0;top:var(--axis-y,190px);width:15px;height:15px;margin:-7.5px 0 0 -7.5px;border-radius:50%;background:var(--panel);border:3.5px solid var(--era-c);box-sizing:border-box;transition:transform .2s ease,background-color .2s ease}
+.ev .stem{position:absolute;left:-1px;width:2px;background:var(--era-c);opacity:.4;border-radius:2px;transition:opacity .2s}
+.ev.up .stem{bottom:calc(100% - var(--axis-y,190px) + 2px);height:var(--stem)}
+.ev.dn .stem{top:calc(var(--axis-y,190px) + 2px);height:var(--stem)}
+.ev .lb{position:absolute;left:0;transform:translateX(-50%);width:var(--lw,160px);padding:4px 6px;border-radius:10px;text-align:center;line-height:1.32;transition:background-color .2s ease,box-shadow .2s ease}
+.ev.up .lb{bottom:calc(100% - var(--axis-y,190px) + var(--off) + 9px)}
+.ev.dn .lb{top:calc(var(--axis-y,190px) + var(--off) + 9px)}
+.ev .yr{display:block;font-family:var(--serif);font-weight:700;font-size:14.5px;color:var(--era-c);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ev .tt{display:block;font-size:13px;color:var(--ink-2)}
+.ev:hover .dot,.ev:focus-visible .dot{transform:scale(1.35)}
+.ev:hover .lb,.ev:focus-visible .lb{background:var(--panel-2)}
+.ev:focus-visible{outline:none}
+.ev:focus-visible .lb{box-shadow:0 0 0 2px var(--era-c)}
+.ev.sel .dot{background:var(--era-c);transform:scale(1.45);box-shadow:0 0 0 5px rgba(150,104,12,.25)}
+.ev.sel .stem{opacity:.95}
+.ev.sel .lb{background:var(--era-c)}
+.ev.sel .yr,.ev.sel .tt{color:#fff}
+:root[data-theme="dark"] .ev.sel .yr,:root[data-theme="dark"] .ev.sel .tt{color:#15130f}
+.ev.dim{opacity:.14;pointer-events:none}
+.tl-progress{position:relative;height:8px;border-radius:4px;background:var(--line);margin-top:14px;cursor:pointer}
+.tl-progress::before{content:"";position:absolute;inset:-14px 0}
+.tl-progress i{position:absolute;top:0;height:100%;border-radius:4px;background:var(--ink-3);min-width:26px;transition:background-color .2s}
+.tl-progress:hover i{background:var(--ink-2)}
+.hint{margin:12px 0 0;font-size:13px;color:var(--ink-3)}
+.hint .sp{display:none}
+
+/* 详情面板：宽屏常驻右侧，窄屏为底部抽屉 */
+.tl-detail{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+@media (min-width:1100px){
+  .tl-layout{grid-template-columns:minmax(0,1fr) 440px}
+  .tl-detail{position:sticky;top:calc(var(--nav-h) + 16px);max-height:calc(100vh - var(--nav-h) - 32px);overflow:auto;scrollbar-width:thin}
+}
+@media (max-width:1099.98px){
+  /* 抽屉本身不滚动，由 .d-inner 在内部滚动，这样顶部拖动条和底部翻页按钮可以固定住 */
+  .tl-detail{position:fixed;left:0;right:0;bottom:0;z-index:82;max-height:88vh;max-height:88dvh;max-width:720px;margin:0 auto;overflow:hidden;display:flex;flex-direction:column;padding-top:12px;border-radius:22px 22px 0 0;transform:translateY(104%);visibility:hidden;transition:transform .34s cubic-bezier(.2,.8,.2,1),visibility .34s;box-shadow:0 -14px 44px -14px rgba(0,0,0,.5)}
+  .tl-detail::before{content:"";flex:none;width:44px;height:5px;margin:0 auto 2px;border-radius:3px;background:var(--line-2)}
+  .tl-detail.open{transform:none;visibility:visible;transition:transform .34s cubic-bezier(.2,.8,.2,1)}
+  .tl-detail.dragging{transition:none}
+  /* overscroll-behavior:none：内容滚到顶后继续下拉时，不让内容自己回弹，只让抽屉跟着手指下移 */
+  .tl-detail .d-inner{overflow:auto;min-height:0;-webkit-overflow-scrolling:touch;overscroll-behavior:none;scrollbar-width:thin}
+  .tl-detail .d-nav{position:sticky;bottom:0;z-index:3;margin:18px calc(var(--pad) * -1) calc(var(--pad) * -1);padding:12px var(--pad) calc(12px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line)}
+  .tl-detail .d-nav .btn{min-height:40px;min-width:80px}
+  .backdrop{position:fixed;inset:0;background:rgba(22,15,8,.55);z-index:81;opacity:0;pointer-events:none;transition:opacity .3s;-webkit-tap-highlight-color:transparent}
+  .backdrop.on{opacity:1;pointer-events:auto}
+  .d-close{display:grid!important}
+}
+.d-inner{--pad:clamp(20px,2.4vw,30px);padding:var(--pad)}
+.d-close{position:absolute;top:14px;right:14px;display:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink-2);cursor:pointer;place-items:center;font-size:18px;line-height:1;z-index:2}
+.d-close:hover{color:var(--ink);border-color:var(--line-2)}
+.era-tag{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;letter-spacing:.04em;color:var(--era-c,var(--ink-3))}
+.era-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--era-c,var(--ink-3))}
+.d-date{font-family:var(--serif);font-size:28px;font-weight:700;line-height:1.25;margin:8px 0 0;font-variant-numeric:tabular-nums;color:var(--ink)}
+.d-place{display:block;font-size:13px;color:var(--ink-3)}
+.d-title{font-family:var(--serif);font-size:25px;line-height:1.3;margin:6px 0 14px;font-weight:700}
+.d-lead{font-size:16px;color:var(--ink);font-weight:500;margin:0 0 16px;padding-left:12px;border-left:3px solid var(--era-c,var(--accent))}
+.d-body p{margin:0 0 12px;color:var(--ink-2);font-size:15px}
+.d-body p:last-child{margin-bottom:0}
+.d-why{margin:18px 0 0;padding:14px 16px;border-radius:12px;background:var(--panel-2)}
+.d-why b{display:block;font-size:12.5px;color:var(--accent-ink);margin-bottom:4px;letter-spacing:.1em}
+.d-why p{margin:0;font-size:14.5px;color:var(--ink)}
+.d-rel h4{font-size:12.5px;color:var(--ink-3);margin:20px 0 8px;font-weight:600;letter-spacing:.1em}
+.d-rel ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.d-rel button{width:100%;text-align:left;display:flex;gap:10px;align-items:baseline;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:14px/1.45 var(--sans);cursor:pointer;transition:.18s}
+.d-rel button:hover{border-color:var(--line-2);background:var(--bg)}
+.d-rel button.cur{border-color:var(--line-2);opacity:.6;cursor:default}
+.d-rel b{font-family:var(--serif);font-weight:700;color:var(--ink-3);white-space:nowrap;min-width:76px;font-variant-numeric:tabular-nums}
+.d-rel .rc{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--rc);margin-right:6px;flex:none;align-self:center}
+.d-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+.d-nav span{font-size:12.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.d-empty{text-align:center;padding:clamp(28px,4vw,48px) 24px}
+.d-empty .seal{width:58px;height:58px;margin:0 auto 14px;border-radius:14px;display:grid;place-items:center;background:var(--panel-2);color:var(--accent);font-family:var(--serif);font-size:28px;font-weight:700}
+.d-empty h3{font-family:var(--serif);font-size:21px;margin:0 0 8px}
+.d-empty p{margin:0 auto 18px;color:var(--ink-2);font-size:14.5px;max-width:26em}
+
+/* ============ 03 同时代的人 ============ */
+.peer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.peer h3{font-size:19px}
+.peer-bars{display:grid;gap:9px;margin:16px 0 16px}
+.person{display:grid;grid-template-columns:92px 1fr 92px;align-items:center;gap:10px;font-size:14px}
+.person b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.person em{font-style:normal;color:var(--ink-3);font-size:12.5px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ptrack{position:relative;height:12px;border-radius:6px;background:var(--bg-2)}
+.pbar{position:absolute;top:0;height:100%;border-radius:6px;background:var(--accent);opacity:.9;min-width:8px}
+.pbar.alt{background:var(--em,#245d86)}
+:root[data-theme="dark"] .pbar.alt{--em:#6fb1dc}
+.peer-note{margin:0;font-size:14px!important;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:12px}
+@media (max-width:1000px){.peer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.peer-grid{grid-template-columns:1fr}}
+
+/* ============ 04 文明地图 ============ */
+.map-grid{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(300px,1fr);gap:20px;align-items:stretch}
+.map-stage{min-width:0}
+.layer-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tab{display:inline-flex;align-items:center;gap:8px;font:600 14px/1 var(--sans);padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink-2);cursor:pointer;transition:.18s}
+.tab i{width:9px;height:9px;border-radius:50%;background:var(--tc,var(--ink-3))}
+.tab:hover{border-color:var(--line-2);color:var(--ink)}
+.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.map-scroll{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--line);background:var(--sea);box-shadow:var(--shadow);scrollbar-width:thin;scrollbar-color:var(--line-2) transparent;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+/* 窄屏下地图比屏幕宽：两侧做渐隐提示，并在 .at-start / .at-end 时收起对应一侧 */
+.map-shell{position:relative;margin-bottom:12px}
+.map-shell::before,.map-shell::after{content:"";position:absolute;top:1px;bottom:1px;width:34px;pointer-events:none;z-index:3;opacity:0;transition:opacity .3s}
+.map-shell::before{left:1px;border-radius:var(--radius) 0 0 var(--radius);background:linear-gradient(90deg,var(--sea),transparent)}
+.map-shell::after{right:1px;border-radius:0 var(--radius) var(--radius) 0;background:linear-gradient(270deg,var(--sea),transparent)}
+.map-shell.scrollable::before,.map-shell.scrollable::after{opacity:1}
+.map-shell.at-start::before,.map-shell.at-end::after{opacity:0}
+.mk-chips[hidden],.map-hint[hidden]{display:none}
+.map-hint{display:block;color:var(--ink-2)}
+.map-box{position:relative;min-width:720px}
+.map-box svg{display:block;width:100%;height:auto}
+.land{fill:var(--land);stroke:var(--line-2);stroke-width:.6;stroke-linejoin:round}
+.grat{fill:none;stroke:var(--line-2);stroke-width:.5;stroke-dasharray:1 5;opacity:.7}
+.route{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:4 7;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-11}}
+.mk{position:absolute;left:0;top:0;width:0;height:0;padding:0;border:0;background:none;cursor:pointer;color:var(--ink)}
+.mk i{position:absolute;left:0;top:0;width:17px;height:17px;margin:-8.5px 0 0 -8.5px;border-radius:50%;background:var(--mc,var(--accent));border:2.5px solid var(--panel);box-shadow:0 1px 4px rgba(0,0,0,.35);transition:transform .2s}
+.mk i::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1.5px solid var(--mc,var(--accent));opacity:0;animation:pulse 2.8s ease-out infinite;animation-play-state:paused}
+.in .mk i::after{animation-play-state:running}
+@keyframes pulse{0%{transform:scale(.45);opacity:.9}70%,100%{transform:scale(1.2);opacity:0}}
+.mk span{position:absolute;white-space:nowrap;padding:5px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line);box-shadow:0 6px 14px -8px rgba(0,0,0,.5);font:600 13px/1.2 var(--sans);color:var(--ink);transition:border-color .2s,color .2s}
+.mk.r span{left:15px;top:0;transform:translateY(-50%)}
+.mk.l span{right:15px;top:0;transform:translateY(-50%)}
+.mk.t span{bottom:15px;left:0;transform:translateX(-50%)}
+.mk.b span{top:15px;left:0;transform:translateX(-50%)}
+.mk:hover i,.mk.on i{transform:scale(1.3)}
+.mk:hover span,.mk.on span{border-color:var(--mc,var(--accent));color:var(--accent-ink)}
+.mk:focus-visible{outline:none}
+.mk:focus-visible span{box-shadow:0 0 0 3px rgba(178,58,38,.35)}
+.map-cap{margin:12px 0 0;font-size:13px;color:var(--ink-3)}
+.map-card{display:flex;flex-direction:column}
+.mc-kicker{margin:0 0 6px;font-size:12.5px;font-weight:600;letter-spacing:.16em;color:var(--accent-ink)}
+.map-card h3{font-size:23px;margin-bottom:4px}
+.mc-sub{display:block;font-size:13.5px;color:var(--ink-3);margin-bottom:12px}
+.map-card p{font-size:15px}
+.map-card ul{font-size:14.5px}
+@media (min-width:961px){.map-box{min-width:0}}
+@media (max-width:960px){.map-grid{grid-template-columns:1fr}}
+
+/* ============ 05 概念速查 ============ */
+.term-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:14px}
+.term{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px 20px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.term::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c,var(--line-2))}
+.term:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.term h3{font-family:var(--serif);font-size:18px;margin:0 0 6px;font-weight:700}
+.term p{margin:0;font-size:14px;line-height:1.7;color:var(--ink-2)}
+.term small{display:block;margin-top:10px;font-size:12.5px;color:var(--ink-3)}
+
+/* ============ 06 破除迷思 ============ */
+.myths{display:grid;gap:12px;max-width:980px}
+.myth{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:box-shadow .2s}
+.myth:hover{box-shadow:var(--shadow)}
+.myth summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:16px 20px;font-weight:600;font-size:16.5px}
+.myth summary::-webkit-details-marker{display:none}
+.myth summary::marker{content:""}
+.myth .x{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(157,56,56,.14);color:var(--c-ind);font-weight:700;font-family:var(--serif);font-size:15px}
+.myth .chev{color:var(--ink-3);transition:transform .25s;display:grid}
+.myth[open] .chev{transform:rotate(90deg)}
+.myth .body{padding:0 22px 20px 66px;color:var(--ink-2);font-size:15px}
+.myth .body p{margin:0 0 8px}
+.myth .body b{color:var(--ink)}
+.myth .truth{color:var(--c-mid);font-weight:700}
+@media (max-width:560px){.myth summary{padding:14px 14px;font-size:15.5px}.myth .body{padding:0 16px 16px 16px}}
+
+/* ============ 07 名著导读 ============ */
+.work-tools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:20px}
+.work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.work{display:flex;flex-direction:column;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;--era-c:var(--c);transition:transform .2s,box-shadow .2s}
+.work::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c)}
+.work:hover{transform:translateY(-3px)}
+.work[hidden]{display:none}
+.work-h{padding:20px 20px 0}
+.work-meta{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;font-size:12.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.work h3{font-family:var(--serif);font-size:23px;line-height:1.3;margin:8px 0 2px;font-weight:700}
+.work .orig{display:block;font-size:13px;color:var(--ink-3);font-style:italic;font-family:var(--serif)}
+.work .au{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.quote{position:relative;margin:16px 20px 0;padding:14px 16px 12px 44px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.quote::before{content:"“";position:absolute;left:10px;top:-10px;font-family:var(--serif);font-size:62px;line-height:1;color:var(--c);pointer-events:none}
+.quote p{margin:0;font-family:var(--serif);font-size:17.5px;line-height:1.8;color:var(--ink)}
+.quote .o{display:block;margin-top:8px;font:italic 14px/1.55 Georgia,"Times New Roman",serif;color:var(--ink-3)}
+.quote cite{display:block;margin-top:10px;font-style:normal;font-size:12.5px;line-height:1.5;color:var(--ink-3)}
+.work .s{margin:14px 20px 0;font-size:14.5px;line-height:1.7;color:var(--ink-2)}
+.work details{margin:12px 20px 0;border-top:1px dashed var(--line)}
+.work summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0 3px;font:600 14px/1.4 var(--sans);color:var(--ink)}
+.work summary::-webkit-details-marker{display:none}
+.work summary .chev{color:var(--ink-3);transition:transform .25s;display:grid}
+.work details[open] .chev{transform:rotate(90deg)}
+.work .d{padding:8px 0 4px}
+.work .d p{margin:0 0 10px;font-size:14px;line-height:1.75;color:var(--ink-2)}
+.work-f{margin-top:auto;padding:8px 20px 16px}
+.work-f .text-btn{color:var(--ink-2);text-decoration:none;cursor:pointer}
+.work-f .text-btn:hover{color:var(--accent-ink);text-decoration:underline}
+.work-note{margin:20px 0 0;font-size:13px;line-height:1.6;color:var(--ink-3)}
+@media (max-width:1100px){.work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:680px){.work-grid{grid-template-columns:1fr}}
+
+/* ============ 07 小测验 ============ */
+.quiz{max-width:800px;margin:0 auto}
+.q-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13.5px;color:var(--ink-3)}
+.q-top b{color:var(--ink);font-variant-numeric:tabular-nums}
+.q-dots{display:flex;gap:6px;flex-wrap:wrap}
+.q-dots i{width:9px;height:9px;border-radius:50%;background:var(--line);transition:.2s}
+.q-dots i.ok{background:var(--c-mid)}
+.q-dots i.no{background:var(--c-ind)}
+.q-dots i.cur{background:var(--ink);transform:scale(1.3)}
+.q-text{font-family:var(--serif);font-size:clamp(19px,2.2vw,23px);line-height:1.5;margin:20px 0 18px;font-weight:700;min-height:2.6em}
+.q-opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);cursor:pointer;transition:transform .16s,border-color .16s,background-color .16s}
+.opt:hover:not(:disabled){border-color:var(--line-2);transform:translateY(-1px)}
+.opt kbd{flex:none;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:var(--panel-2);font:600 13px/1 var(--sans);color:var(--ink-2)}
+.opt.ok{border-color:var(--c-mid);background:rgba(71,105,63,.12)}
+.opt.ok kbd{background:var(--c-mid);color:#fff}
+.opt.no{border-color:var(--c-ind);background:rgba(157,56,56,.1)}
+.opt.no kbd{background:var(--c-ind);color:#fff}
+.opt:disabled{cursor:default}
+.q-fb{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--panel-2);font-size:14.5px;color:var(--ink-2)}
+.q-fb b{color:var(--ink)}
+.q-next{margin-top:16px;display:flex;justify-content:flex-end}
+.q-result{text-align:center;padding:8px 0 4px}
+.q-score{font-family:var(--serif);font-size:72px;font-weight:700;line-height:1;color:var(--accent)}
+.q-score small{font-size:28px;color:var(--ink-3)}
+.q-result h3{font-family:var(--serif);font-size:26px;margin:10px 0 8px}
+.q-result p{margin:0 auto 20px;max-width:30em;color:var(--ink-2);font-size:15px}
+.q-wrong{text-align:left;margin:0 0 20px;padding:14px 16px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:14.5px;color:var(--ink-2)}
+.q-wrong p{margin:0 0 10px;text-align:left;max-width:none}
+.q-wrong li{margin-bottom:6px}
+
+/* ============ 08 继续深入 ============ */
+.learn-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:22px;align-items:start}
+.book-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.book{padding:18px;position:relative;overflow:hidden}
+.book::after{content:"";position:absolute;right:-30px;top:-30px;width:76px;height:76px;border-radius:50%;background:var(--bg-2);z-index:0}
+.book h3{font-size:16.5px;margin-bottom:2px;position:relative}
+.book .au{display:block;font-size:13px;color:var(--ink-3);margin-bottom:10px}
+.book p{font-size:14px;margin:0}
+.tips{list-style:none;counter-reset:tip;padding:0;margin:0;display:grid;gap:14px}
+.tips li{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start;font-size:14.5px;color:var(--ink-2);line-height:1.65}
+.tips li::before{counter-increment:tip;content:counter(tip,decimal-leading-zero);font-family:var(--serif);font-size:22px;font-weight:700;line-height:1.2;color:var(--accent)}
+.tips b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:2px}
+@media (max-width:1180px){.book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.learn-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.book-grid{grid-template-columns:1fr}}
+
+/* ============ 页脚 ============ */
+.footer{border-top:1px solid var(--line);padding:40px 0 calc(56px + env(safe-area-inset-bottom));background:var(--bg-2);color:var(--ink-3);font-size:13.5px}
+.footer-inner{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:flex-start}
+.footer b{display:block;font-family:var(--serif);font-size:18px;color:var(--ink);margin-bottom:6px}
+.footer p{margin:0;max-width:46em}
+.footer a{color:var(--ink-2)}
+
+/* ============ 响应式 ============ */
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr;min-height:0}
+  .ring{width:min(300px,100%)}
+  .ring-center b{font-size:38px}
+}
+@media (max-width:720px){
+  body::before{display:none} /* 纹理叠加层在手机上关闭，保证滚动流畅 */
+  .hero{padding-top:calc(var(--nav-h) + 26px);padding-bottom:36px}
+  .hero-bg{opacity:.4}
+  .hero-lead{font-size:16px;margin-bottom:22px}
+  .hero-cta{gap:10px}
+  .hero-cta .btn{flex:1 1 auto;justify-content:center;padding:13px 14px;font-size:14.5px;white-space:nowrap}
+  /* 筛选标签改为单行横滑，省出纵向空间 */
+  .chips{flex-wrap:nowrap;overflow-x:auto;max-width:calc(100% + 32px);margin:0 -16px;padding:2px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
+  .chips::-webkit-scrollbar{display:none}
+  .chips .chip{flex:none}
+  .search input{font-size:16px;padding:11px 36px} /* 不小于 16px，避免 iPhone 聚焦时自动放大页面 */
+  .tl-count{font-size:14px}
+  .hint .pc{display:none}
+  .hint .sp{display:inline}
+  .tl-progress{height:10px}
+  .work-h{padding:18px 18px 0}
+  .quote{margin:14px 18px 0}
+  .work .s{margin:12px 18px 0}
+  .work details{margin:10px 18px 0}
+  .work-f{padding:8px 18px 14px}
+}
+@media (max-width:680px){.work-grid{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .d-date{font-size:26px}
+  .d-title{font-size:23px}
+}
+@media (max-width:620px){
+  .hero h1{font-size:clamp(34px,9.6vw,46px);margin:12px 0 16px}
+  .hero-stats{grid-template-columns:repeat(2,auto);gap:18px 28px;margin-top:28px;padding-top:18px}
+  .ring-card{border-radius:20px;padding:18px 16px}
+  .sec{padding:48px 0}
+  .era-card{padding:14px 14px 12px}
+  .era-card span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .person{grid-template-columns:80px 1fr 84px;gap:8px;font-size:13px}
+  .person em{font-size:12px}
+  .search{margin-left:0;width:100%}
+  .search input{width:100%;max-width:none}
+  .d-date{padding-right:40px}
+}
+@media (max-width:480px){
+  /* “时间感”列表改为两行：第一行是时间和距今，第二行是事件 */
+  .cosmic li{grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:0 10px}
+  .cosmic li b{grid-column:1;grid-row:1}
+  .cosmic li em{grid-column:2;grid-row:1}
+  .cosmic li span{grid-column:1 / -1;grid-row:2;padding-bottom:6px}
+  .q-score{font-size:60px}
+}
+
+/* ============ 触屏设备：加大点按面积，去掉点击后残留的悬停位移 ============ */
+@media (hover:none){
+  .work:hover,.term:hover,.era-card:hover,.opt:hover:not(:disabled){transform:none}
+}
+@media (hover:none),(max-width:720px){
+  .chip,.tab{display:inline-flex;align-items:center;min-height:36px}
+  .icon-btn{width:40px;height:40px}
+  .nav-links a{padding:8px 10px}
+  .conv-eg button{padding:8px 12px}
+  .ev .lb::before{content:"";position:absolute;inset:-10px -4px}
+  .mk i{width:22px;height:22px;margin:-11px 0 0 -11px}
+  .mk span{padding:7px 12px;font-size:13.5px}
+  .mk.r span{left:18px}.mk.l span{right:18px}.mk.t span{bottom:18px}.mk.b span{top:18px}
+  .text-btn{padding:4px 0}
+  .work summary{padding:14px 0 6px}
+  .d-close{width:42px;height:42px}
+}
+
+/* ============ 进场动画 ============ */
+.js .reveal{opacity:0;transform:translateY(20px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.d1{transition-delay:.08s}.js .reveal.d2{transition-delay:.16s}.js .reveal.d3{transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .route,.mk i::after{animation:none!important}
+  .cbar i,.btn,.era-card,.term{transition:none}
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#timeline">跳到时间线</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="世界历史漫游，回到顶部"><i>史</i><span>世界历史漫游</span></a>
+    <nav class="nav-links" id="nav-links" aria-label="页面导航">
+      <a href="#time">读懂年代</a>
+      <a href="#timeline">时间长河</a>
+      <a href="#peers">同时代的人</a>
+      <a href="#map">文明地图</a>
+      <a href="#terms">概念速查</a>
+      <a href="#myths">破除迷思</a>
+      <a href="#works">名著导读</a>
+      <a href="#quiz">自测</a>
+      <a href="#learn">继续深入</a>
+    </nav>
+    <button class="icon-btn" id="theme-btn" type="button" aria-label="切换深色或浅色主题" title="切换主题">
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 首屏 -->
+  <section class="hero" id="hero">
+    <div class="hero-bg" id="hero-bg" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">World History · 通俗科普指南</p>
+        <h1>世界历史，<br>比你想象的<span class="nw">更<span class="hl">辽阔</span></span></h1>
+        <p class="hero-lead">从非洲草原上的一簇篝火，到你正读到的这一行字。我们把人类三百多万年的旅程，整理成六个时代、一百多个关键时刻——不需要任何基础，从这里开始。</p>
+        <div class="hero-cta">
+          <a class="btn accent" href="#timeline">开始漫游时间线</a>
+          <a class="btn ghost" href="#quiz">测测你的历史段位</a>
+        </div>
+        <div class="hero-stats" id="hero-stats">
+          <div class="stat"><p class="v"><b data-count="6">0</b><small>大时代</small></p><p class="k">从史前到今天</p></div>
+          <div class="stat"><p class="v"><b data-count="0" id="stat-ev">0</b><small>个关键时刻</small></p><p class="k">每一个都可点开细读</p></div>
+          <div class="stat"><p class="v"><b data-count="6">0</b><small>座文明摇篮</small></p><p class="k">独立起源，各自精彩</p></div>
+          <div class="stat"><p class="v"><b data-count="10">0</b><small>道小测验</small></p><p class="k">每道题都有讲解</p></div>
+        </div>
+      </div>
+      <div class="ring-card">
+        <div class="ring">
+          <svg viewBox="0 0 320 320" id="ring-svg" role="img" aria-label="把有文字以来的历史压缩成一小时的环形图"></svg>
+          <div class="ring-center"><b>1 小时</b><span>= 5225 年</span></div>
+        </div>
+        <p class="ring-cap">如果把有文字以来的历史压缩成 1 小时：</p>
+        <ul class="ring-legend" id="ring-legend"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 读懂年代 -->
+  <section class="sec" id="time">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div><p class="sec-no">01 · 先学会读时间</p><h2 class="sec-title">读懂年代，才读得懂历史</h2></div>
+        <p class="sec-desc">公元前、世纪、年代……这些词常常让人犯晕。花两分钟弄清它们，后面的路会好走很多。</p>
+      </div>
+      <div class="lesson-grid">
+        <article class="card reveal">
+          <h3>公元与公元前</h3>
+          <p>“公元”以耶稣诞生之年为纪年起点。之前的时间叫“公元前”，<b>数字越大，年代越早</b>：公元前221年比公元前2210年晚近两千年。</p>
+          <div class="bce-line" aria-hidden="true"><span class="b">前3</span><span class="b">前2</span><span class="b">前1</span><span class="zero">没有0年</span><span>1</span><span>2</span><span>3</span></div>
+          <p class="bce-arr"><span>← 越往前越早</span><span>时间流向 →</span></p>
+          <p class="note">公元前1年之后直接就是公元1年，中间没有“公元0年”。所以计算跨越公元前后之间的年数时，要记得减去 1 年。</p>
+        </article>
+        <article class="card reveal d1">
+          <h3>世纪与年代</h3>
+          <p>每 100 年为一个世纪，每 10 年为一个年代。公元后的年份，去掉后两位再加 1 就是世纪数：1914 → 19 + 1 = <b>20 世纪</b>。公元前则要倒着数：公元前221年已经是<b>公元前3世纪末期</b>。用下面的工具换算一下：</p>
+          <div class="conv">
+            <div class="conv-row">
+              <div class="seg" id="conv-era" role="group" aria-label="选择公元前或公元">
+                <button type="button" class="on" data-sign="-1">公元前</button><button type="button" data-sign="1">公元</button>
+              </div>
+              <label class="conv-field"><input id="conv-in" type="number" inputmode="numeric" min="1" max="9999" step="1" value="221" aria-label="输入年份"><span>年</span></label>
+            </div>
+            <div class="conv-result" id="conv-out" aria-live="polite"></div>
+            <p class="conv-eg"><span>试一试：</span><button type="button" data-y="-221">前221年</button><button type="button" data-y="-476">前476年</button><button type="button" data-y="1453">1453年</button><button type="button" data-y="1949">1949年</button><button type="button" data-y="2005">2005年</button></p>
+          </div>
+        </article>
+        <article class="card reveal">
+          <h3>培养“时间感”</h3>
+          <p>如果把地球约 46 亿年的历史压缩成一年，会是这样的：</p>
+          <ol class="cosmic">
+            <li><b>1月1日</b><span>地球形成</span><em>约46亿年前</em></li>
+            <li><b>3月</b><span>最早的生命出现</span><em>约37亿年前</em></li>
+            <li><b>12月26日</b><span>恐龙灭绝</span><em>6600万年前</em></li>
+            <li><b>12月31日 23:26</b><span>智人出现</span><em>约30万年前</em></li>
+            <li><b>12月31日 23:58:51</b><span>农业发明</span><em>约1万年前</em></li>
+            <li><b>12月31日 23:59:24</b><span>最早的文字</span><em>约5200年前</em></li>
+            <li><b>12月31日 23:59:56</b><span>哥伦布到达美洲</span><em>1492年</em></li>
+          </ol>
+          <p class="note">有文字的历史，只是这一年的最后半分钟。</p>
+        </article>
+        <article class="card reveal d1">
+          <h3>历史学家如何分期</h3>
+          <p>为了方便叙述，历史学家把漫长的时间切成几段。但<b>分期是工具，不是事实</b>，不同地区、不同学者的划法各不相同：</p>
+          <ul>
+            <li><b>考古学</b>按材料分：石器时代、青铜时代、铁器时代。各地进入青铜时代的时间相差两三千年。</li>
+            <li><b>欧洲传统</b>：古代（到 476 年）→ 中世纪 → 近代 → 现代。</li>
+            <li><b>中国传统</b>：按朝代划分——夏、商、周、秦、汉……</li>
+          </ul>
+          <p class="note">本页采用“六段法”，以约 1450 年（印刷术与君士坦丁堡陷落前后）作为中世纪与近代早期的分界。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 时间长河 -->
+  <section class="sec sec-alt" id="timeline">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div><p class="sec-no">02 · 时间长河</p><h2 class="sec-title"><span id="ev-count">114</span> 个关键时刻，一条长河</h2></div>
+        <p class="sec-desc">按时间顺序横向展开，颜色代表时代。点击任意事件，会展开它的故事，以及同一时期世界其他地方正在发生的事。</p>
+      </div>
+      <div class="era-cards reveal" id="era-cards"></div>
+      <div class="tl-layout">
+        <div class="tl-main reveal">
+          <div class="tl-toolbar">
+            <div class="chips" id="region-chips" role="group" aria-label="按地区筛选"></div>
+            <div class="search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <input id="tl-search" type="search" placeholder="搜索事件、人物或地点" aria-label="搜索事件" autocomplete="off">
+              <button class="clear" id="search-clear" type="button" aria-label="清除搜索">×</button>
+            </div>
+          </div>
+          <p class="tl-count" id="tl-count"></p>
+          <div class="tl-shell" id="tl-shell"><div class="tl-wrap" id="tl-wrap" tabindex="-1"><div class="tl-track" id="tl-track"></div></div></div>
+          <div class="tl-progress" id="tl-progress" aria-hidden="true"><i></i></div>
+          <p class="hint"><span class="pc">左右拖动或滚动查看 · 点击事件阅读详情 · 阅读时可用键盘 ← → 切换事件。</span><span class="sp">左右滑动查看 · 点按事件阅读详情。</span>为避免文字重叠，事件位置经过微调，并非严格等比例；史前时代使用对数刻度。</p>
+        </div>
+        <aside class="tl-detail" id="detail" role="dialog" aria-label="事件详情"></aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 同时代的人 -->
+  <section class="sec" id="peers">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div><p class="sec-no">03 · 换个角度看</p><h2 class="sec-title">原来，他们是同时代的人</h2></div>
+        <p class="sec-desc">我们习惯把中国史和世界史分开来学，于是常常忘了：孔子在世时佛陀正在说法，牛顿与康熙几乎同龄。把几条时间线叠在一起，历史会突然变得立体。</p>
+      </div>
+      <div class="peer-grid" id="peer-grid"></div>
+    </div>
+  </section>
+
+  <!-- 04 文明地图 -->
+  <section class="sec sec-alt" id="map">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div><p class="sec-no">04 · 文明地图</p><h2 class="sec-title">文明在哪里诞生，人类如何走遍世界</h2></div>
+        <p class="sec-desc">在地图上切换三个图层：六座文明的摇篮、智人走出非洲的路线，以及把地球连成一体的航海路线。点击地图上的标记查看详情。</p>
+      </div>
+      <div class="map-grid reveal">
+        <div class="map-stage">
+          <div class="layer-tabs" id="layer-tabs" role="tablist" aria-label="地图图层"></div>
+          <div class="map-shell" id="map-shell">
+            <div class="map-scroll">
+              <div class="map-box" id="map-box">
+                <svg id="map-svg" viewBox="0 0 1000 402.78" role="img" aria-label="世界地图"></svg>
+              </div>
+            </div>
+          </div>
+          <div class="chips mk-chips" id="mk-chips" role="group" aria-label="地图上的地点" hidden></div>
+          <p class="map-cap"><span id="map-cap"></span> <span class="map-hint" id="map-hint" hidden>地图比屏幕宽，可以左右滑动；也可以点上面的地名，直接跳到那个地点。</span></p>
+        </div>
+        <aside class="card map-card" id="map-card" aria-live="polite"></aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 概念速查 -->
+  <section class="sec" id="terms">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div><p class="sec-no">05 · 概念速查</p><h2 class="sec-title"><span id="term-count">18</span> 个绕不开的历史概念</h2></div>
+        <p class="sec-desc">读到不懂的词就回来查一查。左侧色条表示它主要所属的时代。</p>
+      </div>
+      <div class="term-grid" id="term-grid"></div>
+    </div>
+  </section>
+
+  <!-- 06 破除迷思 -->
+  <section class="sec sec-alt" id="myths">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div><p class="sec-no">06 · 破除迷思</p><h2 class="sec-title">这些“常识”，其实是误会</h2></div>
+        <p class="sec-desc">有些流传极广的说法，早被历史学家推翻了。点开看看真相。</p>
+      </div>
+      <div class="myths reveal" id="myth-list"></div>
+    </div>
+  </section>
+
+  <!-- 07 名著导读 -->
+  <section class="sec" id="works">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div><p class="sec-no">07 · 名著导读</p><h2 class="sec-title"><span id="work-count">14</span> 部写进了历史的书</h2></div>
+        <p class="sec-desc">从刻在石柱上的法典，到掀起革命的宣言。每张卡片是一段著名的片段，点开“详细解说”，可以了解它的来龙去脉。</p>
+      </div>
+      <div class="work-tools reveal d1"><div class="chips" id="work-chips" role="group" aria-label="按时代筛选著作"></div></div>
+      <div class="work-grid reveal d1" id="work-grid"></div>
+      <p class="work-note">片段均选自公版著作或通行版本。中文古籍为原文；非中文著作的译文多为通俗意译，仅供理解之用，引用时请以正式出版的译本或原著为准。</p>
+    </div>
+  </section>
+
+  <!-- 08 小测验 -->
+  <section class="sec sec-alt" id="quiz">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div><p class="sec-no">08 · 小测验</p><h2 class="sec-title">测一测：你的历史段位</h2></div>
+        <p class="sec-desc">10 道题，都是前面讲过的内容。答错了也没关系，每道题都有讲解。</p>
+      </div>
+      <div class="card quiz reveal" id="quiz-box"></div>
+    </div>
+  </section>
+
+  <!-- 09 继续深入 -->
+  <section class="sec" id="learn">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div><p class="sec-no">09 · 继续深入</p><h2 class="sec-title">接下来读什么、怎么读</h2></div>
+        <p class="sec-desc">如果这一页勾起了你的兴趣，下面是几本公认好读的入门书，以及五条学习建议。</p>
+      </div>
+      <div class="learn-grid reveal">
+        <div>
+          <h3 class="sub-h">入门书单</h3>
+          <div class="book-grid" id="books"></div>
+        </div>
+        <aside class="card">
+          <h3>给初学者的五条建议</h3>
+          <ol class="tips" id="tips"></ol>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div><b>世界历史漫游</b><p>用历史理解世界，也理解自己。</p></div>
+    <p>本页为科普性质的入门指南。日期以学界通说为准，带“约”字者为大致年代；新的考古发现和研究可能修正这些说法。地图底图数据来自 Natural Earth（公有领域）。</p>
+    <p><a href="#top">回到顶部 ↑</a></p>
+  </div>
+</footer>
+
+<div class="backdrop" id="backdrop"></div>
+<noscript><p style="position:fixed;inset:auto 0 0 0;margin:0;padding:14px;text-align:center;background:#b23a26;color:#fff;z-index:999">本页需要启用 JavaScript 才能显示内容。</p></noscript>
+
+<script>
+// 世界陆地轮廓（等距圆柱投影，经度 -180..180 → x 0..1000，纬度 85..-60 → y 0..402.78）
+// 数据来源: Natural Earth 1:110m land (-public domain)，经简化与增量编码
+const LAND = { w: 1000, h: 402.78, data: '312 386 7 2 -1 1 -3 1 -1 -1 -3 2 -3 -1 -9 -3 -6 -4 9 3 3 -3 2 -1 2 0|337 378 3 1 -1 1 -4 1 -1 -1 -3 1 -1 -1 3 -2 3 1|695 374 -4 0 0 -3 5 1|904 349 3 1 5 0 0 3 -1 3 -1 -1 -2 2 -2 0 -4 -7 0 -1|981 350 0 1 2 -1 1 1 0 1 -4 5 1 1 -5 1 -2 5 -4 2 -7 -2 0 -1 1 -2 4 -2 6 -3 4 -5 0 -1 2 -1|985 337 2 2 0 -1 1 0 1 2 2 1 5 0 -2 4 -2 0 0 2 -3 4 -2 1 -2 -1 2 -3 -1 -1 -3 -1 0 -1 2 -1 0 -4 -5 -8 1 0 3 2|964 298 -1 0 -3 -2 -4 -4 2 1|995 284 1 1 0 2 -3 0 -1 -2 2 -1|998 283 -2 0 0 -1 4 -1 0 1|964 278 1 2 -2 0 0 -3|639 274 1 6 -1 1 0 -2 -1 1 0 3 -7 22 -5 2 -4 -1 -2 -9 1 -2 1 0 1 -3 -1 -8 1 -3 6 -1 4 -3 0 -2 0 -1 1 0 3 -4|899 274 1 3 2 -2 2 3 0 3 3 8 6 4 3 5 1 0 1 1 1 -1 0 3 6 5 0 3 0 3 2 2 -2 10 -2 3 -2 1 -3 7 -1 5 -2 1 -3 0 -6 4 -4 -2 1 -2 -4 3 -8 -2 -2 -2 -1 -4 -2 -1 -2 0 1 -1 -1 -2 -1 2 -3 0 3 -4 0 -2 -4 3 -1 2 -2 -1 0 -2 -4 -3 1 0 -8 -3 -15 2 -5 2 -2 2 -10 0 -5 4 -4 -1 -4 -2 0 -1 1 -2 0 -4 -1 -3 0 -3 -5 -9 1 1 -1 -3 2 2 -2 -5 1 -4 0 -1 1 -2 0 2 1 -2 6 -3 2 0 5 -2 5 -1 4 -4 0 -3 2 -2 1 2 1 0 -1 -2 1 -1 1 0 0 -2 4 -3 1 0 0 -1 3 -1 4 3 3 1 -1 -2 3 -3 1 -2 2 -1 3 0 0 -2 -2 -1 2 0 8 3 3 -1 1 1 -1 3 -1 0 0 1 -2 4 13 7 2 -1 1 -2 2 -4 0 -7 2 -5 3 6|950 265 1 1 -2 0 -1 -2|835 265 -5 -2 3 -1 2 2|846 264 -3 1 1 -3 3 -2 7 -1 -7 3|828 259 2 0 1 1 -7 1 1 -1 2 0|841 259 0 1 -4 1 -4 0 0 -1 2 -1 2 1|802 255 5 0 1 -1 5 1 1 2 4 1 3 1 -3 1 -3 -1 -14 -1 -5 -1 -1 -2 -2 0 2 -3 3 1 3 1|874 253 -1 2 0 -2 1 -2|933 255 -2 -1 -2 -4 4 4|922 251 -5 3 -5 -2 0 -1 4 0 1 -1 0 1 2 0 2 -2 0 -1 2 0|853 246 -1 1 -1 -1 -1 -1 3 0|862 245 1 2 -2 -1 -6 0 1 -2|925 249 -2 -2 -4 -3 0 -1 4 2 2 2|873 239 0 5 3 1 3 -2 3 -2 2 0 18 6 3 3 1 1 4 2 1 1 -3 1 1 2 2 1 2 3 2 0 0 2 2 0 -1 1 3 1 0 1 -8 -2 -4 -3 -1 -2 -4 -2 -4 2 0 2 -2 1 -4 -1 -3 -2 -3 0 -4 0 1 -2 2 -1 -2 -5 -8 -2 -4 -3 -2 2 0 -3 -2 -1 5 -1 -1 -1 -4 0 -1 -1 -2 -1 -1 -1 5 -2 4 1|848 232 -2 3 -2 0 -10 0 -1 3 3 2 1 -1 6 -1 -1 1 -1 0 -1 1 -2 1 2 4 0 1 2 3 0 2 -1 1 -1 -1 1 -2 -3 1 -1 -1 1 -1 -2 -2 0 -3 -2 1 1 7 -2 1 -1 -1 0 -3 0 -2 -1 0 -1 -2 3 -9 3 -3 5 2 4 0 2 -2|857 233 0 2 -1 0 -1 2 2 1 -1 1 -2 -6 1 -3 1 2 1 0|794 252 -3 0 -6 -4 -7 -10 -2 -2 -2 -5 -9 -9 0 -1 6 1 9 8 2 0 6 6 -1 2 3 1 1 4 2 0 2 2|827 231 4 3 -4 0 -1 2 0 2 -2 2 -1 7 -1 -1 -3 2 -1 -2 -3 -1 -4 1 -1 -2 -4 0 0 -3 -3 -4 0 -5 2 -1 2 0 2 0 0 -2 5 -2 10 -10 1 0 2 2 4 2 0 1 -2 0 0 2 -2 1 -1 2 2 3|851 213 0 3 0 3 -1 -3 -2 1 1 2 -1 2 -3 -2 -1 -2 1 -1 -2 -2 -4 3 0 -1 1 -2 3 -2 1 1 2 -1 1 -1 2 0 -1 -2 3 1|726 219 -3 1 -1 -3 -1 -4 2 -4 2 1 2 5 0 3|331 208 -3 0 1 -2 1 0|844 208 -2 3 -2 -2 2 -3 1 0 0 2 2 -3|829 210 -4 3 7 -8 0 2|839 203 3 1 0 1 -3 2|849 202 0 3 -2 0 1 2 -1 1 0 -2 -1 0 -1 -2 2 0 0 -1 -2 -2 3 0|838 200 -1 2 -3 -3 3 0|837 185 2 1 1 -1 -1 2 1 2 0 2 -2 1 0 4 3 0 3 2 1 3 -4 -3 0 1 -2 -1 -4 0 1 -2 -1 -1 0 1 -1 -1 -1 -4 1 1 1 -7|318 185 -1 1 -4 0 0 -1 3 0|286 186 0 1 -4 -2 2 0 2 0 2 1|298 181 8 1 0 1 2 -1 0 1 2 1 -1 2 -3 -1 -2 1 0 -1 -2 2 -1 -1 -2 0 -4 0 -2 -1 0 -1 5 1 1 -1 -1 -2 -2 0 1 -1|806 184 -2 2 -2 -1 0 -3 1 -1 5 -1 0 1|68 183 -1 0 0 -3 3 2|279 173 1 1 2 0 5 3 3 1 0 1 4 1 -2 1 -8 0 2 -2 -3 0 -2 -3 -9 -2 1 -1 -3 0 -3 2 -3 0 3 -2 4 -1|285 170 -1 0 -2 -2 1 -2 1 0|837 173 -2 2 -1 -4 3 -5 2 1|874 141 0 1 -1 2 -1 -1 -2 1 -1 1 -1 -1 0 -1 1 -2 2 1 1 -1|596 137 -2 1 0 1 -2 1 -2 -1|566 137 1 1 6 0 0 1 -4 0 -4 -1|543 130 -1 4 -7 -2 0 -2|526 122 1 2 0 3 -3 1 -1 -1 0 -5|892 133 -1 2 0 2 -1 2 -4 1 -5 0 -4 3 -2 -1 0 -2 -11 2 3 2 -2 5 -2 1 -1 -1 0 -3 -1 0 -2 -2 3 -1 6 -5 6 -1 3 0 3 -5 2 2 5 -4 2 -3 0 -4 1 -1 3 -1 1 4 0 2 -2 3|527 119 -1 2 -2 0 0 -2 2 -2|900 113 2 1 2 -1 0 3 -4 1 -2 2 -5 -1 -1 3 -3 0 -1 -3 2 -2 3 0 1 -6|323 107 5 0 -3 1 -4 -2 1 -1|328 100 -5 -1 -2 -1 4 0|157 101 -1 1 -5 -2 -4 -2 -3 -1 -1 -2 8 1|344 95 -2 3 2 -1 2 0 -1 1 6 1 0 2 2 0 1 3 -1 3 -3 -1 0 -2 -1 -1 -3 3 -2 0 2 -2 -2 0 -9 0 0 -1 2 -1 -2 -1 3 -1 3 -5 1 -1 4 -1|131 86 3 0 -1 3 3 2 -1 0 -5 -3 0 -2|899 95 3 5 -4 -1 -2 4 3 3 0 2 -2 -2 -2 2 -1 -8 1 -5 -2 -3 1 -4 2 -1 -1 -2 1 0|481 91 -5 2 -4 -1 3 -3 -2 -3 6 -3 2 0 3 2 -1 1 0 2|535 82 -1 2 -3 -2 -1 -1 4 -1|75 77 -3 2 -1 -1 -1 -2 4 -1 3 1|492 73 -3 3 6 0 -1 2 -3 3 3 0 3 3 2 1 2 4 4 1 -1 1 -1 1 1 2 -2 1 -9 1 -1 -1 -2 2 -3 -1 -2 1 -1 0 4 -3 3 -1 -5 0 -1 -1 3 -1 -1 -2 0 -1 4 0 1 -2 -2 -2 -3 0 -1 -1 1 -1 -1 -1 -2 1 0 -2 -1 -2 1 -2 2 -3|40 70 -2 0 -3 -1 5 0|280 63 -1 2 -2 -1 1 -1|273 62 -4 1 -2 0 2 -2|23 59 8 1 -2 1 -3 -1 -3 0|263 54 1 1 1 0 8 2 0 1 3 0 1 1 -2 1 -4 -1 -2 -1 -7 3 -1 -2 -3 1 2 -2 1 -4|460 52 -1 1 3 2 -3 2 -11 3 -11 -2 3 -1 -7 -1 5 -1 -6 -1 2 -2 5 0 4 2 4 -2 4 1 4 -2|289 50 -3 0 -1 -2 2 -1 2 -1 2 1 0 2|14 51 2 1 -1 -2 8 0 5 3 -3 1 -4 0 0 3 -1 1 -9 -2 0 -1 -6 -1 -2 -1 1 -1 -4 1 2 1 -2 2 0 -11 14 4|234 44 -1 1 -10 -2 4 -2|1000 39 -3 0 -1 0 4 -2|4 39 -4 0 0 -2 7 1|248 43 0 3 4 -2 4 2 -1 2 2 1 5 -4 0 -3 8 1 4 1 0 1 -2 2 2 1 0 2 -6 2 -3 0 -3 -1 -5 5 -3 2 -4 0 -2 1 0 2 -3 1 -4 2 -3 3 -1 2 0 3 4 1 3 5 4 -1 16 5 7 1 0 2 1 3 2 3 4 3 2 -1 2 -3 -2 -4 -2 -2 5 -1 4 -4 0 -2 -2 -2 -3 -2 3 -3 -2 -7 2 -1 8 1 2 0 6 2 1 1 5 0 1 6 2 1 2 1 4 -1 5 -4 8 9 -1 2 7 3 6 1 1 3 3 1 0 3 -4 2 -4 1 -4 3 -17 0 -3 2 -3 1 -8 6 3 0 4 -4 6 -2 4 -1 3 2 -3 2 2 5 4 1 4 0 3 -3 0 2 2 1 -12 4 -4 2 -2 0 0 -2 5 -3 -7 1 0 1 -9 3 -1 2 -1 2 1 1 1 0 0 -1 1 1 -11 2 5 0 -5 1 -1 1 1 0 -1 2 -2 2 -2 -2 2 3 -3 4 1 -2 -2 -1 0 -3 -1 2 1 1 -2 0 2 1 2 6 -2 2 -8 4 -6 6 0 4 4 8 -1 5 -2 0 -2 -2 -3 -5 0 -2 0 -2 -4 -2 -2 1 -4 -2 -8 0 -1 0 1 3 -2 0 -2 0 -3 -1 -6 0 -7 3 -2 3 0 4 -1 5 -1 5 2 5 3 3 1 2 3 1 1 1 6 -2 4 -1 1 -5 5 -2 4 0 1 2 -2 4 -1 3 -1 0 0 5 -2 2 2 1 9 -1 4 2 1 2 -2 9 5 6 2 1 5 -3 8 3 3 -2 0 -3 2 -2 4 0 5 -3 1 0 0 2 -2 0 1 3 -1 2 1 2 1 0 1 -2 -1 -3 3 -1 0 -2 1 -1 1 2 2 0 2 3 5 0 4 1 1 -1 7 -1 -2 1 1 1 2 1 2 1 0 2 2 0 3 2 2 2 0 1 3 3 9 0 3 1 4 4 0 -1 3 7 1 0 0 2 -2 2 1 1 5 1 0 3 2 -2 8 2 2 2 -1 2 3 -1 6 1 4 0 8 6 4 0 1 1 2 6 -2 4 -9 11 -2 14 -1 5 -3 3 -1 3 -2 1 -1 2 -7 1 -8 4 -3 3 0 4 -1 4 -2 1 -3 5 -4 4 -4 6 -4 1 -3 0 -5 -1 -1 -2 0 2 3 2 0 2 1 1 0 2 -2 3 -5 2 -8 0 0 5 -1 1 -3 0 -3 -1 -1 1 1 3 1 1 2 -1 1 1 -5 3 -1 4 -3 0 -2 2 -1 2 3 2 3 0 -1 3 -4 1 -1 4 -4 2 1 3 2 2 -4 -1 -4 2 0 3 -5 -1 -6 -4 -2 -10 1 -2 3 -3 -4 0 3 -3 0 -4 4 1 1 -6 -2 -1 -1 4 -1 -1 1 -9 2 -2 -1 -6 1 0 5 -13 -1 -4 1 -2 -1 -4 2 -3 2 -17 0 -5 0 -4 -3 -2 -1 -1 -12 -7 -1 -2 0 -1 -10 -18 -4 -3 1 -1 -1 -3 4 -6 0 -1 -1 2 -2 -2 0 -3 1 0 2 -5 3 -2 0 -1 1 0 0 -2 2 0 2 -4 -1 0 0 -7 -2 -3 -1 -1 1 -1 -3 -2 -1 0 -3 3 2 1 -3 1 0 -2 -1 1 -1 -1 -3 -1 0 1 -2 -1 0 -2 -4 -3 0 2 -2 -1 0 -3 -1 0 1 -1 -6 -5 1 0 0 -1 -3 1 -7 -3 -6 -4 -4 -2 -5 2 -12 -5 -3 -2 -5 -1 -5 -4 -1 -2 1 0 1 -2 -3 -4 -6 -7 -3 -1 0 -2 -3 -2 0 -2 -2 -1 -3 -2 -2 -6 -5 -2 0 4 9 10 3 7 1 0 2 3 -2 1 0 -2 -6 -4 0 -3 -8 -5 2 0 1 -2 -4 -3 -5 -10 -3 -2 -6 -2 0 -2 -3 -2 -2 -5 -4 -3 0 -2 -2 -2 1 -5 -1 -2 2 -7 -1 -4 -1 -4 4 1 1 2 1 0 -1 -5 -8 -4 -5 -1 -2 -3 1 -1 -4 -1 0 -3 -4 -2 0 -1 -4 -2 0 -2 -4 -3 -1 -2 -8 -1 -9 -3 -7 -2 -4 0 -9 -2 -3 1 1 2 -10 2 -1 -2 1 -3 3 0 0 -1 -10 5 2 2 -2 2 -6 2 -1 1 -4 1 -1 2 -18 4 9 -4 3 0 8 -5 2 -4 -3 1 -1 0 -2 1 -2 -2 0 1 -1 -1 -5 1 0 -3 -1 -1 -4 1 -4 -2 0 -2 -2 -1 4 -4 4 0 2 -1 4 -1 0 -1 -2 -1 2 -1 -5 1 -6 0 -4 -1 -5 -2 10 -3 2 0 0 2 6 -1 -10 -5 -4 -1 1 -1 5 0 4 -2 0 -1 3 -1 11 -2 4 -1 4 0 2 2 6 -1 0 1 4 0 16 2 4 -1 20 4 6 -2 4 0 8 -2 2 1 2 0 1 -2 7 3 3 -2 1 2 4 -1 4 0 10 2 7 1 4 1 -4 1 5 1 10 -1 3 2 3 -1 -3 -2 2 -1 5 0 5 2 3 0 5 1 9 0 -1 -2 3 0 4 1 0 2 2 -2 2 0 1 -3 -6 -3 0 -3 4 -2 6 2 4 3 -3 1|183 33 -2 1 7 -1 4 2 3 -2 2 1 2 3 2 -1 -2 -3 5 0 3 1 3 5 9 3 0 1 -4 0 1 1 -1 1 -9 -1 -21 2 -1 -2 -7 0 -3 -2 14 -1 -16 -1 -1 -1 6 -1 -9 -1 5 -3 7 -2|210 32 -3 2 -4 -2 5 0|288 33 0 1 -9 0 -4 -2 0 -1 2 0 6 1|260 33 2 2 2 -3 7 -1 5 3 0 2 8 -2 10 3 0 1 5 -1 3 2 7 1 5 4 -5 1 11 3 4 2 4 0 -1 2 -5 4 -7 -4 -4 0 0 2 8 3 1 3 -1 2 -10 -3 7 5 -13 -3 -4 -1 1 -1 -8 -3 0 1 -8 1 -2 -1 2 -2 11 -1 -1 -1 4 -4 -1 -1 -5 -2 -6 -1 2 -1 -3 -2 -4 -1 -7 1 -10 0 -10 -1 -3 -1 3 -2 -4 0 -1 -3 3 -2 2 -1 8 -1|221 31 9 0 0 1 -2 1 4 2 -1 2 -7 1 -9 -3 0 -1 6 0 -3 -2|241 34 -3 2 -3 0 -2 -3 0 -1 4 -2 12 1 -5 2|165 38 -7 1 -1 -1 -7 -2 6 -5 -3 -1 9 -1 11 1 6 2 -10 3 -4 2|919 28 -4 1 -9 -2 1 -1|240 28 -2 1 -7 -1 2 -1 4 -1|903 26 -2 2 -15 1 -6 -2 2 -2 4 0|226 23 3 1 -2 4 -4 0 -3 0 0 -2 -5 0 0 -2|199 24 2 1 5 0 0 1 -1 2 -17 1 -4 0 5 -2 -16 0 4 -3 2 0 8 1 5 1 5 0 -4 -2 3 -1 2 0|660 40 -11 0 -1 -2 -5 0 0 -2 3 -1 0 -1 5 -2 -2 -1 6 -2 0 -1 15 -4 19 -2 2 1 -20 4 -9 3 -8 5 1 2|237 22 3 1 6 0 2 1 -1 1 5 1 23 0 3 1 0 1 -6 1 -21 0 -8 -1 -1 -3 -3 -1 -9 -1 1 -1|177 20 0 3 -2 1 -12 1 -4 0 10 -4|797 22 1 2 11 -1 8 2 -1 2 -12 3 7 1 3 0 1 1 6 -1 9 1 1 1 11 0 0 -2 11 1 4 1 1 2 -1 1 3 2 5 1 2 -2 5 1 5 -1 5 1 2 -1 5 1 -2 -3 3 -1 25 2 3 1 7 2 17 0 2 1 0 2 3 1 19 0 5 2 3 -1 -2 -1 1 -2 15 1 12 3 0 11 -4 1 -3 0 5 4 1 1 -1 1 -5 -1 -11 3 -8 4 -1 1 -4 -2 -7 2 -1 -1 -3 1 -4 0 -1 2 -3 2 0 1 3 1 0 4 -3 0 -1 3 1 1 -5 1 0 3 -5 1 0 3 -4 2 -4 -12 1 -4 2 -1 1 -2 4 0 10 -7 5 -2 2 -4 -4 1 -1 2 -7 3 -2 -3 -8 0 -7 5 3 2 -11 1 0 -2 -4 -1 -3 2 -9 -1 -9 1 -20 12 5 0 1 2 3 1 2 -2 3 1 4 3 0 2 -2 3 -2 8 -5 5 -9 9 -4 1 -2 0 -2 -1 -6 4 -1 1 0 2 -6 3 0 1 3 2 3 5 0 3 -1 2 -8 2 1 -4 -2 -3 2 0 -2 -3 -1 0 -1 0 -2 -1 2 -1 0 -3 -3 -1 -9 3 2 -1 -1 -1 2 -2 -1 -2 -6 3 -1 2 -3 0 -2 2 2 1 2 1 0 1 3 1 3 -2 4 1 0 2 -4 0 -5 5 3 2 5 7 0 2 -2 1 1 1 1 1 -1 5 -2 0 -6 10 -8 5 -3 0 -2 1 -1 -1 -1 2 -7 2 -1 3 -2 0 0 -2 0 -1 -4 -1 -5 3 -2 2 0 2 4 7 4 4 2 5 -1 5 -11 8 -1 -2 1 -1 -2 -2 -3 0 -2 -5 -3 -1 -2 0 0 -2 -2 0 0 3 -3 6 1 2 1 1 2 4 7 6 1 2 1 5 2 5 -2 0 -6 -5 -4 -7 0 -3 -4 -5 -1 1 0 -1 1 -9 -1 -1 1 -3 -1 -2 -3 -9 -5 3 -3 0 1 -4 -1 -2 -2 -4 0 -1 -1 0 -2 -2 -3 -6 -3 0 0 2 -4 0 0 1 -5 0 0 2 -2 2 -4 2 -8 7 0 1 -5 2 -1 2 1 6 -1 3 0 4 -2 0 -1 3 1 1 -3 0 -2 3 -2 -3 -3 -6 -2 -4 -1 -5 -3 -4 -2 -15 -4 1 -2 0 -4 -3 1 -1 0 -1 -6 -3 -3 -5 -13 1 -12 -1 -1 -4 -1 0 -5 2 -9 -4 -4 -7 -1 1 -2 -1 -1 1 -2 0 3 6 3 3 0 2 2 3 1 -3 1 0 0 4 1 1 6 0 7 -6 0 4 1 2 5 2 3 3 -4 5 -1 1 -1 3 -3 2 -1 1 -2 1 0 1 -8 3 -1 2 -7 2 -3 2 -8 2 -2 2 -4 0 -3 -7 1 0 -1 -4 -4 -8 -3 -2 -2 -3 0 -4 -2 -3 -3 -1 -1 -4 -5 -7 -2 0 1 -4 -3 5 -2 -2 -2 -4 5 10 4 7 0 2 3 3 2 9 3 2 2 6 11 10 0 1 -1 1 4 3 1 0 18 -4 0 4 -5 10 -4 7 -4 4 -9 7 -4 6 -4 2 -2 5 -1 1 -1 5 2 1 -1 5 3 6 1 11 -3 6 -6 2 -7 6 -1 2 3 4 -1 4 1 1 -2 2 -7 4 1 1 -2 7 -11 11 -6 3 -9 0 -9 3 -3 -2 -1 -4 1 -1 0 -2 -9 -13 -2 -13 -7 -12 0 -6 2 -6 3 -4 0 -4 -2 -4 1 -2 -4 -10 -9 -11 3 -11 -1 -2 -1 -1 -1 -2 -8 1 -4 -5 -7 0 -10 4 -8 -1 -8 2 -4 -1 -10 -7 -1 -2 -1 -3 -3 -3 -1 -2 -4 -2 -1 -2 0 -4 -3 -3 1 0 2 -4 1 -5 0 -6 -2 -2 0 -3 2 -2 1 -3 2 -2 2 -5 2 -1 3 -4 3 0 5 -5 0 -3 1 -4 2 -2 5 -3 3 -4 2 0 1 1 7 0 10 -4 11 0 2 -1 6 0 3 -1 2 1 0 1 3 -1 0 1 -2 1 0 1 1 1 0 2 -2 2 1 1 1 0 2 2 10 2 2 3 9 3 3 -2 -1 -2 1 -1 4 -2 4 0 1 2 4 1 1 0 4 0 6 2 4 -1 2 -1 2 1 1 1 0 -1 5 1 2 -2 4 -8 0 -3 -1 -2 1 -1 -4 0 -1 1 -5 1 -2 -2 -3 0 -1 1 -1 1 -3 -2 -3 0 -4 -4 1 -2 -1 -2 3 -2 4 0 1 -2 6 0 6 -3 5 0 9 3 5 0 3 -1 1 -1 -1 -2 -13 -8 2 0 2 -2 -1 -1 4 -2 -12 3 0 1 4 1 0 1 -7 2 -1 -1 0 -1 -3 -1 3 -1 -1 -1 -4 -1 0 -1 -3 1 -3 4 -2 0 -1 4 -2 3 1 2 3 1 -1 1 -3 0 -4 3 -1 -2 -3 -1 -3 1 2 2 -2 0 -1 0 -2 -1 2 3 -1 1 3 2 0 2 -3 -1 1 1 -2 0 1 3 -2 0 -2 -1 -1 -4 -5 -6 0 -4 -2 -1 -8 -4 -2 -2 1 0 -2 -2 -1 -1 -1 2 -1 -1 1 -2 -2 0 -3 1 0 2 1 2 3 1 1 2 3 3 2 0 1 0 -1 1 7 4 0 1 -2 -2 -2 0 -1 2 2 1 -1 1 -1 0 -1 3 -1 0 1 -3 -2 -3 -5 -3 -4 -2 -5 -3 -1 -3 -3 -1 -7 3 -5 0 -4 0 -1 4 -2 2 -4 0 -3 5 1 2 -1 1 -1 2 -2 0 -2 2 -6 0 -3 2 -1 0 -2 -3 -7 1 0 -4 -1 -1 2 -6 -1 -5 -1 -1 4 -2 17 0 1 -1 1 -6 -5 -4 -4 -1 -1 -2 4 -1 5 1 -1 -3 2 1 7 -2 1 -2 6 -2 2 -4 7 -2 3 0 1 -1 -1 -4 -1 -3 2 -2 5 -1 -1 2 2 1 -3 3 1 2 2 1 0 1 5 -1 4 2 10 -3 6 1 0 -1 4 -1 0 -5 1 -1 3 -1 2 2 2 0 1 -4 -1 0 -2 -1 0 -1 7 -1 6 0 3 -2 -3 -1 -14 2 -5 -3 1 -2 -2 -3 2 -1 11 -6 -1 -1 -4 -1 -4 1 -3 1 0 2 -9 5 -2 4 4 3 -2 3 -3 1 -1 5 -2 2 -3 0 -2 2 -3 0 -5 -9 -2 -2 -6 3 -3 1 -4 -2 -2 -9 2 -2 8 -2 5 -3 12 -9 12 -6 6 -1 5 0 4 -2 10 -1 9 2 -4 1 3 2 3 -1 5 2 7 0 13 5 0 2 -7 2 -13 -2 -2 0 5 2 0 4 6 2 0 -2 -2 -1 2 -1 7 2 2 -1 -2 -2 7 -3 5 2 2 -2 -3 -2 2 -2 -2 -1 7 1 2 1 -3 0 0 2 2 1 4 -1 1 -1 15 -4 2 0 -2 2 3 0 2 -1 5 0 4 -1 4 1 3 -1 -3 -2 1 -1 8 1 14 4 2 -1 -3 -3 -3 0 1 -1 -2 -3 5 -3 2 -2 2 -1 8 1 0 1 -2 3 1 1 1 2 0 3 3 2 -2 2 -5 4 3 0 4 -1 1 -2 2 -1 -1 -2 1 -2 -3 0 -1 -1 3 -3 -4 -2 5 -2 -1 -2 2 0 1 1 -1 3 3 0 -1 -2 4 -1 6 0 5 2 -2 -3 0 -2 17 -1 -2 -2 3 -2 16 -1 1 -1 10 0 6 -1 5 0 3 -3 7 -1 5 1 -4 1|636 121 2 2 2 1 -2 1 -1 3 -1 0 1 4 4 2 4 0 5 -1 0 -5 -2 -1 0 -2 -2 0 1 -2 3 0 2 -1 -3 -3 -2 1 0 2 -1 -5 -3 -1 -3 -4 2 0 1 -2 4 0 0 -4 -5 -1 -6 2 -1 2 -3 0 -2 3 2 3 0 2|239 21 -6 0 -1 -1 6 0|194 20 -5 1 -4 -1 2 -1 8 0|569 20 -7 1 -4 -1 1 0 -1 -1 6 -1 1 1|234 19 -4 1 -3 -1 -1 -2 9 1|222 19 1 1 -15 -2 3 0 -4 -1 0 -1 13 1|792 19 -16 1 5 -4 3 0 9 1|551 15 9 2 -7 1 -2 2 -2 0 -1 3 -4 0 -6 -2 3 -1 -10 -3 -2 -2 8 -1 1 1 4 0 1 -1 4 0|571 13 5 1 -4 1 -8 1 -8 -1 -1 -1 -4 0 -3 -1 9 -1 4 1 3 -1|642 12 -10 2 -3 -1 2 -1 -6 0 9 0 1 0 4 -1 4 1|778 17 -14 0 -5 -2 -2 -2 -4 0 14 -3 11 4|258 15 4 1 -9 3 -5 0 -6 -1 -3 -1 0 -1 2 0 -5 0 -5 -3 4 -2 3 0 -1 0 6 -1 4 2 9 1|310 5 18 2 -16 3 6 0 -11 2 -5 2 -16 2 4 0 -2 1 3 1 -13 4 1 0 5 0 0 1 -8 2 -25 -1 0 -2 5 0 -1 -2 9 1 -4 -2 -4 -1 7 -1 1 -1 -4 -1 -1 -2 9 1 5 -1 -16 -1 -5 0 -6 -2 0 -1 17 -2 6 0 2 -1 9 -1|425 4 17 2 -5 1 -26 1 20 1 5 -1 3 1 -3 2 20 -2 9 0 1 1 -13 3 -9 0 7 1 -6 3 0 3 4 2 -9 1 5 2 1 2 -3 0 3 3 -6 0 3 1 -1 1 -7 0 3 2 0 2 -5 -2 -2 1 8 3 1 2 -5 0 -6 -2 1 2 -3 1 11 0 -15 5 -11 1 -7 4 -6 2 -10 1 -2 2 0 2 -1 2 -5 2 1 2 -2 5 -4 0 -5 -2 -5 0 -9 -8 -2 -1 0 -3 -4 -2 1 -3 -2 -1 3 -3 4 -1 2 -3 -7 2 -4 -1 0 -2 1 -2 8 1 -7 -3 -3 1 -2 -1 3 -3 -7 -5 -4 -1 0 -2 -7 -1 -20 0 -8 -3 13 -1 -19 -2 1 -1 20 -2 2 -1 -8 -1 2 -2 14 -2 -1 -1 15 -1 9 0 3 1 7 -2 16 2 -6 -1 0 -1 9 -2 10 0 4 -1' };
+
+// 六大时代（上）：史前时代、古代文明、中世纪
+// 字段：t 标题 | p 地点 | r 地区 | s 导语 | d 正文段落 | w 为什么重要
+// 年份：y 为公元纪年（负数表示公元前），a:1 表示“约”，y2 为结束年份；史前事件用 ago 表示“多少年前”
+const ERAS_A=[
+{
+  id:'pre', name:'史前时代', range:'约320万年前 — 约前3200年', log:true, startAgo:3200000, endAgo:5225,
+  tagline:'学会走路、用火、说话和耕种，然后散布到每一块大陆。',
+  events:[
+    {ago:3200000, t:'“露西”与远古祖先', p:'东非 · 埃塞俄比亚', r:'af',
+     s:'一位身高刚过一米、已经能直立行走的女性，改变了我们对自身的认识。',
+     d:['1974年，考古学家在埃塞俄比亚阿法尔地区挖出一具距今约320万年的女性骨架。因为发掘营地当时正放着披头士乐队的《Lucy in the Sky with Diamonds》，她被亲切地称为“露西”。她属于南方古猿阿法种，身高约1.1米，脑容量只有现代人的三分之一左右，但骨盆和腿骨表明，她已经能像我们一样直立行走。',
+        '此后几十年里，古人类学家在非洲又找到了十几个人类家族的“表亲”。他们有的高大粗壮，有的矮小灵巧，绝大多数都已灭绝。'],
+     w:'人类不是突然出现的，也不是注定成为今天的模样。从露西到我们，是一部长达三百多万年、充满分支与偶然的演化史。'},
+    {ago:1800000, t:'第一次“走出非洲”', p:'非洲 → 西亚 · 东亚 · 东南亚', r:'af',
+     s:'直立人是第一个跨出非洲大门的人类，比智人早了上百万年。',
+     d:['约180万年前，一种脑容量更大、身材更高大的人类——直立人——出现在非洲，并很快开始向外迁徙。格鲁吉亚的德马尼西遗址保存了约180万年前直立人的头骨和简单石器；此后他们的足迹遍及南亚、中国和东南亚。印度尼西亚的爪哇直立人、中国周口店的北京人（约70万年前起），都是这个大家族的成员。',
+        '他们打制手斧，可能已经开始尝试用火。在北京人居住过的洞穴里，留下了连续几十万年的生活堆积。'],
+     w:'“走出非洲”发生过不止一次。我们（智人）这一次是后来的，而不是唯一的一次。'},
+    {ago:1000000, t:'学会用火', p:'非洲 · 西亚', r:'af',
+     s:'火带来了熟食、温暖和安全，也可能改变了我们的大脑。',
+     d:['南非的奇迹洞保留着约100万年前的灰烬、烧过的草和骨头，是目前最早、最可靠的用火证据之一；以色列一处约79万年前的遗址里，早期人类已经懂得用火处理燧石。到了几十万年前，用火在欧、亚、非各地已经相当普遍。',
+        '火让人类能够在夜晚活动、进入寒冷地区、驱赶猛兽。熟食更容易消化，有学者认为这让肠道缩短、大脑得以获得更多能量——这是解释“人为什么越来越聪明”的假说之一。'],
+     w:'用火是人类最早的一次“技术革命”，它发生在文字出现之前的近三百万年里。'},
+    {ago:300000, t:'智人诞生', p:'非洲 · 摩洛哥、埃塞俄比亚', r:'af',
+     s:'我们这个物种的历史，大约只有30万年。',
+     d:['2017年，研究者用新的测年方法重新测定了摩洛哥杰贝尔·伊尔胡德出土的化石：距今约31.5万年。它们的脸部已经相当“现代”，脑壳却更细长——看起来正走在成为智人的路上。此前公认的最早智人化石发现于埃塞俄比亚，距今约20万年。',
+        '当时的非洲之外并非空无一人：欧洲和西亚住着尼安德特人，亚洲东部还有丹尼索瓦人等其他人类。他们与智人相遇过，也通婚过——今天非洲以外所有人的基因里，都有约1%—2%来自尼安德特人。'],
+     w:'智人与“表亲”的区别没有想象中那么大。我们只是人类家族中最后留下来的一支。'},
+    {ago:70000, t:'智人走出非洲', p:'非洲 → 阿拉伯半岛 → 欧亚大陆', r:'af',
+     s:'今天所有非洲以外的人，都是这批迁徙者的后代。',
+     d:['基因和化石证据显示，约6万—7万年前，一群智人离开非洲东北部，进入阿拉伯半岛和中东。他们沿着海岸和河流一路向东，约5万—6.5万年前抵达澳大利亚；另一部分人约4.5万年前进入欧洲，与尼安德特人比邻而居。',
+        '在这段时间里，更早走出非洲的直立人早已消失，尼安德特人也在约4万年前从地球上退场。只有智人走到了每一块适合居住的大陆。'],
+     w:'为什么是智人胜出？可能与语言、工具技术和大规模协作能力有关——学界仍在争论，但“会讲故事的物种”是最流行的解释之一。'},
+    {ago:40000, t:'最早的艺术', p:'欧洲 · 东南亚', r:'eu',
+     s:'会画画、会雕刻，意味着人类拥有了想象力。',
+     d:['德国西南部一个山洞里出土了一件约4万年前的象牙雕像：一个站着的人，却长着狮子的头。这是迄今已知最早的具象艺术作品之一。法国肖维洞穴的岩壁上画着成群的猛犸、犀牛和狮子，年代约3.6万年；远在印尼苏拉威西岛，洞穴里的动物画和手印至少也有4万年历史。',
+        '非洲南部的布隆伯斯洞穴还发现了约7万年前的刻纹赭石和贝壳珠。几乎在同一时期，欧洲和亚洲各地都出现了骨笛、珠子和颜料。这种“在各地陆续开花”的现象，让一些学者相信，那时的人类已经能够用符号表达并不存在于眼前的东西。'],
+     w:'艺术、宗教和故事，让互不相识的人能够相信同一件事、合作做同一件事——这是后来一切文明的起点。'},
+    {ago:10000, t:'农业革命', p:'西亚 · 中国 · 中美洲 · 安第斯', r:'gl',
+     s:'人类开始自己种植食物，从此定居、建村，生活被彻底改变。',
+     d:['大约1.17万年前，最后一个冰期结束，地球变暖。在西亚的“新月沃地”，人们开始种植小麦和大麦，驯化绵羊和山羊；在中国，长江流域的人们驯化了水稻，黄河流域的人们驯化了粟和黍；中美洲的原住民把一种野草培育成玉米，安第斯山区有了土豆。这些发明彼此独立，却在几千年的时间里先后发生。',
+        '农业养活了更多人口，村落变成城镇。约旦河谷的耶利哥出现了石墙和高塔，土耳其的加泰土丘有上千座紧紧相连的房屋。但代价也随之而来：农民的劳动比猎人更辛苦，食谱更单一，传染病和饥荒更多，社会也开始出现不平等。'],
+     w:'有考古学家戏称农业是“人类史上最大的错误”。但如果没有它，就不会有城市、文字和国家。'},
+    {y:-3500, a:1, t:'城市、青铜与车轮', p:'两河流域 · 乌鲁克', r:'wa',
+     s:'普通人不再自己种粮，专业分工和官僚登场。',
+     d:['约公元前3500年起，两河流域南部（今伊拉克）的乌鲁克迅速膨胀为世界上最早的城市之一，鼎盛时期人口可能多达数万。神庙雇佣工匠、书吏和商人，普通人不再自己生产所有必需品。人们把铜和锡熔成更坚硬的青铜，约在同时发明了车轮——最早的轮子也许用于陶轮，不久就装上了车。',
+        '人口和货物越来越难靠脑子记住。为了记录粮食、牲畜和劳役，书吏们在泥板上压出一个个小符号。这些符号，就是文字的前身。'],
+     w:'城市生活需要管理，管理需要记录。文字不是为写诗发明的，而是为记账发明的。'}
+  ]
+},
+{
+  id:'anc', name:'古代文明', range:'约前3200年 — 公元500年', start:-3200, end:500,
+  tagline:'文字、城市、帝国与伟大的思想，在几条大河旁边诞生。',
+  events:[
+    {y:-3200, a:1, t:'文字的诞生', p:'两河流域 · 埃及', r:'wa',
+     s:'“历史”从这里开始——这是史前与历史的分界线。',
+     d:['约公元前3200年，苏美尔书吏用削尖的芦苇杆在湿泥板上压出楔形符号，记录大麦、啤酒和工人的口粮，这就是楔形文字。几乎同一时间，尼罗河畔的埃及人发明了圣书字（象形文字）。此后文字在各地独立出现多次：中国的甲骨文（商代晚期，约公元前1300年起）、克里特岛和希腊的线形文字，以及遥远中美洲的玛雅文字。',
+        '文字让信息可以跨越时空传递：政令、合同、法律和诗歌都可以被保存下来。我们之所以能知道古人的名字、想法和烦恼，全靠这些刻写符号的人。'],
+     w:'文字是“史前”与“历史”的分界线。文字出现之后的五千多年，只占人类历史的极小一部分，却是我们能“读懂”的那部分。'},
+    {y:-3100, a:1, t:'埃及统一', p:'尼罗河流域', r:'wa',
+     s:'“埃及是尼罗河的赠礼。”——古希腊史学家希罗多德',
+     d:['约公元前3100年，上埃及与下埃及被同一位国王统一。一把出土的“那尔迈调色板”上，刻着一位头戴高王冠的国王正准备击打敌人——很多学者认为他就是传说中的统一者美尼斯。此后三千年里，三十多个王朝统治着尼罗河谷。',
+        '尼罗河每年夏天泛滥，退水后留下一层肥沃的黑色淤泥。为了测量被淹没的田地、调度灌溉和储存粮食，埃及发展出强大的中央王权和一套完整的官僚系统。约公元前2600年，古王国的法老们开始建造金字塔。'],
+     w:'埃及是古代世界延续最久的政治体之一。它的稳定，来自河流、农业与王权三者紧紧绑在一起。'},
+    {y:-2600, a:1, t:'印度河流域文明', p:'哈拉帕 · 摩亨佐-达罗', r:'sa',
+     s:'一座没有宫殿、没有王陵，却处处有下水道的城市。',
+     d:['在今天的巴基斯坦和印度西北部，哈拉帕、摩亨佐-达罗等城市在约公元前2600—前1900年间繁荣。街道横平竖直呈网格状，许多房屋带有浴室和厕所，废水经排水沟排出城外。砖块的尺寸全国统一，长宽高之比固定为4:2:1。这是当时分布范围最广的文明之一。',
+        '让人费解的是，这里至今没有发现确凿的宫殿、王陵或战场，统治者是谁仍是一个谜。他们留下的印章文字也尚未被破译。约公元前1900年，城市被逐渐废弃，原因可能与季风减弱、河流改道有关。'],
+     w:'印度河文明提醒我们：并非所有文明都以王权和战争为中心，只是这样的文明更难被后人“读懂”。'},
+    {y:-2560, a:1, t:'吉萨大金字塔', p:'埃及 · 吉萨', r:'wa',
+     s:'在近四千年里，它一直是世界上最高的建筑。',
+     d:['埃及法老胡夫的陵墓约建于公元前2560年。它由约230万块石块砌成，每块平均重约2.5吨，原高约146.5米——直到公元1311年英格兰的林肯大教堂建成，人类才造出比它更高的建筑。',
+        '金字塔并非奴隶的成果。考古学家在金字塔附近发掘出工人的村落、面包房、啤酒坊和墓地。工人们是以面包和啤酒付酬的劳工，按班组轮换服役，有人受伤后还得到了治疗。'],
+     w:'金字塔是组织能力的纪念碑：能调动数万人几十年如一日地工作，说明国家已经能够集中和使用巨大的资源。'},
+    {y:-2070, a:1, t:'夏朝与二里头', p:'中国 · 黄河流域', r:'ea',
+     s:'中国古书里的第一个王朝，至今仍是考古学的重要谜题。',
+     d:['按照古书记载，约公元前2070年，禹建立了中国历史上第一个王朝——夏。夏传十四世、十七位君主，约在公元前1600年被商汤所灭。但夏朝没有留下自证的文字，它的存在长期只能依赖后世文献。',
+        '1959年发现的河南偃师二里头遗址（约前1750—前1530年）给了这个传说一个可能的答案：这里有中国最早的宫城、主干道网和青铜礼器作坊，年代和地域都与古书中的夏相符。多数学者认为二里头就是夏代晚期的都城，但也有学者认为，在没有发现文字之前仍应保持谨慎。'],
+     w:'这是中国考古学最引人注目的问题之一，也示范了历史学如何看待传说与实物证据。'},
+    {y:-1754, a:1, t:'《汉谟拉比法典》', p:'巴比伦', r:'wa',
+     s:'“以眼还眼，以牙还牙”——最著名的古代成文法典。',
+     d:['古巴比伦国王汉谟拉比（约前1792—前1750年在位）统一了两河流域。他下令把法律刻在一根黑色石柱上，竖立在神庙里公之于众。石柱上方的浮雕里，国王正从太阳神手中接过权杖。',
+        '法典共282条，涉及租地、借贷、婚姻、伤害和偷窃。“以眼还眼”是它的核心原则，但惩罚因受害者的身份而异：伤害贵族、平民或奴隶，赔偿的数额完全不同。它不是最早的法典——乌尔纳姆法典还要早三个世纪——但保存得最完整。石柱现藏于法国卢浮宫。'],
+     w:'把法律写下来、公开陈列，意味着国王也要受自己颁布的规则约束。这是“法治”观念最初的一步。'},
+    {y:-1600, a:1, t:'商朝与甲骨文', p:'中国 · 安阳殷墟', r:'ea',
+     s:'三千年前的占卜记录，成了汉字的直系祖先。',
+     d:['商朝（约前1600—前1046年）是中国第一个有同时期文字证据的王朝。商王遇到大事——要不要出征、年成好不好、疾病何时痊愈——都要占卜，再把问题和结果刻在龟甲或兽骨上。这些文字被称为甲骨文。',
+        '1899年，金石学家王懿荣在一味名叫“龙骨”的中药材上发现了奇怪的刻痕，甲骨文由此重见天日。此后在安阳殷墟陆续出土了约15万片甲骨。商代工匠还铸造出后母戊鼎这样重达800多公斤的巨型青铜器。'],
+     w:'甲骨文里的许多字（日、月、山、水、人）今天仍然认得出。汉字是世界上最古老、并且一直使用到今天的文字体系。'},
+    {y:-1200, a:1, t:'青铜时代的崩溃', p:'东地中海', r:'wa',
+     s:'短短几十年里，几个强大王国接连倒下，至今没有公认的单一原因。',
+     d:['约公元前1200—前1150年间，东地中海的强国几乎同时瓦解：赫梯帝国从历史上消失，希腊的迈锡尼宫殿被焚毁，叙利亚的繁华港城乌加里特化为废墟，埃及虽然击退了“海上民族”的入侵，却从此一蹶不振。',
+        '原因至今众说纷纭：持续干旱、地震群、内部叛乱、贸易网络断裂、外敌入侵——很可能是多种因素叠加。希腊在此后约四百年里失去了文字，进入所谓的“黑暗时代”。传说中的特洛伊战争，大致就发生在这个时期。'],
+     w:'这是古代世界最著名的一次“系统性崩溃”。它提醒我们，再强盛的文明，也可能在几十年内瓦解。'},
+    {y:-1046, t:'周朝与“天命”', p:'中国', r:'ea',
+     s:'“皇天无亲，惟德是辅”——统治需要理由。',
+     d:['约公元前1046年，周武王在牧野之战中击败商军，商纣王自焚，周朝建立。周天子把土地和人口分封给宗室与功臣，形成层层分封的贵族秩序。周朝国祚约八百年，是中国历史上延续最久的王朝。',
+        '周人需要解释“为什么上天允许我们取代商”。他们的回答是“天命”：上天把统治权授予有德行的人，暴虐无道就会失去它。这个观念此后贯穿了中国两千多年的政治思想。',
+        '公元前771年，犬戎攻破镐京，周平王东迁洛邑。此后的东周分为春秋（前770—前476）与战国（前475—前221）两个阶段。诸侯争霸，“礼崩乐坏”，却也正是百家争鸣的时代。'],
+     w:'“天命”思想让权力有了道德约束，也成为后世历代王朝解释政权更替的通用语言。'},
+    {y:-1000, a:1, t:'腓尼基字母', p:'地中海东岸', r:'wa',
+     s:'今天世界上绝大多数拼音文字，都源于这22个辅音符号。',
+     d:['腓尼基人是住在今天黎巴嫩沿海一带的商人，驾船往来于整个地中海。约公元前1050年起，他们把埃及圣书字等文字中的符号简化成22个字母，每个字母代表一个辅音。这套系统字数少、好学、适合记账，很快随商船传播开来。',
+        '希腊人借用它并补上了元音（约前8世纪），成为希腊字母；希腊字母又演化出拉丁字母和斯拉夫字母。另一支经阿拉姆字母，演变为今天的希伯来字母和阿拉伯字母。'],
+     w:'字母是最成功的“信息压缩技术”之一。只需要记住二三十个符号，就能写下任何词语，识字不再是少数书吏的特权。'},
+    {y:-800, y2:-200, a:1, t:'轴心时代', p:'中国 · 印度 · 以色列 · 希腊', r:'gl',
+     s:'互不相通的几大文明，几乎同时开始追问同样的问题。',
+     d:['德国哲学家雅斯贝尔斯在1949年提出：公元前800年至前200年间，中国、印度、波斯、以色列和希腊各自出现了一场思想突破，彼此之间却几乎没有交流。他把这段时期称为“轴心时代”。',
+        '在中国，有孔子、老子、墨子、孟子、庄子；在印度，有释迦牟尼和创立耆那教的大雄；在以色列，先知们确立了唯一神的信仰；在希腊，苏格拉底、柏拉图和亚里士多德奠定了西方哲学。',
+        '他们讨论的问题惊人地相似：人应该如何生活？什么是正义？世界有没有终极的本原？此后两千多年里，各大文明的基本精神，大多是在回答这些问题时形成的。'],
+     w:'我们今天的主要思想传统——儒道、佛教、犹太教（以及后来的基督教、伊斯兰教）、希腊理性——都能追溯到这几百年。'},
+    {y:-550, t:'波斯帝国', p:'伊朗', r:'wa',
+     s:'第一个横跨欧亚非三洲的大帝国。',
+     d:['公元前550年，波斯首领居鲁士击败米底王国，建立了阿契美尼德王朝。短短几十年里，他和继承者征服了小亚细亚、巴比伦和埃及，直到印度河流域，建立了当时世界上疆域最辽阔的国家。居鲁士攻陷巴比伦后，释放了被掳的犹太人，允许他们返回故土。',
+        '波斯人用“总督制”管理庞大的疆土：各地保留自己的语言、宗教和习俗，只需向中央纳税和效忠。全长两千多公里的“御道”把首都与西部边疆连接起来，信使数日即可到达。',
+        '公元前490年和前480年，波斯两次入侵希腊，在马拉松和萨拉米斯被希腊城邦击退。两百多年后，波斯帝国被亚历山大大帝征服。'],
+     w:'波斯人示范了如何用宽容和制度，而不只是武力，去统治一个多民族帝国。这个经验后来被罗马、阿拉伯和蒙古帝国借鉴。'},
+    {y:-509, a:1, t:'民主与共和国的诞生', p:'雅典 · 罗马', r:'eu',
+     s:'“民主”和“共和国”这两个词，都来自两千多年前的地中海。',
+     d:['公元前509年前后，罗马人驱逐了最后一位国王，宣誓不再让一人独裁，建立了一个由贵族元老院和民选官员共同治理的国家——他们称之为“res publica”，意为“公共事务”。同一时期，雅典经过改革，让公民大会成为最高权力机关，成年男性公民都可以参加投票、抽签担任公职。',
+        '此后两百年，雅典经历了希波战争的胜利、伯里克利时代的鼎盛，以及与斯巴达的伯罗奔尼撒战争（前431—前404）的失败。罗马则一步步统一意大利，开始向外扩张。',
+        '必须记住的是，雅典民主只属于成年男性公民。妇女、外邦人和人数众多的奴隶都被排除在外。'],
+     w:'民主与共和国是人类政治制度的两次伟大实验。今天的议会、选举、任期和陪审团，都能在这里找到源头。'},
+    {y:-336, y2:-323, t:'亚历山大东征', p:'希腊 → 埃及 → 中亚 · 印度', r:'eu',
+     s:'一场十三年的远征，把希腊文化一直带到中亚和印度。',
+     d:['公元前336年，20岁的亚历山大继承马其顿王位。此后十三年，他率军击败波斯帝国，攻占埃及，越过中亚，一直打到印度河流域。前323年，他在巴比伦病逝，年仅32岁，身后没有留下继承人，帝国很快被将领们瓜分。',
+        '但这趟远征留下了一种持久的文化融合：希腊语成为从地中海到中亚的通用语；埃及的亚历山大里亚成为学术中心，其图书馆收藏了数十万卷莎草纸书；在今天的巴基斯坦和阿富汗，希腊式的雕塑手法被用来塑造佛像，形成了“犍陀罗艺术”。'],
+     w:'“希腊化时代”让东西方第一次深度接触。几百年后，佛教艺术正是沿着这条路传入中国的。'},
+    {y:-322, a:1, t:'孔雀王朝与阿育王', p:'印度', r:'sa',
+     s:'一位征服者放下屠刀，把佛教送出了印度。',
+     d:['亚历山大撤走后，一位名叫旃陀罗笈多的年轻人推翻了印度的难陀王朝，约于公元前322年建立孔雀王朝——印度历史上第一个基本统一次大陆的帝国。',
+        '他的孙子阿育王（约前268—前232年在位）即位后发动了对东部羯陵伽国的战争。按照他留下的碑文，这场战争造成十多万人死亡。阿育王在铭文中表达了对杀戮的悔恨，皈依佛教，并派出使团前往斯里兰卡和希腊化各国。',
+        '他在印度各地竖立起打磨光滑的石柱，把治国理念刻在上面。其中的狮子柱头，今天成了印度的国徽。'],
+     w:'阿育王让佛教从印度的一个地方性教派，变成了世界性宗教。他也留下了一个罕见的例子：一个帝国主动宣扬宽容与非暴力。'},
+    {y:-221, t:'秦统一中国', p:'中国', r:'ea',
+     s:'统一文字、货币与度量衡——此后两千年的制度模板在这里定型。',
+     d:['从公元前230年起，秦王嬴政用十年时间先后灭掉韩、赵、魏、楚、燕、齐六国，于前221年结束了春秋战国五百多年的分裂。他给自己起了一个前所未有的称号：“始皇帝”。',
+        '秦废除分封，推行郡县制，官员由中央任免；统一文字、货币、度量衡和车轨的宽度；修建驰道，连接各国旧城墙，形成早期长城。郡县制取代分封制，成为此后两千年中国中央集权的基本模式。',
+        '但秦朝以严刑峻法和沉重劳役著称。前210年始皇死后，民众很快起义，帝国仅存在了十五年便告崩溃。'],
+     w:'秦奠定了中国作为统一多民族国家的基本框架。“大一统”从此成为中国历史最顽强的主线之一。'},
+    {y:-202, t:'汉朝与丝绸之路', p:'中国', r:'ea',
+     s:'“汉人”“汉字”的名字，来自这个王朝。',
+     d:['秦朝崩溃后，刘邦在楚汉之争中战胜项羽，于公元前202年建立汉朝。汉武帝在位的五十四年里（前141—前87），汉朝北击匈奴，派张骞出使西域，并“罢黜百家，独尊儒术”。司马迁也在这一时期完成了中国第一部纪传体通史《史记》。',
+        '张骞的两次出使（前138年、前119年）原本是为了寻找盟友，却无意间打通了一条横贯亚洲的商路。中国的丝绸经中亚运往波斯和罗马，这条商路后来被称为“丝绸之路”。它运送的不只是货物，还有佛教、造纸术，可能还有瘟疫。',
+        '公元166年，《后汉书》记载“大秦王安敦”的使者到达汉朝——他们很可能是罗马帝国治下的商人。两大帝国隔着欧亚大陆，终于有了间接的接触。'],
+     w:'汉朝与罗马大致同时，人口都在五六千万左右，却几乎互不了解。它们各自奠定的政治与文化传统，至今仍在影响东西方。'},
+    {y:-27, y2:180, t:'罗马帝国', p:'地中海世界', r:'eu',
+     s:'“条条大路通罗马”不是夸张——罗马人修了约八万公里硬面道路。',
+     d:['罗马用了两百年征服地中海世界。公元前3世纪到前2世纪，它通过三次布匿战争消灭了劲敌迦太基，吞并了希腊。随着领土扩大，共和国的制度失灵，内战不断。前44年，凯撒在元老院被刺杀；前27年，他的养子屋大维获得“奥古斯都”的尊号，成为第一位皇帝。',
+        '此后约两百年的“罗马和平”时期，帝国囊括今天的西班牙、法国、意大利、巴尔干、土耳其、北非、埃及和西亚。它修筑道路、输水道、公共浴场和竞技场，用罗马法和拉丁语治理——拉丁语后来演化成法语、意大利语、西班牙语等语言。79年，维苏威火山爆发，掩埋了庞贝城。',
+        '公元380年，基督教被定为国教。395年，帝国永久分为东西两部分。西部在内部危机与日耳曼人的入侵中走向崩溃，东部则又延续了一千年。'],
+     w:'罗马给欧洲留下了法律、语言、基督教和“帝国”的观念。此后欧洲的强国，从查理曼到俄国沙皇，都自称是罗马的继承人。'},
+    {y:-4, y2:30, a:1, t:'基督教的诞生与“公元”', p:'罗马帝国 · 巴勒斯坦地区', r:'wa',
+     s:'全世界通行的纪年方式，起源于罗马帝国边陲的一场宗教运动。',
+     d:['耶稣大约于公元前4年出生在罗马帝国的犹太行省，在加利利一带传教，约公元30年前后被罗马总督彼拉多钉死在十字架上。他的门徒宣称他死后复活，并继续传播他的教导。使徒保罗把这一信仰带向非犹太人的世界。',
+        '基督教最初受到罗马当局迫害，却在中下层民众中稳步传播。313年，皇帝君士坦丁颁布“米兰敕令”，承认其合法；380年，它成为罗马国教。今天基督教约有二十多亿信徒，是世界上信徒最多的宗教。',
+        '“公元”则以耶稣的诞生之年为元年——这个纪年法由6世纪的修士狄奥尼修斯设计。他后来被证明算错了几年，耶稣其实生于公元前。但在他之前，没有人想到要把耶稣的诞辰当作纪年的起点。'],
+     w:'基督教塑造了欧洲、美洲和非洲大片地区的道德、历法与艺术。“公元前 / 公元”的划分，也从一个侧面说明了它的影响之大。'},
+    {y:105, t:'造纸术', p:'中国 · 洛阳', r:'ea',
+     s:'在纸张普及之前，欧洲抄一本书要用一整群羊的皮。',
+     d:['东汉宫廷官员蔡伦在公元105年向皇帝呈献了一种改进的造纸方法：用树皮、麻头、破布和旧渔网做原料，便宜、轻便，适合书写。纸并非他发明——西汉已经有纸——但经他推广后，纸逐渐取代竹简和丝帛，成为中国的书写材料。',
+        '此后一千年里，造纸术缓慢西传：4世纪传到朝鲜半岛，610年传入日本，8世纪传入阿拉伯世界（751年怛罗斯之战后被俘的唐朝工匠据传起了关键作用），12世纪到达西班牙，13世纪进入意大利，最终取代了欧洲昂贵的羊皮纸。'],
+     w:'知识载体的成本降低，意味着书可以变多、变便宜。没有纸，后来的印刷术、报纸和现代教育都无从谈起。'},
+    {y:220, t:'汉朝灭亡与三国', p:'中国', r:'ea',
+     s:'罗马和汉朝这两大帝国，几乎在同一时代陷入危机。',
+     d:['东汉末年，土地兼并、外戚与宦官交替专权，加上瘟疫与民变，中央权威瓦解。184年黄巾起义爆发后，地方军阀拥兵自重。220年，曹丕迫汉献帝“禅让”，汉朝正式灭亡，中国进入魏、蜀、吴三国鼎立的局面。',
+        '有意思的是，罗马帝国在几乎同一时期也陷入了危机：3世纪中叶的五十年间换了二十多位皇帝，内战、瘟疫与通货膨胀不断。两大帝国在扩张到极限之后，都遭遇了类似的困境。',
+        '中国在589年由隋重新统一，分裂与动荡持续了三百多年；西罗马则再也没有恢复。'],
+     w:'比较不同文明的相似命运，是世界史最迷人的部分：它们彼此独立，却面对着相似的问题。'},
+    {y:320, y2:550, a:1, t:'笈多王朝与“阿拉伯数字”', p:'印度', r:'sa',
+     s:'我们每天使用的数字，其实来自印度。',
+     d:['公元4世纪初，笈多王朝在印度北部崛起，此后约两百年是印度古典文化的黄金时代：戏剧与诗歌繁荣，数学与天文学突飞猛进。剧作家迦梨陀娑大约就生活在这一时期。',
+        '印度学者发展出以十进制和位值记数为核心的记数体系；到7世纪，婆罗摩笈多首次系统地把“零”当作一个数字来运算。这套数字后来被阿拉伯学者采用，又经他们传入欧洲，因此被欧洲人称为“阿拉伯数字”。'],
+     w:'位值记数加上“零”，让计算变得容易。12世纪，斐波那契把它介绍给欧洲，这是后来商业、科学和工程发展的基础设施。'},
+    {y:476, t:'西罗马帝国灭亡', p:'意大利 · 拉文纳', r:'eu',
+     s:'一个十几岁的男孩被赶下台，欧洲的历史翻开了新的一页。',
+     d:['4世纪末，来自中亚草原的匈人向西推进，迫使日耳曼各部族涌入罗马境内。476年，日耳曼雇佣军首领奥多亚克废黜了西罗马最后一位皇帝——年仅十几岁的罗慕路斯·奥古斯都路斯，把皇帝的徽章送还给东方。这个日子后来被视为“西罗马帝国灭亡”和欧洲中世纪的开端。',
+        '在此前后，日耳曼人在帝国废墟上建立起一系列王国：法兰克人在高卢，西哥特人在西班牙，盎格鲁—撒克逊人渡海进入不列颠。东罗马（拜占庭）则继续存在，又延续了近一千年。'],
+     w:'“灭亡”更像一次缓慢的转型，而非突然的灾难：罗马的道路、法律和教会大多保留了下来，并与日耳曼传统融合成新的欧洲文明。'}
+  ]
+},
+{
+  id:'mid', name:'中世纪', range:'公元500年 — 约1450年', start:500, end:1450,
+  tagline:'信仰的时代，也是贸易、大学与技术传播的时代。',
+  events:[
+    {y:529, y2:565, t:'拜占庭与查士丁尼', p:'君士坦丁堡', r:'eu',
+     s:'东罗马要收复失地，并给后世留下一部法典。',
+     d:['西罗马灭亡后，东罗马继续存在，首都君士坦丁堡是当时欧洲最大的城市。527年，查士丁尼一世即位，他梦想恢复罗马的荣光：派军收复了北非和意大利，重建圣索菲亚大教堂（537年落成），并于529—534年主持编成《民法大全》。',
+        '《民法大全》整理了罗马法的精华，后来成为欧洲大陆各国法律体系（“大陆法系”）的基础。',
+        '但帝国也付出了惨重代价。541—542年，一场大瘟疫（“查士丁尼瘟疫”）横扫地中海，据估计夺走数千万人的生命；刚收复的意大利在连年战争中一片废墟。'],
+     w:'拜占庭是罗马与中世纪欧洲之间的桥梁：它保存了希腊罗马典籍和罗马法，又把基督教传给了斯拉夫人。'},
+    {y:600, y2:900, a:1, t:'玛雅古典时期', p:'中美洲 · 危地马拉、墨西哥', r:'am',
+     s:'在西班牙人到来前一千年，玛雅人已经发明了“零”。',
+     d:['大约在公元250年到900年间，玛雅人在今天危地马拉、墨西哥南部和洪都拉斯的热带雨林里建立了蒂卡尔、帕伦克、科潘等城邦。它们像希腊城邦一样彼此独立、时分时合，却共用一套文字、历法和宗教。玛雅文字是美洲唯一发展成熟的文字系统。',
+        '玛雅人独立发明了“零”的概念，能精确计算太阳年和金星的运行周期，并在缺乏金属工具、轮子和驮畜的条件下建起了高耸的石造金字塔。2012年12月曾闹得沸沸扬扬的“末日预言”，其实只是玛雅长历法中一个周期（约394年）结束的日子。',
+        '约公元900年前后，南部低地的玛雅城市被陆续放弃。干旱、战争、人口压力和森林砍伐很可能共同导致了这场衰落；但玛雅人并没有消失，今天仍有数百万玛雅人生活在中美洲。'],
+     w:'美洲文明是完全独立发展起来的。他们取得的成就说明：文明的“标准答案”不止一种。'},
+    {y:618, y2:907, t:'唐朝与长安', p:'中国', r:'ea',
+     s:'当时世界上最大、最国际化的城市在长安。',
+     d:['589年，隋朝结束了三百多年的分裂。618年建立的唐朝继承了隋的制度：以科举考试选拔官员，以均田制和租庸调制管理农民与赋税。长安城面积达84平方公里，人口约百万，有整齐的棋盘街坊、东西两市，以及来自中亚、日本、朝鲜半岛和波斯的商人与留学生。',
+        '唐朝是中国诗歌的黄金时代：李白（701—762）与杜甫（712—770）相差十一岁，却在同一场浩劫中颠沛流离。751年，唐军在怛罗斯败于阿拉伯帝国；755年，安史之乱爆发，唐朝由盛转衰。',
+        '日本先后派出十多批“遣唐使”，回国后效仿唐朝进行改革（646年“大化改新”），奈良的平城京就是仿照长安设计的。'],
+     w:'唐朝把中国的文化影响力推到顶峰。“唐人”至今仍是海外华人社区的称呼。'},
+    {y:622, y2:750, t:'伊斯兰教的兴起', p:'阿拉伯半岛 · 麦地那', r:'wa',
+     s:'一百年内，一个新宗教从沙漠走向横跨三洲的帝国。',
+     d:['约610年，麦加商人穆罕默德（约570—632）宣称受到天使启示，开始宣讲只信奉唯一真主的宗教。622年，他率信众迁往麦地那，建立了第一个穆斯林共同体——这一年成为伊斯兰历的元年。到他去世时，阿拉伯半岛大部已皈依伊斯兰教。',
+        '此后一个世纪，阿拉伯人接连征服波斯萨珊帝国、拜占庭的叙利亚、埃及和北非，711年渡过直布罗陀海峡进入西班牙，732年在法国图尔附近被法兰克人挡住。一个东起印度河、西到大西洋的帝国就此形成。',
+        '伊斯兰教今天有约19亿信徒。穆斯林每天五次朝麦加方向礼拜；“伊斯兰”一词的本意是“顺服（真主）”。'],
+     w:'伊斯兰文明此后成为连接东西方的枢纽：中国的造纸术、印度的数字、希腊的哲学，都经由阿拉伯语世界传向欧洲。'},
+    {y:793, y2:1066, t:'维京时代', p:'斯堪的纳维亚', r:'eu',
+     s:'他们抢劫，也经商、殖民，是欧洲最早到达北美的人。',
+     d:['793年，一伙北方海盗袭击了英格兰的林迪斯法恩修道院，维京时代就此拉开帷幕。此后近三百年里，来自今天的丹麦、挪威和瑞典的航海者乘着狭长的战船，沿河流深入俄罗斯，劫掠法国和不列颠，在地中海做买卖，并定居冰岛、格陵兰。',
+        '约1000年，他们抵达了北美洲的纽芬兰岛，比哥伦布早了约五百年，但定居时间并不长。911年，维京首领罗洛获法国国王册封，建立了诺曼底公国；他的后代在1066年征服英格兰。1066年，挪威国王哈拉德三世在斯坦福桥战死，维京时代通常以这一年画上句号。',
+        '“维京”（víking）在古诺斯语里原指“出海远征”这种行动，而不是一个民族的名称。他们留下的痕迹至今可见：英语里的 they、sky、window、knife、husband 等常用词，都来自维京人的语言。'],
+     w:'维京人把波罗的海、俄罗斯的河流与北大西洋连成一张贸易网，也推动了英格兰、法国和俄罗斯的早期国家形成。'},
+    {y:800, y2:843, t:'查理曼帝国', p:'西欧', r:'eu',
+     s:'罗马之后，西欧第一次被一个人统治。',
+     d:['法兰克国王查理（768—814年在位）南征北战，把今天的法国、德国、意大利北部和低地国家纳入版图。800年圣诞节，他在罗马圣彼得大教堂被教皇利奥三世加冕为“罗马人的皇帝”——这是西罗马灭亡后三百多年里，西欧的第一位皇帝。',
+        '查理曼大力推动教育，要求修道院开办学校，并统一了书写字体。我们今天使用的小写字母，就脱胎于当时的“加洛林小草书体”。',
+        '843年，他的三个孙子签订《凡尔登条约》，把帝国一分为三——这三块土地，后来大致演变为法国、德国和意大利。962年，东法兰克国王奥托一世由教皇加冕，开创了“神圣罗马帝国”。'],
+     w:'“皇帝由教皇加冕”这一幕，定下了中世纪西欧教权与王权既相互需要、又相互争斗的基调。'},
+    {y:830, y2:1258, a:1, t:'巴格达的“智慧宫”', p:'伊拉克 · 巴格达', r:'wa',
+     s:'“代数”和“算法”这两个词，都来自这里。',
+     d:['750年，阿拔斯王朝推翻倭马亚王朝，762年定都于新建的圆形城市巴格达。哈里发马蒙约在830年设立“智慧宫”，组织学者把希腊、波斯和印度的典籍译成阿拉伯语：柏拉图、亚里士多德、托勒密、《几何原本》和印度天文学著作都位列其中。',
+        '数学家花剌子密（约780—850）在这里写下《还原与对消计算概要》，“代数”（algebra）一词即出自书名，“算法”（algorithm）则来自他的名字。他介绍的印度十进制数字，后来传遍全世界。',
+        '伊本·西那的《医典》直到17世纪仍是欧洲医学院的教科书；伊本·海赛姆的光学实验被视为科学方法的开端之一。1258年，蒙古军队攻陷巴格达，伊斯兰黄金时代落幕。'],
+     w:'当西欧正在从罗马崩溃中恢复时，阿拉伯语世界保存并大大推进了古代学问，为日后的欧洲文艺复兴和科学革命备好了火种。'},
+    {y:960, y2:1279, t:'宋代的“经济革命”', p:'中国', r:'ea',
+     s:'纸币、活字印刷和指南针航海，都出现在这个朝代。',
+     d:['960年建立的宋朝在军事上并不强：它先后被北方民族建立的辽、西夏、金压制，1127年失去北方，1279年被元朝取代。但它的经济、科技与文化成就，在当时的世界上首屈一指。11世纪末人口突破一亿；汴京（今开封）、临安（今杭州）人口都超过百万。',
+        '毕昇在1040年代发明了活字印刷。世界最早的纸币“交子”出现在四川，1024年由官方正式发行。指南针被用于航海，火药开始用于战争。宋朝的铁产量之高，要到工业革命前夜的欧洲才能再次看到。',
+        '范仲淹、王安石、苏轼、司马光、朱熹、李清照、辛弃疾……这些名字都出自宋朝。张择端的《清明上河图》描绘了汴京城里的店铺、酒楼、漕船和各色人等。'],
+     w:'宋朝常被称为“中国的近代早期”。它向世界史提出了一个问题：如果没有后来的中断，这样的经济和技术发展会走向何方？'},
+    {y:1088, y2:1300, a:1, t:'中世纪大学与哥特式大教堂', p:'博洛尼亚 · 巴黎 · 牛津', r:'eu',
+     s:'“黑暗时代”其实点着灯——世界上最早的大学就诞生于此。',
+     d:['1088年前后，意大利的博洛尼亚出现了欧洲最早的大学，最初以教授罗马法闻名。此后两个世纪，巴黎、牛津、剑桥、萨拉曼卡等大学相继建立。它们有章程、学位、考试和相对独立的自治权，今天大学的基本结构由此定型。',
+        '同一时期，亚里士多德的著作经阿拉伯语和希腊语重新译成拉丁语，震动了欧洲思想界。托马斯·阿奎那（1225—1274）把它与基督教神学结合，创立了“经院哲学”。',
+        '1140年前后，巴黎近郊的圣但尼修道院率先采用尖拱和飞扶壁，开启了哥特式建筑。此后两百年，欧洲建起了数百座高耸的大教堂——沙特尔、巴黎圣母院、科隆大教堂，至今仍令我们仰望。'],
+     w:'大学、经院哲学和大教堂共同说明：中世纪并不是停滞的，它在为后来的科学革命和城市文明积蓄力量。'},
+    {y:1096, y2:1291, t:'十字军东征', p:'地中海东部', r:'eu',
+     s:'两百年的宗教战争，留下的是贸易与知识，也是长期的敌意。',
+     d:['1054年，基督教正式分裂为西边的天主教和东边的东正教。1071年，塞尔柱突厥人在曼齐刻尔特战役中击败拜占庭，教皇乌尔班二世遂于1095年呼吁西方基督徒前往东方援助。1096年，第一次十字军出发，1099年攻占耶路撒冷。',
+        '此后两百年里共发动了多次东征。1187年，萨拉丁夺回耶路撒冷；1204年，第四次十字军干脆攻陷并洗劫了同为基督教城市的君士坦丁堡。到1291年，十字军在东方最后一个据点阿卡失守，这场运动宣告终结。',
+        '同一年代，1066年诺曼底公爵威廉征服英格兰，法国文化与语言随之进入英国——今天英语里大量的法语词汇由此而来。'],
+     w:'十字军东征没有实现目标，却加剧了基督教世界与伊斯兰世界的敌意，也促使欧洲人接触到东方的商品、技术与知识。'},
+    {y:1206, y2:1279, t:'蒙古帝国', p:'蒙古草原 → 欧亚大陆', r:'gl',
+     s:'历史上疆域最连绵的陆地帝国，也是一次意外的“全球化”。',
+     d:['1206年，铁木真统一蒙古各部，被尊为“成吉思汗”。他和子孙在七十年间征服了从朝鲜半岛到匈牙利的辽阔土地：1227年灭西夏，1234年灭金，1258年攻陷巴格达，1279年灭南宋。蒙古骑兵靠严格的纪律、骑射本领和快速传递军情的驿站体系取胜。',
+        '蒙古的征服极为残酷，许多城市被屠戮一空，人口损失难以计数。但帝国稳定之后，横贯欧亚的道路变得空前安全，商旅、使节、工匠和教士往来不绝，史称“蒙古和平”。1271年，17岁的威尼斯人马可·波罗随父亲和叔叔启程前往中国，后来在忽必烈的朝廷中效力多年。',
+        '沿着同样的道路，中国的火药、印刷术和指南针传向西方——1347年横扫欧洲的黑死病，也很可能循此而来。'],
+     w:'蒙古帝国是现代之前最接近“世界体系”的存在。它把东亚、中亚、中东和欧洲直接连在一起，也以最惨痛的方式展示了征服的代价。'},
+    {y:1215, t:'《大宪章》', p:'英格兰', r:'eu',
+     s:'国王也在法律之下——这一原则被写进了一份羊皮纸文件。',
+     d:['1215年6月15日，英格兰国王约翰在泰晤士河畔的兰尼米德，被迫接受一群反叛贵族提出的条款。这份文件后来被称为《大宪章》。它限制国王随意征税和逮捕的权力，并承诺任何自由人“非经同侪之合法裁判或依国法”，不得被逮捕、监禁或放逐。',
+        '约翰很快反悔，教皇也宣布它无效。但他的继承者为了换取政治支持，不得不一再重新颁布它。到了17世纪，议会领袖们又重新“发现”了它，用它来对抗斯图亚特王朝的专权。'],
+     w:'《大宪章》的具体条款大多早已失效，但“权力必须受约束”的理念，成为英国宪政、美国宪法和《世界人权宣言》的精神源头。'},
+    {y:1324, t:'曼萨·穆萨的朝圣', p:'西非 · 马里帝国', r:'af',
+     s:'史上最富有的人之一，用一次朝圣让整个地中海记住了西非。',
+     d:['13世纪，西非的马里帝国控制了尼日尔河上游肥沃的农田和撒哈拉南缘的金矿。1324年，国王曼萨·穆萨带着庞大的随行队伍和大量黄金，从首都出发穿越撒哈拉沙漠前往麦加朝圣。据阿拉伯史学家记载，他一路施舍豪礼，开罗的金价因此多年低迷。',
+        '朝圣归来后，他带回了学者和建筑师，廷巴克图逐渐成为伊斯兰世界的学术重镇。那里的桑科雷清真寺聚集了大批学生，留下的数十万册手稿中有许多保存至今。',
+        '与此同时，非洲东部沿海的基尔瓦、蒙巴萨等斯瓦希里城邦，正用黄金、象牙和奴隶同阿拉伯、波斯、印度甚至中国交换丝绸与瓷器；南部非洲的绍纳人则砌起了大津巴布韦的石墙。'],
+     w:'中世纪的非洲并不是“没有历史”的大陆。它通过横贯沙漠和印度洋的贸易，始终是欧亚经济圈的一部分。'},
+    {y:1347, y2:1351, t:'黑死病', p:'欧洲 · 西亚 · 北非', r:'eu',
+     s:'四年之间，欧洲约三分之一到一半的人口死去。',
+     d:['1347年，载着染疫人员的商船从黑海驶入西西里岛。随后四年里，鼠疫席卷欧洲、西亚和北非。欧洲大约有三分之一到二分之一的人口死亡，一些城市失去了一半以上的居民。',
+        '劳动力骤减，彻底改变了社会：幸存的农民和工匠可以要求更高的报酬，农奴制开始松动；部分农民为争取权利揭竿而起（如1381年英国的瓦特·泰勒起义）。少数历史学家甚至认为，黑死病带来的高工资，为欧洲日后走上不同的发展道路埋下了伏笔。',
+        '同时期的欧洲正在进行英法百年战争（1337—1453）。1429年，农家少女贞德率军解了奥尔良之围；1431年她被处以火刑，年仅19岁。'],
+     w:'黑死病是历史上最严重的瘟疫之一。它改变的不只是人口，还有人们对教会、权威和人生的态度——几十年后，文艺复兴在意大利兴起。'},
+    {y:1368, y2:1644, t:'明朝与紫禁城', p:'中国', r:'ea',
+     s:'一座城、一套官僚制度，统治着世界上规模庞大的人口。',
+     d:['1368年，出身贫农、做过和尚的朱元璋驱逐蒙古统治者，建立明朝。他的儿子永乐帝迁都北京，1406—1420年间修建了占地72万平方米的宫殿建筑群——紫禁城。这里从此是中国的权力中心，直到1912年。',
+        '明朝恢复了科举，编纂了约有3.7亿字的《永乐大典》，派郑和率船队远航。16世纪，美洲的玉米、甘薯和花生经海路传入中国，粮食产量增加，人口在明朝末年接近两亿。',
+        '明朝中后期商品经济发达，江南市镇繁荣，《本草纲目》《天工开物》《徐霞客游记》都诞生于这一时期。但政治日趋僵化，加之后期小冰期带来的旱灾、农民起义与东北满洲的崛起，1644年李自成攻入北京，崇祯帝自缢，明朝灭亡。'],
+     w:'明朝是汉族建立的最后一个王朝。它的繁荣与封闭、开放与僵化，常常被后人放在一起比较。'},
+    {y:1405, y2:1433, t:'郑和下西洋', p:'中国 → 印度洋', r:'ea',
+     s:'比哥伦布早近90年，船队规模是对方的数十倍。',
+     d:['1405年，明成祖派宦官郑和率船队出使“西洋”。到1433年，郑和先后七次远航，最远到达东非海岸和红海沿岸。首次下西洋有大宝船六十余艘、人员两万七千多人。相比之下，哥伦布1492年只有三艘船，旗舰的长度不超过25米。',
+        '郑和的船队带去丝绸、瓷器和铜钱，带回香料、珍禽异兽和各国使节。这是一次国家主导的“朝贡贸易”与外交展示，而非殖民征服——明朝没有在海外占领土地、建立殖民地。',
+        '1433年后，明朝转向内敛，停止大规模远航。几十年后，小小的葡萄牙船队绕过非洲，开始建立从印度洋到东南亚的海上帝国。'],
+     w:'郑和下西洋与地理大发现常被放在一起比较。问题不在于“谁先到达”，而在于：一个有能力远航的国家，为什么会选择停下？'},
+    {y:1440, a:1, t:'古腾堡印刷术', p:'德意志 · 美因茨', r:'eu',
+     s:'在印刷机之前，抄一本书要几个月；之后，只要几天。',
+     d:['中国早在11世纪就发明了活字印刷，朝鲜在15世纪大量使用金属活字。约1440年，德意志金匠古腾堡把已有的几项技术——金属活字、油性油墨和螺旋压榨机——组合成一套高效的印刷系统。1455年前后，他的《圣经》付印，每页42行，字迹工整如手抄。',
+        '此后50年里，欧洲印刷了两三万种、上千万册图书，印刷坊遍布两百多个城市。书籍价格骤降，知识不再被教会和少数书吏垄断。',
+        '1517年，马丁·路德的宗教改革檄文借助印刷机传遍德意志，几周之内家喻户晓。古腾堡的发明，无意间成了宗教改革、科学革命和启蒙运动的助推器。'],
+     w:'印刷术被称为“改变世界的发明”。每一次信息复制成本的大幅下降——印刷、广播、互联网——都会引起社会的深刻变革。'}
+  ]
+}
+];
+
+// 六大时代（下）：近代早期、革命与帝国、现代世界
+const ERAS_B=[
+{
+  id:'em', name:'近代早期', range:'约1450年 — 1800年', start:1450, end:1800,
+  tagline:'印刷术、大航海、宗教改革与科学革命，世界真正连成一体。',
+  events:[
+    {y:1450, y2:1600, a:1, t:'文艺复兴', p:'意大利 · 佛罗伦萨', r:'eu',
+     s:'艺术家们重新发现了古典世界，也重新发现了人。',
+     d:['14世纪的意大利城市佛罗伦萨、威尼斯十分富裕，商人和银行家出资赞助艺术。学者们重新阅读古希腊罗马的典籍，艺术家则把目光从神转向人。这场文化运动从14世纪延续到16世纪，后世称之为“文艺复兴”（意为“重生”）。',
+        '1401年，佛罗伦萨为洗礼堂的青铜门举行设计竞赛，常被视为文艺复兴艺术的开端。此后一百多年里，达·芬奇画了《蒙娜丽莎》和《最后的晚餐》，米开朗基罗雕刻了《大卫》并为西斯廷礼拜堂绘制穹顶画，拉斐尔的圣母像温柔典雅。美第奇家族是这些艺术家最重要的赞助人。',
+        '建筑师布鲁内莱斯基在1420—1436年间为佛罗伦萨圣母百花大教堂砌起了巨大的穹顶，至今仍是这座城市的标志。'],
+     w:'文艺复兴开创了对人的尊严、理性与创造力的信念。它没有否定宗教，但把“人”重新放到了世界的中心。'},
+    {y:1453, t:'君士坦丁堡陷落', p:'拜占庭帝国', r:'eu',
+     s:'一千多年的罗马帝国落幕，一位年轻的苏丹走进了圣索菲亚。',
+     d:['1453年4月，21岁的奥斯曼苏丹穆罕默德二世率军围攻君士坦丁堡。他运来了巨型青铜炮，又把战船从陆地上拖进金角湾。5月29日城破，末代皇帝君士坦丁十一世战死，延续超过一千年的拜占庭帝国终结。',
+        '奥斯曼人把这座城市定为新都，圣索菲亚大教堂被改为清真寺，东正教的中心则逐渐转移到莫斯科——“第三罗马”的说法由此兴起。同一年，英法百年战争宣告结束。许多历史学家把1453年前后看作中世纪的结束。',
+        '拜占庭学者带着古希腊典籍逃往意大利，推动了文艺复兴。传统看法认为，奥斯曼控制东西方商路，促使西欧人另辟航线通往东方——不过葡萄牙的航海探索，在此之前就已经开始了。'],
+     w:'一座城市的陷落，同时结束了古典的余晖和一个时代。此后，世界的重心开始从地中海转向大西洋。'},
+    {y:1492, t:'哥伦布抵达美洲', p:'西班牙 → 加勒比海', r:'am',
+     s:'两个原本隔绝的世界，从此被绑在一起。',
+     d:['1492年8月3日，热那亚航海家克里斯托弗·哥伦布带着西班牙国王的资助，率三艘船西行，想找一条通往亚洲的航路。10月12日，他在巴哈马群岛的一座小岛登陆，以为自己到达了印度——所以他把当地人称为“印第安人”。直到去世，他都不知道自己踏上的是一块欧洲人不知道的大陆。',
+        '这一年，西班牙还完成了另一件大事：攻陷格拉纳达，结束了近八百年的“再征服运动”，随后驱逐了不肯改宗的犹太人。',
+        '此后三十年，欧洲人迅速绘出美洲的轮廓。意大利航海家亚美利哥·韦斯普奇判断这是一块“新大陆”，1507年绘制的世界地图以他的名字命名它——“亚美利加”。'],
+     w:'哥伦布的航行开启了“哥伦布大交换”：动植物、疾病、人口和文化在两个半球之间大规模流动，深刻改变了整个地球的生态和历史。'},
+    {y:1498, t:'达·伽马抵达印度', p:'葡萄牙 → 印度洋', r:'gl',
+     s:'绕过非洲的好望角，欧洲人第一次由海路直达亚洲。',
+     d:['葡萄牙地处欧洲边陲，人口不过百余万。自15世纪初起，它的船队每年沿着非洲西岸向南推进一点。1488年，迪亚士绕过非洲南端的好望角；1497年7月，达·伽马率四艘船从里斯本出发。',
+        '为了利用季风和洋流，船队先向西南深入大西洋，画出一道巨大的弧线，再绕过好望角驶入印度洋。1498年5月，他们抵达印度西南海岸的卡利卡特——香料之路的终点。',
+        '此后一个世纪，葡萄牙凭借舰炮控制了从东非、印度、马六甲到中国澳门（1557年起租居）的贸易据点。1494年的《托尔德西里亚斯条约》已经把世界一分为二：西半球归西班牙，东半球归葡萄牙。'],
+     w:'欧洲人从海路抵达亚洲，人类历史上第一次真正意义上的“全球联系”开始了。'},
+    {y:1517, y2:1648, t:'宗教改革', p:'德意志 · 维滕贝格', r:'eu',
+     s:'一纸檄文，让西部教会分裂，也改变了欧洲的政治格局。',
+     d:['1517年10月31日，德意志修士马丁·路德把批评教会售卖“赎罪券”的《九十五条论纲》贴在维滕贝格城堡教堂门口。印刷机让这份文件在两周内传遍德意志。路德主张人只能靠信仰得救，权威只在《圣经》。',
+        '很快，各地诸侯纷纷改宗新教，农民起义和宗教战争接踵而至。天主教会内部则开始了“反宗教改革”。1555年，皇帝与新教诸侯达成《奥格斯堡和约》，确立“教随国定”原则。',
+        '宗教冲突最终引爆了1618—1648年的三十年战争。1648年的《威斯特伐利亚和约》结束了战争，也确立了一项新原则：各国主权平等、互不干涉内政。现代国际关系体系通常以此为起点。'],
+     w:'宗教改革打破了西欧基督教世界的一体化，促进了民族国家、识字率和个人良心观念的成长。'},
+    {y:1519, y2:1522, t:'第一次环球航行', p:'西班牙 → 世界', r:'gl',
+     s:'五艘船出发，一艘船归来：地球确实是圆的。',
+     d:['1519年9月，葡萄牙人麦哲伦在西班牙国王支持下，率五艘船、约270人向西出发寻找香料群岛。1520年11月，船队穿过南美洲尖端一条曲折的海峡（后称麦哲伦海峡），进入一片风平浪静的大洋——麦哲伦称之为“太平洋”。',
+        '船员们靠锯末和皮革熬过了三个多月没有新鲜食物的横渡。1521年3月船队抵达菲律宾，麦哲伦在介入当地冲突时被杀。',
+        '1522年9月，只剩18人的“维多利亚号”返回西班牙，完成了人类历史上第一次环球航行。这次航行历时近三年，证明了地球是圆的，而且大部分表面是海洋。此后几十年，欧洲人绘出了越来越准确的世界地图。'],
+     w:'环球航行把所有大陆和大洋连成一张地图。全球贸易和真正意义上的全球化，由此开始。'},
+    {y:1519, y2:1533, t:'西班牙征服美洲', p:'墨西哥 · 秘鲁', r:'am',
+     s:'几百名西班牙人击溃了两个庞大帝国，背后真正的杀手是病毒。',
+     d:['1519年，科尔特斯率约500名西班牙人进入中美洲。两年后，阿兹特克帝国的首都特诺奇蒂特兰陷落——这座湖上城市约有20万人口，比当时绝大多数欧洲城市都大。1532年，皮萨罗率不足200人伏击并俘虏了印加皇帝，次年推翻了美洲最大的帝国。',
+        '西班牙人靠的是火枪、钢剑、马匹，更是与当地盟友的合作。但最致命的武器是疾病：美洲原住民对欧洲和非洲传来的天花、麻疹、流感毫无免疫力。据估计，在此后一个多世纪里，美洲原住民人口减少了九成。',
+        '西班牙从美洲掠夺了大量白银。16—18世纪，美洲出产的白银约占全世界的七八成，其中相当一部分经马尼拉流入中国。'],
+     w:'这是世界史上最惨重的人口灾难之一。它也彻底改变了全球人口的分布——大量非洲奴隶被运往美洲，填补劳动力的空缺。'},
+    {y:1520, y2:1683, t:'奥斯曼帝国', p:'土耳其 · 伊斯坦布尔', r:'wa',
+     s:'16世纪世界上最强大的国家之一，横跨欧亚非三洲。',
+     d:['奥斯曼人原是安纳托利亚的一个突厥小部族。1453年攻陷君士坦丁堡，1517年征服埃及，把伊斯兰教的哈里发头衔握在手中。1520—1566年苏莱曼大帝在位期间，帝国达到鼎盛：它统治着巴尔干、安纳托利亚、中东、北非和黑海，舰队横行地中海。',
+        '苏莱曼主持编纂法典，被臣民称为“立法者”；他重建耶路撒冷城墙，并用建筑师锡南设计的清真寺、桥梁和浴场装点帝国。帝国允许宗教社团自治，东正教徒和犹太教徒只要纳税便可保留信仰。',
+        '1683年，奥斯曼大军围攻维也纳失败，从此由盛转衰。此后它又延续了二百多年，直到第一次世界大战后解体。今天的中东版图，很大程度上就是在这片废墟上划出来的。'],
+     w:'奥斯曼帝国是欧洲人眼中最熟悉的“东方”。它既是贸易伙伴和军事威胁，也是欧洲国际政治中不可或缺的一环。'},
+    {y:1526, y2:1857, t:'莫卧儿帝国', p:'印度', r:'sa',
+     s:'泰姬陵的建造者，统治着世界上最富庶的地区之一。',
+     d:['1526年，中亚的巴布尔在帕尼帕特战役中击败德里苏丹，建立了莫卧儿帝国。他的孙子阿克巴（1556—1605年在位）把疆域扩展到印度大部。阿克巴废除了非穆斯林的人头税，与拉杰普特王公联姻，让印度教徒担任高官。',
+        '阿克巴的孙子沙贾汗为亡妻建造了泰姬陵（1632—1653年）。17—18世纪的印度是世界主要的棉纺织品产地。据经济史学者的估算，1700年前后印度约占世界经济总量的四分之一，与中国不相上下。',
+        '沙贾汗的儿子奥朗则布把帝国扩张到极盛，却因长期战争和宗教政策激化了矛盾。1707年他去世后，帝国迅速衰落。欧洲的贸易公司趁虚而入，最终由英国东印度公司接管了印度。'],
+     w:'莫卧儿与奥斯曼、萨法维波斯并称三大“火药帝国”。它们的遗产——语言、建筑、饮食——至今仍是各自地区文化的一部分。'},
+    {y:1543, y2:1687, t:'科学革命', p:'欧洲', r:'eu',
+     s:'哥白尼把地球从宇宙中心挪开，牛顿解释了苹果为什么落地。',
+     d:['1543年，哥白尼在临终前出版《天体运行论》，提出地球和行星围绕太阳运转；同年，维萨里的《人体构造》纠正了古代流传下来的许多解剖错误。这两本书常被视为科学革命的开端。',
+        '1609年，伽利略第一次把望远镜指向天空，看到了木星的卫星和月亮上的环形山。同年，开普勒发现行星沿椭圆轨道运行。1633年，伽利略因宣扬日心说受到教会审判，但这已无法阻止新观念的传播。',
+        '1687年，牛顿出版《自然哲学的数学原理》，用三条运动定律和万有引力定律，统一解释了从苹果落地到行星运行的一切运动。科学从此成为一种方法：观察、实验、数学、可以重复验证。'],
+     w:'科学革命改变了人类理解世界的方式。它相信自然有规律，而规律可以被人的理性发现——这种信念随后催生了启蒙运动和工业革命。'},
+    {y:1571, y2:1815, a:1, t:'白银与全球贸易', p:'美洲 → 马尼拉 → 中国', r:'gl',
+     s:'美洲的白银，中国的商品，第一次把全球经济连成一体。',
+     d:['1565年，西班牙人开辟了横渡太平洋的航线：大帆船从墨西哥的阿卡普尔科出发，把美洲白银运到马尼拉，再换成中国的丝绸和瓷器返航。1571年，西班牙人建起马尼拉城，此后两百多年，这条航线上的贸易络绎不绝。',
+        '同一时期，明朝推行“一条鞭法”，把赋税折成白银缴纳，中国对白银的需求剧增。有学者估计，美洲出产的白银有三分之一到一半最终流入中国。秘鲁的波托西银矿（1545年发现）在海拔四千多米的高原上，迅速膨胀为一座十几万人的城市。',
+        '在这个最早期的“全球化”里，世界各地的商品第一次被同一个市场连接起来：中国的棉布、印度的香料、美洲的甘蔗和烟草、非洲的劳动力、欧洲的银币。'],
+     w:'这段历史提醒我们：早在欧洲工业革命之前，世界经济重心在亚洲。'},
+    {y:1603, y2:1868, t:'江户幕府', p:'日本', r:'ea',
+     s:'260多年的和平，让一个战乱的国家变成了商业繁荣、识字率很高的社会。',
+     d:['1467年“应仁之乱”之后，日本陷入长达一个多世纪的战国时代。1590年，丰臣秀吉统一全国，但他死后部将很快反目。1600年关原之战，德川家康获胜；1603年，他获天皇任命为征夷大将军，在江户（今东京）建立幕府。',
+        '德川幕府让各地大名定期到江户参勤，严禁基督教，并从1630年代起实行“锁国”，只留长崎一处与荷兰、中国通商。此后250多年，日本没有大规模战争，农业、商业和城市文化蓬勃发展，江户人口超过百万。',
+        '和平也带来了文化的繁荣：歌舞伎、浮世绘、俳句（松尾芭蕉，1644—1694）和通俗小说都诞生于这一时期。普通人的识字率之高，在当时的世界上屈指可数。'],
+     w:'江户时代的和平、高识字率和成熟的商业经济，是日本后来能迅速实现明治维新的重要基础。'},
+    {y:1618, y2:1648, t:'三十年战争', p:'欧洲 · 德意志', r:'eu',
+     s:'一场让德意志失去三分之一人口的战争，催生了“主权国家”体系。',
+     d:['1618年，波希米亚新教贵族把两位天主教官员扔出布拉格城堡的窗口，点燃了一场席卷欧洲的战争。宗教矛盾是导火索，但冲突很快演变为法国、西班牙、奥地利、瑞典等国争夺霸权的混战。',
+        '雇佣兵所到之处烧杀劫掠，饥荒与瘟疫接踵而至。战争夺去了德意志地区约三分之一的人口，一些地区十室九空。',
+        '1648年的《威斯特伐利亚和约》重新划定了欧洲版图：荷兰和瑞士的独立获得承认，神圣罗马帝国进一步碎片化。和约确立的原则——每个国家对自己的领土拥有主权、不得干涉他国内政——成为现代国际法的基础。'],
+     w:'这是欧洲第一次召开几乎所有国家参加的大规模和会。今天的“主权国家”观念，通常追溯到这个和约。'},
+    {y:1644, y2:1912, t:'清朝', p:'中国', r:'ea',
+     s:'近代中国的疆域在清朝基本定型，人口在百年间翻了一倍。',
+     d:['1644年，李自成攻陷北京后，明朝山海关守将吴三桂引清军入关。满洲人建立的清朝用了约四十年统一全国。康熙帝（1661—1722年在位）平定三藩、收复台湾、与俄国签订《尼布楚条约》（1689年），奠定了近代中国的疆域基础。',
+        '18世纪是清朝的盛世。雍正、乾隆年间，摊丁入亩的税制改革取消了人头税，加上玉米、甘薯等美洲作物的推广，人口从1700年的约一亿五千万增长到1800年的约三亿，1850年前后超过四亿。',
+        '但同一时期，欧洲经历了科学革命和启蒙运动。1757年起，清朝把对外贸易限制在广州一口。1840年，鸦片战争爆发，清朝在工业化国家面前不堪一击。1912年，末代皇帝退位，两千多年的帝制结束。'],
+     w:'清朝前期的中国是世界上最庞大的经济体和政治体之一。它的由盛转衰，是近代世界史上最巨大的反差之一。'},
+    {y:1688, y2:1689, t:'英国光荣革命', p:'英格兰', r:'eu',
+     s:'一场几乎不流血的政变之后，议会高于国王。',
+     d:['1649年，英格兰议会把国王查理一世送上断头台。经历共和国、独裁和王政复辟之后，1688年，议会邀请荷兰执政威廉入侵英格兰，国王詹姆斯二世仓皇出逃，史称“光荣革命”。',
+        '1689年，议会通过《权利法案》：未经议会同意，国王不得中止法律、征税和维持常备军。从此，英格兰的君主“统而不治”，国家权力逐步转移到议会和内阁手中。',
+        '1690年代，英格兰建立英格兰银行，创办国债制度，政府的信用反过来支撑了长期的对外战争。这套财政—军事体制，是英国后来击败法国、建立全球帝国的重要基础。'],
+     w:'光荣革命确立了“议会主权”的原则。它是君主立宪制的起点，也启发了后来的美国独立和法国大革命。'},
+    {y:1721, t:'彼得大帝与俄罗斯帝国', p:'俄罗斯', r:'eu',
+     s:'一位亲自出国当学徒的沙皇，把一个内陆国家变成了欧洲强国。',
+     d:['1480年，莫斯科大公国摆脱了蒙古人的统治，此后不断向外扩张。1697年，25岁的沙皇彼得一世隐姓埋名，加入“大使团”出访西欧，在荷兰和英国的船坞里当学徒，学习造船。',
+        '回国后，他强制贵族剃胡须、穿西服、办学校，建立常备军和海军，并把首都从莫斯科迁到涅瓦河口沼泽地上新建的城市——圣彼得堡（1703年）。1700—1721年的大北方战争中，俄国击败瑞典，夺得了波罗的海出海口。1721年，彼得正式称帝，俄罗斯帝国跻身欧洲列强。',
+        '叶卡捷琳娜二世（1762—1796年在位）延续了扩张，三次参与瓜分波兰，并把黑海北岸和克里米亚并入俄国。'],
+     w:'彼得的改革以巨大的农民痛苦为代价，却决定了此后三百年的走向：俄罗斯始终是一个横跨欧亚、既属于欧洲又不同于欧洲的巨人。'},
+    {y:1748, y2:1784, t:'启蒙运动', p:'法国 · 欧洲', r:'eu',
+     s:'“敢于运用你自己的理智！”',
+     d:['18世纪的欧洲，一批思想家相信：理性不仅能解释自然，也能改造社会。伏尔泰抨击宗教迫害和专制，孟德斯鸠在《论法的精神》（1748年）里主张立法、行政、司法三权分立，卢梭在《社会契约论》（1762年）里提出主权在民。狄德罗主持编纂的《百科全书》（1751—1772年）试图把全部知识汇集起来，让普通人也能阅读。',
+        '在德国，康德把这场运动的精神概括为一句口号：“敢于运用你自己的理智！”（1784年）。启蒙思想很快越出书本：美国《独立宣言》里的“天赋人权”，法国《人权宣言》中的自由与平等，都源于此。',
+        '但启蒙运动自身也有局限：大多数思想家接受奴隶制，或认为女性不应享有平等的政治权利。这些矛盾，要到后来的岁月里才被逐步正视。'],
+     w:'启蒙运动提供了现代世界的“操作说明书”：宪政、分权、法治、宗教宽容、平等。它也是后来一切进步运动——包括女权主义和反殖民主义——的思想武库。'},
+    {y:1756, y2:1763, t:'七年战争', p:'欧洲 · 北美 · 印度', r:'gl',
+     s:'第一场真正在全球范围展开的欧洲战争。',
+     d:['1756—1763年，英国与法国各自联合盟友，在欧洲、北美、加勒比海、西非、印度和菲律宾开战。有历史学家称之为“18世纪的世界大战”。',
+        '在欧洲，普鲁士的腓特烈大帝以一国之力对抗奥、俄、法；在北美，这场战争被称为“法国—印第安人战争”；在印度，1757年普拉西战役中，克莱武为英国东印度公司赢得对孟加拉的控制。',
+        '1763年《巴黎和约》签订，法国失去了加拿大和密西西比河以东的领土，西班牙割让了佛罗里达。英国成为海外殖民地的霸主——但它欠下了巨额战债，于是转向北美殖民地征税。十二年后，美国独立战争爆发。'],
+     w:'七年战争的胜负决定了此后两百年的格局：英语世界在北美的主导地位，以及英国在印度的统治。'},
+    {y:1769, y2:1840, t:'工业革命开始', p:'英国', r:'eu',
+     s:'人类第一次挣脱了肌肉、风和水的束缚。',
+     d:['18世纪的英国煤炭便宜，殖民地带来棉花和市场，海外贸易积累了资本。1764年，哈格里夫斯发明“珍妮纺纱机”，一台机器能同时纺八根纱线；1769年，阿克莱特取得水力纺纱机的专利，同年詹姆斯·瓦特取得了改良蒸汽机的专利。',
+        '瓦特的蒸汽机可以安装在任何地方，从此工厂不再依赖河流。棉纱的价格几十年里降到原来的几分之一，曼彻斯特从一个小镇膨胀为“棉都”。19世纪中期，英国的煤产量、铁产量和棉纺织能力都占世界的一半左右，并在伦敦举办了第一届世界博览会（1851年）。',
+        '工业革命也带来了严重的代价：工人每天工作十四五个小时，矿井和工厂里挤满了童工，城市被煤烟熏黑。'],
+     w:'工业革命是人类历史的分水岭。此后两百多年，世界人口从约10亿增长到80多亿，人均收入增长了十倍以上。'},
+    {y:1776, y2:1783, t:'美国独立', p:'北美十三州', r:'am',
+     s:'“人人生而平等”——一个新国家在一份宣言中诞生。',
+     d:['七年战争后，英国向北美殖民地征收印花税、茶税，却不让他们派代表进入议会。殖民者喊出“无代表，不纳税”。1775年，列克星敦的枪声打响。1776年7月4日，大陆会议通过杰斐逊起草的《独立宣言》，宣告“人人生而平等”，拥有生命、自由和追求幸福的权利。',
+        '1781年，美法联军在约克镇迫使英军投降；1783年，英国承认美国独立。1787年，各州代表在费城制定宪法，建立三权分立的联邦制共和国。1791年加入的《权利法案》保障了言论、宗教、集会等自由。',
+        '但“人人生而平等”并不包括奴隶。1790年美国约有近70万黑人奴隶，宪法甚至把他们按五分之三折算人口。《独立宣言》的许多签署者，自己就是奴隶主。'],
+     w:'美国是近代第一个通过革命摆脱殖民统治的共和国，它的宪法是现存最古老的成文国家宪法。它所宣示的理想与它所容忍的奴隶制之间的矛盾，此后困扰了美国近一个世纪。'},
+    {y:1789, y2:1799, t:'法国大革命', p:'法国', r:'eu',
+     s:'“自由、平等、博爱”响彻欧洲，旧制度的根基从此动摇。',
+     d:['1789年7月14日，巴黎民众攻占象征专制统治的巴士底狱。8月，《人权与公民权宣言》宣告人生来即自由，权利平等。这句宣言的锋芒直指延续几百年的等级制度。',
+        '革命很快失控。1792年，法兰西第一共和国成立；1793年，国王路易十六被送上断头台。革命领袖罗伯斯庇尔以“恐怖”对付反对者，一年多内数万人被处死。1794年，他本人也上了断头台。',
+        '大革命留下了许多日常遗产：公制（米、千克）于1795年在法国确立，三色旗和《马赛曲》成为法国的象征。“左派”“右派”的说法，也源于革命议会议员的座位。'],
+     w:'法国大革命动摇了整个欧洲的君主制度。它提出的问题——自由与秩序、平等与产权、革命与恐怖——此后两百年里一直在被讨论。'},
+    {y:1791, y2:1804, t:'海地革命', p:'加勒比海 · 圣多明各', r:'am',
+     s:'历史上唯一成功的奴隶起义，建立了第一个黑人共和国。',
+     d:['18世纪末，法国殖民地圣多明各（今海地）出产了大量销往欧洲的糖和咖啡，靠的是近五十万非洲奴隶的劳动。1791年，在杜桑·卢维杜尔的领导下，奴隶们发动起义。他们先后击败了法国、英国和西班牙的军队。',
+        '1804年1月1日，起义者宣布独立，把国家命名为“海地”，在泰诺语中意为“多山之地”。这是美洲第二个独立的共和国，也是世界上第一个由黑人建立的共和国。',
+        '但海地为独立付出了高昂代价。1825年，法国以军舰相威胁，要求海地支付1.5亿法郎的“赔偿”，作为对失去“财产”（包括奴隶）的补偿。这笔债务直到1947年才还清，严重拖累了海地的发展。'],
+     w:'海地革命把启蒙运动的“人权”推向了逻辑的终点：如果人人生而平等，奴隶制就没有任何借口。它也震动了整个奴隶制世界。'}
+  ]
+},
+{
+  id:'ind', name:'革命与帝国', range:'1800年 — 1900年', start:1800, end:1900,
+  tagline:'蒸汽与钢铁、民族与革命，也有殖民与不平等。',
+  events:[
+    {y:1804, y2:1815, t:'拿破仑时代', p:'欧洲', r:'eu',
+     s:'一个人几乎征服了整个欧洲大陆，也把它彻底改变了。',
+     d:['拿破仑·波拿巴（1769—1821）出身科西嘉的小贵族家庭，在革命军队中一路升到将军。1799年，他发动政变夺取政权；1804年加冕称帝，同年颁布《法国民法典》（后称《拿破仑法典》），确立法律面前人人平等、私有财产不可侵犯等原则。这部法典后来成为许多国家民法的蓝本。',
+        '此后十年，他的军队在奥斯特里茨（1805年）、耶拿（1806年）等地接连大胜，控制了从西班牙到波兰的欧洲大部。1812年，他率60多万大军入侵俄国，几乎全军覆没。1815年6月18日，他在比利时小镇滑铁卢被英国和普鲁士联军彻底击败，随后被流放到大西洋上的圣赫勒拿岛。',
+        '拿破仑的征服既传播了革命的理念，也唤醒了德意志、意大利、西班牙等地的民族意识。1798年他远征埃及时，随行学者发现了罗塞塔石碑；1822年，法国学者商博良据此破译了古埃及圣书字。'],
+     w:'滑铁卢之后近一百年，欧洲没有再爆发席卷全大陆的战争。战后建立的“维也纳体系”与大国的协调，是近代国际关系史上一次值得注意的尝试。'},
+    {y:1807, y2:1888, t:'废除奴隶贸易与奴隶制', p:'英国 · 大西洋世界', r:'gl',
+     s:'一场持续几十年的社会运动，终结了一个延续数百年的制度。',
+     d:['从16世纪到19世纪，约1250万非洲人被强行运往美洲，中途死亡的约有180万人。18世纪末，英国的贵格会信徒、前奴隶奥拉达·艾奎亚诺和议员威廉·威尔伯福斯等人发起废奴运动，用请愿、抵制和证词唤醒公众。',
+        '1807年，英国禁止奴隶贸易，随后派海军在非洲海岸拦截贩奴船。1833年，英国议会通过《废除奴隶制法》，解放了帝国全境约80万名奴隶。美国在1865年通过宪法第十三修正案废除奴隶制；古巴（1886年）和巴西（1888年）相继跟进。'],
+     w:'废奴运动是历史上第一次大规模的人权运动，它的方法——请愿、消费者抵制、舆论宣传——成为后来社会运动的范本。但奴隶制的遗产——种族主义与不平等——远未消除。'},
+    {y:1810, y2:1826, t:'拉丁美洲独立', p:'西班牙美洲', r:'am',
+     s:'十几年之内，西班牙在美洲的统治几乎全部瓦解。',
+     d:['1808年，拿破仑占领西班牙、废黜西班牙国王，这给了西属美洲的克里奥尔人（土生白人）摆脱宗主国的机会。1810年，墨西哥神父伊达尔戈发出“多洛雷斯呼声”；在南美，委内瑞拉人玻利瓦尔和阿根廷人圣马丁分别领导了北线和南线的解放战争。',
+        '到1822年，墨西哥、中美洲诸国、大哥伦比亚、秘鲁、智利、阿根廷和巴西（原为葡萄牙殖民地，成为帝国）等相继独立。1826年，西班牙在美洲最后一批据点失守。',
+        '新独立的国家大多建立了共和制度，但社会结构并未根本改变：土地寡头、天主教会和军队成为主导力量，政治长期在考迪罗（军事强人）之间轮替。'],
+     w:'拉丁美洲独立把欧洲的启蒙思想和美国、法国革命的经验移植到另一个大陆，也暴露了独立与平等之间的距离。'},
+    {y:1825, y2:1869, t:'铁路与电报', p:'英国 → 世界', r:'gl',
+     s:'人和信息的移动速度，几千年来第一次超过了马。',
+     d:['1825年9月，史蒂芬孙驾驶的“运动一号”机车牵引列车驶上斯托克顿—达灵顿铁路，这是世界上第一条公开运营的蒸汽铁路。1830年，利物浦—曼彻斯特铁路通车。此后二十年，铁路网覆盖英国，并迅速铺向欧洲、北美和印度。',
+        '与此同时，信息开始以电的速度传递。1837—1844年，莫尔斯在美国发明了实用电报机与电码；1866年，横贯大西洋的海底电缆铺设成功。1869年，苏伊士运河通航，从欧洲到印度的航程缩短了近一半。',
+        '铁路、轮船和电报把各国经济与世界市场缝合在一起，也便利了帝国的控制与军队的调动。1848年，马克思和恩格斯在《共产党宣言》里写道：“过去那种地方的和民族的自给自足和闭关自守状态，被各民族的各方面的互相往来和各方面的互相依赖所代替了。”'],
+     w:'时空开始“收缩”。这是第一次全球化浪潮，世界各地的物价、新闻和时尚第一次同步起来。'},
+    {y:1840, y2:1860, t:'鸦片战争', p:'中国 · 英国', r:'ea',
+     s:'两个帝国的碰撞，拉开了中国近代史的序幕。',
+     d:['18世纪，英国大量进口中国的茶叶、丝绸和瓷器，却拿不出多少中国想要的商品，白银源源不断流入中国。于是英国东印度公司向中国走私产自印度的鸦片。1839年，道光帝派林则徐到广州禁烟，在虎门海滩当众销毁了约2万箱鸦片。',
+        '英国以此为借口发动战争。1842年，战败的清朝签订《南京条约》：割让香港岛，开放广州、厦门、福州、宁波、上海五口通商，赔款2100万银元。这是中国近代第一个不平等条约。1856—1860年的第二次鸦片战争中，英法联军攻入北京，焚毁了圆明园。',
+        '与此同时，太平天国运动（1851—1864）席卷半个中国。这场内战与随之而来的饥荒和瘟疫，夺走了数千万人的生命，是19世纪死伤最惨重的战争。'],
+     w:'鸦片战争迫使中国被卷入由欧洲主导的世界体系。此后一百多年里，“如何应对西方的冲击”成了中国历史的核心问题。'},
+    {y:1848, t:'1848年革命风潮', p:'欧洲', r:'eu',
+     s:'旧欧洲仿佛在一夜之间裂开了缝。',
+     d:['1845—1852年，马铃薯晚疫病毁掉了欧洲的主粮，爱尔兰大饥荒夺走约一百万人生命，另有一百多万人移居海外。1848年2月，法国爆发革命，国王路易—菲利普出逃；消息传出，德意志各邦、奥地利帝国、意大利和波兰相继爆发起义。',
+        '就在同一个月，由马克思和恩格斯起草的《共产党宣言》在伦敦出版：“一个幽灵，共产主义的幽灵，在欧洲游荡。”他们主张无产阶级联合起来，推翻资产阶级的统治。',
+        '革命大多在几个月内被镇压，但影响深远：农奴制在奥地利被废除，法国实行了普选，德意志和意大利的统一提上日程。《共产党宣言》则成为此后一个半世纪里影响最大的政治文献之一。'],
+     w:'1848年被称为“民族的春天”。它是欧洲平民第一次大规模登上政治舞台，也是现代意识形态政治的开端。'},
+    {y:1859, t:'达尔文《物种起源》', p:'英国', r:'eu',
+     s:'“人类的起源和历史，终将被照亮。”',
+     d:['1831—1836年，年轻的达尔文搭乘“小猎犬号”进行了近五年的环球考察。加拉帕戈斯群岛上地雀喙形的细微差异，让他开始怀疑物种永恒不变的说法。',
+        '1859年11月24日，《物种起源》出版，首印1250册当天售罄。达尔文提出：生物普遍存在变异，资源有限导致生存斗争，具有有利变异的个体更容易存活并繁殖——这就是“自然选择”。华莱士几乎同时独立得出了同样的结论。',
+        '书中只在结尾一笔带过“人类的起源和历史”，但含义不言自明。1898年，严复翻译的《天演论》把“物竞天择，适者生存”介绍到中国，震撼了几代知识分子。进化论与宗教保守势力的冲突，则从1925年美国的“猴子审判”一直延续到今天。'],
+     w:'达尔文为生命的多样性提供了科学的解释，也改变了人类对自身位置的理解。它是现代生物学、医学和农学的基础。'},
+    {y:1861, y2:1865, t:'美国内战', p:'美国', r:'am',
+     s:'为了维护联邦而开始的战争，以废除奴隶制告终。',
+     d:['1860年，反对奴隶制扩张的林肯当选总统，南方十一个州相继宣布脱离联邦。1861年4月，南军炮轰萨姆特堡，内战爆发。',
+        '战争空前惨烈，双方共有约62万—75万名士兵死亡，比美国参加两次世界大战的死亡人数总和还要多。1863年1月，林肯颁布《解放奴隶宣言》，宣布叛乱各州的奴隶获得自由；同年7月，联邦军在葛底斯堡取得关键胜利。1865年4月，南军统帅罗伯特·李投降；六天后，林肯遇刺身亡。同年12月，宪法第十三修正案在全国废除奴隶制。',
+        '战后的重建时期（1865—1877），获得自由的黑人一度当选议员、参与政治。但随着联邦军队撤出南方，种族隔离制度（“吉姆·克劳法”）确立，直到20世纪60年代才被废除。'],
+     w:'内战保住了联邦，废除了奴隶制，也为美国的工业化和崛起扫清了障碍。种族问题则成为美国社会至今仍在面对的课题。'},
+    {y:1868, y2:1905, t:'明治维新', p:'日本', r:'ea',
+     s:'半个世纪里，一个岛国从被殖民的边缘，跻身世界强国。',
+     d:['1853年，美国海军将领佩里率“黑船”驶入江户湾，迫使日本开国。幕府的无力引发倒幕运动；1867年，德川幕府“大政奉还”，次年明治天皇亲政，改元明治。',
+        '新政府提出“富国强兵、殖产兴业、文明开化”：废除封建藩国，建立中央集权；实行义务教育、征兵制和西式法律；修铁路、建工厂、派留学生。1889年颁布宪法。1894—1895年甲午战争击败清朝，1904—1905年又战胜俄国。',
+        '日本的迅速成功，给同样面临西方压力的中国、朝鲜、暹罗（泰国）和土耳其带来了震撼——一个非西方国家似乎可以通过自我改造免于被殖民。但明治维新也埋下了军国主义的种子：强大之后的日本，自己走上了对外扩张的道路。'],
+     w:'明治维新是19世纪最成功的一次“自上而下的现代化”。它证明现代化不等于西化，但也留下了一个问题：学习西方技术的同时，能否避开帝国主义的逻辑？'},
+    {y:1871, t:'德国与意大利统一', p:'欧洲', r:'eu',
+     s:'“铁与血”：两个新国家在十年间诞生。',
+     d:['1861年，意大利半岛的大部分地区统一为意大利王国。十年后的1871年1月18日，普鲁士国王威廉一世在凡尔赛宫镜厅加冕为德意志皇帝——当时普鲁士军队还在围攻巴黎。首相俾斯麦在十年里发动了三场战争（对丹麦、奥地利、法国），用“铁与血”完成了德意志的统一。',
+        '这两个新国家的出现彻底改变了欧洲的力量对比。德国人口众多、工业雄厚、军事强大，迅速成为欧洲大陆第一强国。法国则谋求复仇与盟友。此后四十多年的外交，很大程度上就是围绕这个“德国问题”展开的。'],
+     w:'民族国家在19世纪成为欧洲的标准形态。统一后的德国和意大利带来了经济繁荣，也为1914年的大战埋下了伏笔。'},
+    {y:1879, y2:1901, t:'第二次工业革命', p:'美国 · 德国', r:'gl',
+     s:'电力、内燃机和化学工业，带来了黑夜里的光和马路上的车。',
+     d:['19世纪下半叶，科学开始直接推动技术。1879年，爱迪生制成耐用的白炽灯泡；1882年，他在纽约建起世界第一座中央发电站。1876年，贝尔获得电话专利。1885—1886年，卡尔·本茨制造出世界上第一辆以内燃机驱动的汽车。',
+        '1895年，卢米埃尔兄弟在巴黎首次公开放映电影。1901年，马可尼实现了横跨大西洋的无线电通信。这场革命的重心不再是英国，而是美国和德国：大公司、流水线、实验室和专利制度成为新时代的标志。',
+        '新技术也改变了战争：机枪、无烟火药、战列舰和潜艇，让20世纪的战争变得空前致命。'],
+     w:'第一次工业革命的发明多出自工匠之手，第二次工业革命则依托科学实验室。研究与开发从此成为国家竞争力的核心。'},
+    {y:1884, y2:1914, t:'瓜分非洲', p:'非洲 · 柏林', r:'af',
+     s:'1870年欧洲只控制非洲约一成土地，到1914年只剩下两个独立国家。',
+     d:['1870年前后，欧洲列强只占据了非洲约十分之一的土地。此后几十年里，在野心、传教热情、商业利益和战略竞争的驱动下，英国、法国、德国、比利时、意大利、葡萄牙和西班牙竞相瓜分非洲。1884—1885年的柏林会议为这场争夺定下了规则，却没有一个非洲国家参加。',
+        '到1914年，只有埃塞俄比亚（1896年阿杜瓦战役击败意大利）和利比里亚保持独立。比利时国王利奥波德二世把刚果当作私产，对橡胶的掠夺导致数百万人死亡。',
+        '殖民统治的后果深远：边界被用直尺划出，分割了原有的民族和国家；铁路和矿山服务于出口，而非当地的需要；非洲人被征做劳力和士兵。今天的许多非洲国家，就是在这些殖民边界之内独立的。'],
+     w:'“帝国主义”在19世纪末达到顶峰。包括亚洲在内，地球的大部分土地和人口，当时都处在少数几个欧洲帝国的统治之下。'}
+  ]
+},
+{
+  id:'con', name:'现代世界', range:'1900年 — 今天', start:1900, end:2026,
+  tagline:'两次世界大战、冷战、去殖民化、信息革命，以及你。',
+  events:[
+    {y:1905, t:'爱因斯坦与物理学革命', p:'欧洲', r:'eu',
+     s:'一位专利局职员，重写了时间和空间的定义。',
+     d:['19世纪末，科学家陆续发现了X射线（1895年）、放射性（1896年）和电子（1897年），“原子不可再分”的观念开始动摇。1900年，普朗克提出能量以一份一份的“量子”发射。1905年，26岁的伯尔尼专利局职员爱因斯坦连发几篇论文，其中一篇创立了狭义相对论，另一篇解释了光电效应。',
+        '1915年，他完成广义相对论，把引力解释为时空的弯曲。1919年的日全食观测证实了他的预言，爱因斯坦一夜之间成为全球名人。与此同时，量子力学也由一批年轻物理学家建立起来。',
+        '这些理论听起来远离生活，却成了半导体、激光、GPS和核能的基础。同一年，中国废止了科举制度。'],
+     w:'相对论和量子力学是20世纪科学的两大支柱。它们告诉我们：常识只是对世界的一种近似。'},
+    {y:1911, y2:1912, t:'辛亥革命', p:'中国', r:'ea',
+     s:'亚洲第一个共和国诞生，帝制在中国结束。',
+     d:['清朝在甲午战争和八国联军之后试图推行“新政”，但已积重难返。1911年10月10日，武昌起义爆发，各省相继宣布独立。1912年1月1日，孙中山在南京就任中华民国临时大总统；2月12日，清帝退位。从公元前221年秦始皇称帝到这一天，帝制在中国延续了两千一百多年。',
+        '但革命并没有带来稳定。袁世凯掌握政权后试图恢复帝制，他死后中国陷入军阀混战。1919年的五四运动，开启了一场新文化、新思想的浪潮；1921年，中国共产党成立。'],
+     w:'辛亥革命是20世纪殖民地半殖民地国家最早的成功革命之一，它启发了亚洲其他地区的民族解放运动。'},
+    {y:1914, y2:1918, t:'第一次世界大战', p:'欧洲 → 世界', r:'gl',
+     s:'一场没有人真正想要的战争，摧毁了四个帝国。',
+     d:['1914年6月28日，奥匈帝国皇储斐迪南大公在萨拉热窝被塞尔维亚民族主义者刺杀。由于僵化的军事同盟和动员计划，冲突在几周内升级为全面战争：德国、奥匈帝国和奥斯曼帝国对抗英国、法国、俄国，后来意大利、日本和美国也加入。',
+        '西线很快陷入堑壕战。凡尔登和索姆河战役（1916年）各自造成约百万人的伤亡，毒气、坦克和机枪首次大规模使用。1917年，俄国爆发革命并退出战争，美国参战。1918年11月11日，德国签署停战协定。',
+        '战争造成约一千万士兵死亡，四个帝国——德意志、奥匈、奥斯曼和俄罗斯——解体。1919年的《凡尔赛条约》对德国严加惩处，并建立了国际联盟。法国元帅福煦评价说：“这不是和平，这是二十年的休战。”'],
+     w:'一战摧毁了19世纪的乐观与进步信念。它留下的和平安排，加上经济危机和极端主义的兴起，在很大程度上导致了二十年后的第二次世界大战。'},
+    {y:1917, y2:1991, t:'俄国革命与苏联', p:'俄罗斯', r:'eu',
+     s:'世界上第一个社会主义国家，存在了七十年。',
+     d:['第一次世界大战让俄国元气大伤。1917年3月（俄历二月），彼得格勒的工人和士兵起义，沙皇退位；11月7日（俄历10月25日），列宁领导的布尔什维克夺取政权。1922年，苏维埃社会主义共和国联盟成立。',
+        '斯大林从1920年代末起主政近三十年。他推行五年计划，用强制集体化和重工业优先的政策，在短短十几年里把苏联变成工业强国；代价是1932—1933年席卷乌克兰等地的饥荒，以及1937—1938年间数十万人被处决的“大清洗”。',
+        '苏联在二战中付出了约2700万人生命的代价，为击败纳粹德国起了决定性作用，战后成为两个超级大国之一。1991年12月25日，戈尔巴乔夫辞职，苏联解体为15个国家。'],
+     w:'十月革命深刻改变了20世纪：社会主义从理论变成现实制度，影响了从中国到古巴的许多国家。苏联的兴起和解体，是理解20世纪的两把钥匙。'},
+    {y:1918, y2:1920, t:'大流感', p:'全球', r:'gl',
+     s:'一场比战争更致命的瘟疫。',
+     d:['1918年春天，一种新的流感病毒在美国堪萨斯的军营里出现，随军队的调动传遍欧洲。此后两年里，它波及全球，感染了当时约三分之一的世界人口。估计死亡人数在1700万到5000万之间，有的估计更高，超过了刚刚结束的世界大战。',
+        '患者中许多是20—40岁的青壮年，这与其他流感大不相同。在没有抗生素和疫苗的年代，各国采取的措施是隔离、关闭学校和强制戴口罩。由于战时新闻管制，中立国西班牙的报纸最先公开报道疫情，这场流感因此被误称为“西班牙流感”。'],
+     w:'大流感是历史上最严重的流行病之一。它推动了各国公共卫生体系的建立，也提醒人们：在互联互通的世界里，瘟疫没有国界。'},
+    {y:1929, y2:1939, t:'大萧条', p:'美国 → 全球', r:'gl',
+     s:'“繁荣就在眼前”的许诺，在黑色星期四烟消云散。',
+     d:['1920年代，美国股市在投机热潮中不断上涨。1929年10月24日（“黑色星期四”），股市崩盘，到1932年，道琼斯指数跌去近九成。银行倒闭，储户血本无归，到1933年，美国失业率高达25%。',
+        '危机迅速蔓延到世界：各国竞相贬值货币、提高关税，世界贸易萎缩了约三分之二。德国和日本的经济崩溃，为极端主义势力上台提供了土壤。',
+        '1933年就任美国总统的罗斯福推行“新政”：由政府出资兴办公共工程，建立社会保险，监管金融。这些措施未必直接终结了萧条，但重塑了政府与经济的关系。'],
+     w:'大萧条让“市场会自行调节”的信念破产，催生了现代宏观经济政策和福利国家。它也是理解法西斯主义兴起和二战起源的关键一环。'},
+    {y:1937, y2:1945, t:'中国抗日战争', p:'中国', r:'ea',
+     s:'十四年抗战，中国付出了三千五百万军民伤亡的代价。',
+     d:['1931年九一八事变后，日本占领中国东北。1937年7月7日，日军在北平卢沟桥挑起事端，中国开始全面抗战。同年12月南京陷落，日军制造了长达数星期的南京大屠杀。',
+        '中国军队在淞沪、台儿庄等地英勇抵抗，国民政府迁都重庆，坚持了八年。中国战场牵制了日本陆军的主力，为盟军的胜利争取了时间。1945年8月15日，日本宣布投降，9月2日正式签署投降书，台湾也回到中国的版图。',
+        '这场战争造成中国军民伤亡3500万以上，直接和间接经济损失难以估量。它是第二次世界大战的一部分，中国也是主要同盟国之一。'],
+     w:'抗日战争是近代以来中国第一次取得完全胜利的反侵略战争。中国因其在战争中的贡献，成为联合国的创始会员国和安理会常任理事国。'},
+    {y:1939, y2:1945, t:'第二次世界大战', p:'全球', r:'gl',
+     s:'人类历史上规模最大、最致命的战争。',
+     d:['1933年，希特勒在德国上台，建立纳粹独裁统治，随后撕毁《凡尔赛条约》扩军备战，英法一度采取“绥靖政策”。1939年9月1日，德国入侵波兰，两天后英法对德宣战。1941年6月，德国入侵苏联；12月7日，日本偷袭珍珠港，美国参战。战争至此席卷全球。',
+        '转折点出现在1942—1943年：斯大林格勒战役、中途岛海战和阿拉曼战役。1944年6月6日，盟军在诺曼底登陆。1945年5月8日，德国投降；8月6日和9日，美国在广岛和长崎投下原子弹，日本于8月15日宣布投降。',
+        '纳粹德国系统性地屠杀了约600万犹太人，史称“犹太人大屠杀”，此外还有罗姆人、残疾人等大量受害者。战争总死亡人数估计在7000万以上，其中苏联和中国的伤亡最为惨重。'],
+     w:'二战促使人类反省：联合国、《世界人权宣言》和“种族灭绝”这一概念，都是对这场浩劫的回应。'},
+    {y:1945, y2:1948, t:'联合国与战后秩序', p:'美国 · 英国', r:'gl',
+     s:'“欲免后世再遭今代人类两度身历惨不堪言之战祸。”——《联合国宪章》',
+     d:['1945年6月26日，50个国家的代表在旧金山签署《联合国宪章》，10月24日正式生效。中国、法国、苏联、英国和美国成为安理会常任理事国。联合国以“维护国际和平与安全”为首要宗旨，到今天已有193个会员国。',
+        '与此同时，各国还在美国新罕布什尔州的布雷顿森林开会，建立了国际货币基金组织和世界银行；1947年签署《关税与贸易总协定》（后发展为世界贸易组织）。1948年12月10日，联合国大会通过《世界人权宣言》。',
+        '在西欧，美国推出“马歇尔计划”，帮助欧洲经济复苏。日本和德国在战后重建为和平的工业强国。一个以规则为基础的国际体系初步成形——尽管它并不完美，也常常无法阻止战争。'],
+     w:'今天的世界秩序——联合国、布雷顿森林体系、国际贸易规则、人权框架——都诞生于1945年前后的这几年。'},
+    {y:1947, y2:1991, t:'冷战', p:'美国 ↔ 苏联', r:'gl',
+     s:'没有直接开战，却让整个世界在核阴影下生活了四十多年。',
+     d:['二战结束后，美国和苏联从盟友变成对手。1946年，丘吉尔在富尔顿演说中说：“从波罗的海的什切青到亚得里亚海的的里雅斯特，一幅铁幕已经落在欧洲大陆上。”1947年，美国总统杜鲁门提出遏制共产主义的“杜鲁门主义”，冷战正式开始。',
+        '1949年，北约成立，苏联试爆原子弹成功；1955年，华约成立。世界分裂为两大阵营，许多新独立国家则组成“不结盟运动”。双方展开军备竞赛和太空竞赛，核弹头最多时有七万多枚；也在朝鲜、越南、阿富汗等地打“代理人战争”。1962年古巴导弹危机的十三天里，人类离核战争只有一步之遥。',
+        '1980年代，苏联经济停滞。1989年，柏林墙倒塌，东欧各国相继变色；1991年12月，苏联解体，冷战结束。'],
+     w:'冷战塑造了今天的科技（互联网、卫星、航天）、地缘政治和流行文化。核威慑下的“长和平”没有升级为第三次世界大战，是20世纪最值得研究的悖论之一。'},
+    {y:1947, t:'印度独立与分治', p:'印度 · 巴基斯坦', r:'sa',
+     s:'大英帝国最大的殖民地获得独立，代价是一次惨痛的分裂。',
+     d:['二战后，英国已无力维持对印度的统治。1947年8月14日和15日，巴基斯坦和印度先后独立。由于英国提出的“蒙巴顿方案”按宗教信仰划分疆界，旁遮普和孟加拉被一分为二，上千万人被迫迁移，教派冲突造成数十万至上百万人死亡。圣雄甘地反对分治，并于1948年1月被一名印度教狂热分子刺杀。',
+        '印度在1950年通过宪法，成为共和国，实行议会民主制和世俗主义。它也是最早承认新中国的非社会主义国家之一。',
+        '此后几十年，印度与巴基斯坦因克什米尔问题爆发了三次战争，双方都在1998年进行了核试验。1971年，东巴基斯坦脱离巴基斯坦，成为孟加拉国。'],
+     w:'去殖民化是20世纪后半叶最重要的事件之一。1955年的万隆会议上，29个亚非国家的代表齐聚一堂，标志着“第三世界”作为一支独立力量登上国际舞台。'},
+    {y:1949, t:'中华人民共和国成立', p:'中国', r:'ea',
+     s:'“中国人民站起来了。”',
+     d:['抗战胜利后，国共两党的和谈破裂，内战全面爆发。1949年，中国共产党领导的人民解放军在三大战役中击败国民党军队，渡过长江，占领南京。10月1日，毛泽东在天安门城楼上宣告中华人民共和国成立。国民党政府退往台湾。',
+        '同年，北大西洋公约组织成立，苏联成功试爆原子弹。新中国实行“一边倒”的外交方针，1950年与苏联签订《中苏友好同盟互助条约》，并出兵朝鲜。',
+        '此后三十年，中国经历了土地改革、第一个五年计划、抗美援朝、大跃进和随后的饥荒，以及1966—1976年的“文化大革命”。1971年，中华人民共和国恢复在联合国的合法席位。'],
+     w:'新中国的成立改变了世界四分之一人口的命运，也改变了冷战的力量对比。此后的中美关系正常化、改革开放，都以此为前提。'},
+    {y:1950, y2:1975, t:'朝鲜战争与越南战争', p:'朝鲜半岛 · 东南亚', r:'ea',
+     s:'冷战中的“热战”：超级大国在第三世界直接交手。',
+     d:['1950年6月，朝鲜军队越过三八线南下，朝鲜战争爆发。美国主导的“联合国军”介入，中国人民志愿军随后入朝。战争持续三年，造成数百万军民死亡，1953年以停战协定结束，朝鲜半岛至今仍然分裂。',
+        '越南在1954年击败法国后，以17度线为界分治南北。美国为阻止共产党在越南取胜，从1960年代中期起投入最多达50多万军队，最终在1973年撤出。1975年4月，西贡陷落，越南统一。战争造成越南约200万—300万人死亡，美国约5.8万人阵亡，并在美国国内引发了大规模的反战运动。'],
+     w:'这两场战争表明，在核威慑的时代，大国之间的冲突往往转移到第三世界。它们也严重损耗了美国的国力和信心。'},
+    {y:1960, y2:1994, t:'“非洲年”与去殖民化', p:'非洲 · 亚洲 · 加勒比', r:'af',
+     s:'1960年，17个非洲国家独立；此后三十年，殖民帝国土崩瓦解。',
+     d:['二战削弱了欧洲宗主国，也唤醒了殖民地的民族意识。1945年后的三十年里，亚洲和非洲几十个国家相继独立。1960年被称为“非洲年”：17个国家在这一年获得独立。',
+        '独立的方式各不相同。印度和加纳通过谈判与非暴力斗争取得独立；阿尔及利亚经过八年战争（1954—1962）才摆脱法国；安哥拉、莫桑比克和几内亚比绍经历了长期武装斗争。1990年，纳米比亚独立；1994年，南非在首次不分种族的选举后，结束了种族隔离制度。',
+        '新独立的国家很快发现，政治独立并不等于经济独立。殖民时期形成的单一经济结构、被任意划定的边界和遗留的族群矛盾，成为此后许多冲突的根源。'],
+     w:'去殖民化把国际社会从几十个国家扩展到近两百个。它改变了联合国的面貌，也带来了“南北问题”和发展主义的浪潮。'},
+    {y:1962, t:'古巴导弹危机', p:'古巴 · 加勒比海', r:'am',
+     s:'十三天里，人类离核战争只有一步之遥。',
+     d:['1959年，卡斯特罗领导的革命在古巴取得胜利，新政权倒向苏联。1961年，美国支持流亡分子入侵猪湾失败。1962年10月，美国侦察机发现苏联正在古巴部署核导弹，从那里发射的导弹十几分钟就能打到华盛顿。',
+        '肯尼迪总统宣布对古巴实行海上封锁，美军进入最高戒备。10月27日是最危险的一天：一艘苏联潜艇被美军的演习用深水炸弹惊扰，艇长一度考虑发射核鱼雷，被艇上的参谋长阿尔希波夫阻止；一架美国侦察机在古巴上空被击落。最终，赫鲁晓夫同意撤走导弹，美国承诺不入侵古巴，并秘密同意从土耳其撤走导弹。',
+        '这场危机之后，美苏建立了“热线”，并于1963年签署了《部分禁止核试验条约》。'],
+     w:'古巴导弹危机是冷战中最接近核战争的时刻。它的和平解决表明，即便在最激烈的对抗中，对话与妥协仍然可能。'},
+    {y:1963, y2:1969, t:'民权运动', p:'美国', r:'am',
+     s:'“我有一个梦想。”',
+     d:['美国内战后，南方各州通过种族隔离法律，剥夺黑人的选举权。1955年，在阿拉巴马州蒙哥马利市，黑人妇女罗莎·帕克斯拒绝在公交车上给白人让座而被捕，引发了长达一年的抵制公交车运动。领导这场运动的，是26岁的牧师马丁·路德·金。',
+        '金倡导非暴力抵抗。1963年8月28日，约25万人在华盛顿游行，他在林肯纪念堂前发表演讲：“我有一个梦想。”次年，美国通过《民权法案》，1965年通过《选举权法案》，种族隔离在法律上被废除。1964年，金获得诺贝尔和平奖。',
+        '1968年4月4日，金在田纳西州孟菲斯遇刺身亡，年仅39岁。同一时期，女权运动、反战运动和原住民运动也风起云涌；1969年6月，纽约的“石墙事件”开启了现代同性恋权利运动。'],
+     w:'民权运动证明了普通人的抗争可以改变法律和社会。它的策略——抵制、静坐、游行——影响了此后的许多社会运动。'},
+    {y:1969, y2:1972, t:'人类登月', p:'美国 · 苏联', r:'gl',
+     s:'“这是个人的一小步，却是人类的一大步。”',
+     d:['1957年10月4日，苏联发射了第一颗人造卫星；1961年4月12日，尤里·加加林成为第一个进入太空的人。美国深受震动，决心在十年内把人送上月球。',
+        '1969年7月20日，阿波罗11号的指令长阿姆斯特朗踏上了月球的“静海”。全球约6亿人通过电视观看了这一刻。到1972年，共有12名美国宇航员在月球上行走。',
+        '太空竞赛带来了通信卫星、气象卫星、GPS和无数新材料。近年来，商业航天和探月工程又掀起了新一轮热潮，中国的嫦娥工程和天宫空间站是其中的重要参与者。'],
+     w:'从加加林到登月只用了八年。太空竞赛说明，国家意志和资源投入可以极大加速技术进步——问题在于人类想用这种能力去做什么。'},
+    {y:1973, t:'石油危机', p:'中东 · 全球', r:'wa',
+     s:'油价一年里涨了三倍，战后繁荣就此终结。',
+     d:['1973年10月，埃及和叙利亚进攻以色列，第四次中东战争爆发。为了报复西方对以色列的支持，阿拉伯产油国实行石油禁运并大幅提价，油价在几个月里从每桶约3美元涨到约12美元。',
+        '依赖廉价石油的工业化国家陷入“滞胀”——经济停滞与通货膨胀并存。此后十几年，西方经济告别了战后的高速增长，凯恩斯主义受到质疑，以撒切尔夫人和里根为代表的自由市场政策兴起。',
+        '产油国则获得了巨额财富。“石油美元”流入国际银行，又被贷给发展中国家，为1980年代的债务危机埋下伏笔。1971年，美国已宣布美元与黄金脱钩，布雷顿森林体系瓦解。'],
+     w:'石油危机表明世界经济已高度相互依赖，也凸显了中东的地缘战略地位。它促使各国开始重视能源安全和节能技术。'},
+    {y:1978, t:'中国改革开放', p:'中国', r:'ea',
+     s:'四十多年里，八亿多人摆脱了极端贫困。',
+     d:['1976年毛泽东逝世，“文化大革命”结束。1978年12月，中共十一届三中全会决定把工作重心转移到经济建设上，邓小平成为新一代领导核心。安徽小岗村的农民率先实行“大包干”，随后这一做法在全国推广。',
+        '1980年，深圳、珠海、汕头、厦门设立经济特区。1992年邓小平南方谈话后，改革开放提速；2001年中国加入世界贸易组织。经济连续高速增长，2010年中国成为世界第二大经济体。按照世界银行的标准，改革开放以来有八亿多人摆脱了极端贫困。',
+        '2008年北京举办夏季奥运会，2022年又举办冬季奥运会，成为首个“双奥之城”。中国的崛起，是20世纪末以来世界史上最重要的事件之一。'],
+     w:'改革开放把十亿多人口的国家纳入全球经济体系，深刻改变了世界经济的格局。它也留下了一道仍在进行的考题：经济增长如何转化为全面的社会发展？'},
+    {y:1979, y2:1988, t:'伊朗革命', p:'伊朗', r:'wa',
+     s:'一场宗教革命推翻了国王，震惊了整个世界。',
+     d:['伊朗国王穆罕默德·礼萨·巴列维推行快速西化和现代化，依靠秘密警察维持统治，引发传统阶层和宗教人士的不满。1978年，各地爆发大规模示威；1979年2月，流亡国外的宗教领袖霍梅尼回国，君主制被推翻，伊朗伊斯兰共和国成立。',
+        '同年11月，激进学生占领美国大使馆，扣押52名人质长达444天，两国从此交恶。1980—1988年，伊拉克入侵伊朗，两伊战争造成上百万人伤亡。',
+        '伊朗革命之后，伊斯兰教在政治生活中的作用大大增强。它与同年苏联入侵阿富汗、1981年埃及总统萨达特遇刺一起，标志着中东政治的一个转折点。'],
+     w:'伊朗革命说明，现代化并不必然带来世俗化。它重塑了中东的力量格局，其影响一直延续到今天。'},
+    {y:1989, y2:1990, t:'柏林墙倒塌', p:'东欧 · 德国', r:'eu',
+     s:'冷战欧洲最著名的界线，在一夜之间失去了意义。',
+     d:['1961年，东德修筑柏林墙，阻止居民逃往西方。此后的二十八年间，至少有140人在试图越墙时丧生。',
+        '1985年戈尔巴乔夫出任苏共总书记后，推行“公开性”和“改革”，放松了对东欧的控制。1989年，波兰举行部分自由的选举，匈牙利开放对奥地利的边界，东柏林爆发大规模示威。11月9日晚，一名东德官员在记者会上误宣布边境“立即开放”，数万东柏林人涌向检查站，边防军无从阻拦，柏林墙倒塌。1990年10月3日，两德统一。',
+        '同年，保加利亚、捷克斯洛伐克、罗马尼亚等国的政权相继更迭，多数以和平方式完成。'],
+     w:'东欧剧变是20世纪末最富戏剧性的历史转折之一。它证明即使是看上去坚固无比的制度，也可能在民众的和平抗争面前迅速瓦解。'},
+    {y:1991, t:'苏联解体', p:'苏联', r:'eu',
+     s:'一个超级大国，以几乎不流血的方式消失了。',
+     d:['改革失控让苏联陷入经济混乱。1990—1991年，波罗的海三国和高加索诸国率先宣布独立。1991年8月，苏共保守派发动政变，试图阻止新联盟条约的签署，三天内失败。政变之后，叶利钦威望大增，各共和国纷纷独立。',
+        '1991年12月8日，俄罗斯、乌克兰和白俄罗斯领导人签署协议，宣布苏联“停止存在”，成立独立国家联合体。12月25日，戈尔巴乔夫发表辞职演说，克里姆林宫上的苏联国旗降下。苏联分解为15个独立国家。',
+        '美国学者福山在1989年曾提出“历史终结论”，认为西方自由民主将是人类意识形态演变的终点。此后三十多年的发展表明，历史并没有终结。'],
+     w:'冷战以一方的解体告终，美国成为唯一的超级大国。但俄罗斯经济转型的阵痛和前南斯拉夫的战火，也宣告了后冷战时代并不太平。'},
+    {y:1991, y2:2022, t:'互联网与信息时代', p:'全球', r:'gl',
+     s:'从军事实验网络，到几十亿人手中的智能手机。',
+     d:['1969年10月29日，加州大学洛杉矶分校的一台计算机向斯坦福研究所的另一台计算机发送“LOGIN”几个字母，传到第二个字母时系统崩溃——这是互联网的前身“阿帕网”的第一次通信。',
+        '1989年，欧洲核子研究中心的伯纳斯—李提出了万维网（World Wide Web）的构想，1993年决定对所有人免费开放。1990年代，网景、雅虎、亚马逊和谷歌相继成立；2000年前后，互联网泡沫破裂。2007年，苹果公司发布iPhone，移动互联网时代到来。中国的腾讯、阿里巴巴、百度也在这一时期成长为大型企业。',
+        '2022年底，ChatGPT发布，生成式人工智能在两个月内获得上亿用户，信息时代进入新的阶段。'],
+     w:'互联网让信息的获取和传播成本降到接近于零。它改变了商业、政治、社交和战争，也带来了假新闻、隐私和成瘾等新问题。'},
+    {y:1993, t:'欧盟成立', p:'西欧', r:'eu',
+     s:'从煤和钢开始，把交战了上千年的国家绑在一起。',
+     d:['1950年，法国外长舒曼提出把法国和西德的煤钢生产置于一个共同机构管理之下——让战争“在物质上不可能”。1951年，法国、西德、意大利、比利时、荷兰、卢森堡六国成立欧洲煤钢共同体。1957年，六国签署《罗马条约》，建立欧洲经济共同体。',
+        '共同体不断扩大，从六国到二十七国。1993年11月1日，《马斯特里赫特条约》生效，欧洲联盟正式成立。1999年，欧元启动，如今是二十个国家的货币。2002年，欧元纸币和硬币开始流通。',
+        '2012年，欧盟获得诺贝尔和平奖。2020年，英国脱离欧盟，成为第一个离开欧盟的国家。'],
+     w:'欧盟是一项史无前例的实验：主权国家自愿让渡部分权力，以换取和平与繁荣。它并未终结民族国家，但改变了国家之间相处的方式。'},
+    {y:1994, t:'卢旺达大屠杀', p:'卢旺达', r:'af',
+     s:'约一百天，数十万人死亡，世界选择了旁观。',
+     d:['卢旺达的胡图族和图西族之分，在比利时殖民统治时期被用身份证制度固定下来，造成了深刻的对立。1994年4月6日，卢旺达总统的座机被击落，胡图族极端势力随即发动了针对图西族以及温和派胡图族的屠杀。',
+        '在约一百天的时间里，估计有50万至100万人被杀害，其中大部分是平民，使用的主要是砍刀和农具。联合国维和部队指挥官达莱尔多次请求增援，安理会却拒绝介入，反而缩减了维和部队。',
+        '1998年，美国总统克林顿在基加利表示，国际社会“没有尽快采取行动”是错误的。这场悲剧之后，国际社会提出了“保护的责任”概念，2002年成立的国际刑事法院也将种族灭绝罪列为管辖范围。'],
+     w:'卢旺达大屠杀是20世纪最黑暗的一页之一。“永不重演”的承诺再次落空，迫使世界反思：当主权国家屠戮自己的人民时，国际社会应当如何行动？'},
+    {y:2001, y2:2021, t:'“9·11”与反恐时代', p:'美国 · 阿富汗 · 伊拉克', r:'gl',
+     s:'两架客机撞向世贸大楼，21世纪的走向被改变了。',
+     d:['2001年9月11日上午，“基地”组织的恐怖分子劫持四架客机，两架撞入纽约世界贸易中心的双子塔，一架撞入五角大楼，一架在乘客反抗下坠毁。近3000人遇难。',
+        '同年10月，美国入侵阿富汗，推翻了庇护“基地”组织的塔利班政权。2003年，美国以“拥有大规模杀伤性武器”为由入侵伊拉克，事后证明这一情报并不成立。阿富汗战争持续了近二十年，2021年美军撤出，塔利班重新掌权。',
+        '“反恐”深刻改变了21世纪：机场安检、监控技术、无人机战争，以及围绕公民自由与国家安全之间界限的无尽争论。'],
+     w:'“9·11”事件之后，国际政治的焦点一度转向恐怖主义与非传统安全。美国为两场战争付出了巨大代价，其单极主导的地位也在这一时期逐渐削弱。'},
+    {y:2003, y2:2023, t:'读懂生命之书', p:'全球', r:'gl',
+     s:'人类基因组计划完成，生命密码变成了可读、可改的文本。',
+     d:['1990年启动的人类基因组计划，旨在测定人类DNA上的全部约30亿个碱基对。2003年4月，项目宣布完成，耗资约27亿美元，历时13年。今天，测定一个人的全基因组只需几百美元和一天左右的时间。',
+        '2012年，CRISPR基因编辑技术问世，让科学家可以精确地“剪辑”基因。2020年，新冠mRNA疫苗在不到一年的时间里研发成功，成为人类历史上研发最快的疫苗之一。2023年底，首款CRISPR疗法获批上市。',
+        '与此同时，基因技术也带来了新的伦理问题：编辑人类胚胎是否可以？基因信息该由谁掌握？2018年，一位中国科学家宣布创造了经过基因编辑的婴儿，引发了全球性的谴责。'],
+     w:'生命科学的进步速度堪比20世纪初的物理学。它有望攻克遗传病和癌症，也把“人类是否有权设计自身”这个问题摆在了我们面前。'},
+    {y:2008, y2:2009, t:'全球金融危机', p:'美国 → 全球', r:'gl',
+     s:'一家投行的倒闭，引发了1930年代以来最严重的经济危机。',
+     d:['2000年代中期，美国的银行向信用不佳的购房者大量发放“次级贷款”，再把这些贷款打包成证券卖给全球投资者。2007年，房价下跌，违约率上升；2008年9月15日，拥有158年历史的投资银行雷曼兄弟破产。',
+        '信贷市场骤然冻结，全球股市暴跌，各国经济陷入衰退。各国政府和央行联手救市，推出数万亿美元的刺激计划，美联储等央行开始采用“量化宽松”政策。2009年底起，危机蔓延为欧洲主权债务危机。',
+        '危机之后，各国加强了对金融业的监管。西方国家的贫富差距和年轻人失业问题日益突出，“占领华尔街”等抗议运动兴起，反全球化和民粹主义的力量也随之壮大。'],
+     w:'金融危机暴露了不受约束的金融体系的脆弱性。它加剧了公众对精英和建制的不信任，是理解此后十年西方政治变化的重要背景。'},
+    {y:2015, t:'气候危机与全球治理', p:'全球', r:'gl',
+     s:'人类第一次尝试为整个星球的未来共同负责。',
+     d:['工业革命以来，大气中的二氧化碳浓度从约280ppm上升到420ppm以上，全球平均气温已比工业化前升高约1.1—1.3℃。冰川退缩、海平面上升、极端天气频发，气候变化已经成为全人类共同面对的问题。',
+        '2015年12月，近200个国家在巴黎通过了《巴黎协定》，目标是把全球升温控制在2℃以内，并努力限制在1.5℃；同年，联合国通过了17项“可持续发展目标”。2020年，中国宣布力争2030年前实现“碳达峰”、2060年前实现“碳中和”。',
+        '减少碳排放也推动了能源转型：太阳能和风能的成本在十年间大幅下降，电动汽车快速普及。但各国之间的利益分歧，仍然让气候谈判步履维艰。'],
+     w:'气候变化是第一个真正影响整个地球的议题：它的后果由所有人承担，它的解决也只能靠所有人合作。'},
+    {y:2020, y2:2023, t:'新冠疫情', p:'全球', r:'gl',
+     s:'百年来最严重的全球公共卫生危机。',
+     d:['2020年初，一种新型冠状病毒引起的疫情在武汉暴发，随后迅速蔓延到世界各地。3月11日，世界卫生组织宣布疫情构成“全球大流行”。各国陆续采取封锁、隔离和保持社交距离的措施，全球航空和贸易一度停摆。',
+        '疫情加速了mRNA疫苗的研发，从病毒基因序列公布到疫苗获批使用不到一年。但病毒的传播也给世界经济造成了自1930年代以来最严重的衰退，教育、就业和心理健康都受到巨大冲击。向世界卫生组织报告的死亡人数超过700万，实际死亡人数估计要高得多。',
+        '2023年5月，世卫组织宣布新冠疫情不再构成“国际关注的突发公共卫生事件”。疫情加速了远程办公、线上教育和数字支付的普及，也暴露了全球公共卫生体系的短板和各国合作的困难。'],
+     w:'新冠疫情是21世纪第一场波及所有人的全球危机。它再次提醒我们：在一个互联互通的世界里，没有哪个国家能够独善其身。'},
+    {y:2022, t:'俄乌战争', p:'乌克兰', r:'eu',
+     s:'1945年以来欧洲规模最大的战争。',
+     d:['1991年苏联解体后，乌克兰成为独立国家。2014年，乌克兰亲俄政府倒台，俄罗斯随即吞并克里米亚，并支持乌克兰东部的分离主义武装。2022年2月24日，俄罗斯全面入侵乌克兰。',
+        '战争迫使数百万乌克兰人逃离家园，大量城市被毁。西方国家对俄罗斯实施了大规模制裁，并向乌克兰提供武器与援助。芬兰和瑞典放弃了长期的中立政策，先后于2023年和2024年加入北约。',
+        '这场战争深刻改变了欧洲的安全格局。它的最终走向，仍在塑造之中。'],
+     w:'俄乌战争提醒我们，历史并没有“终结”，和平从来不是理所当然的。'},
+    {y:2022, t:'人工智能时代', p:'全球', r:'gl',
+     s:'机器开始写文章、画画、编程——而且越来越好。',
+     d:['人工智能的研究可以追溯到1950年代，但长期停留在实验室里。2012年，深度学习在图像识别上取得突破；2016年，AlphaGo战胜了围棋世界冠军李世石；2022年11月，OpenAI发布ChatGPT，让普通人第一次能与机器流畅地对话。',
+        '此后几年，生成式人工智能迅速普及：它写文案、写代码、做翻译、生成图像和视频，辅助诊断疾病和发现新药。AlphaFold破解了困扰生物学界五十年的蛋白质结构预测难题，其开发者获得了2024年诺贝尔化学奖。',
+        '人工智能带来了巨大的机遇，也带来了关于就业、虚假信息、偏见、隐私和安全的广泛担忧。各国正在探索监管之道。这一章历史，正由我们共同书写。'],
+     w:'如果说工业革命延伸了人的肌肉，人工智能则延伸了人的智力。它将如何改变工作、教育和创造，是这个时代最重要的问题之一。'}
+  ]
+}
+];
+
+// 其他内容：地区、同时代的人、地图图层、概念、迷思、测验、书单、建议
+const ERAS = ERAS_A.concat(ERAS_B);
+
+const REGIONS = [['wa','西亚 · 北非'],['eu','欧洲'],['sa','南亚'],['ea','东亚'],['af','非洲'],['am','美洲'],['gl','跨区域']];
+const REGION_NAME = {};
+REGIONS.forEach(function(r){ REGION_NAME[r[0]] = r[1]; });
+
+// 同时代的人：b/d 为生卒年（负数为公元前）
+const PEERS = [
+  {t:'轴心时代的三位思想家', people:[{n:'释迦牟尼',b:-563,d:-483},{n:'毕达哥拉斯',b:-570,d:-495},{n:'孔子',b:-551,d:-479}],
+   note:'三人的年代高度重叠。佛陀的生卒年有不同说法（现代学者多认为在公元前5世纪前后），但他与孔子大致同时代，这一点没有疑问。'},
+  {t:'地中海与东海之滨', people:[{n:'阿基米德',b:-287,d:-212},{n:'秦始皇',b:-259,d:-210},{n:'汉尼拔',b:-247,d:-183}],
+   note:'公元前212年，罗马士兵杀死了正在演算的阿基米德；两年后，秦始皇在东巡途中去世。此时迦太基名将汉尼拔正与罗马鏖战。'},
+  {t:'两位伟大的作者', people:[{n:'汉武帝',b:-156,d:-87},{n:'司马迁',b:-145,d:-86},{n:'凯撒',b:-100,d:-44}],
+   note:'凯撒写下《高卢战记》，几十年前司马迁完成了《史记》。东西方两位史学巨匠，生活在同一个世纪。'},
+  {t:'巴格达与长安', people:[{n:'韩愈',b:768,d:824},{n:'白居易',b:772,d:846},{n:'花剌子密',b:780,d:850}],
+   note:'阿拉伯世界最伟大的数学家，与唐朝最著名的诗人同辈。“代数”与《长恨歌》，诞生在同一个世纪。'},
+  {t:'科学与帝王', people:[{n:'路易十四',b:1638,d:1715},{n:'牛顿',b:1643,d:1727},{n:'康熙',b:1654,d:1722}],
+   note:'牛顿出版《自然哲学的数学原理》（1687年）时，康熙正在治理清朝，路易十四在凡尔赛宫执政。三人的去世时间前后只差十二年。'},
+  {t:'同一年离世的两个人', people:[{n:'乾隆',b:1711,d:1799},{n:'华盛顿',b:1732,d:1799}],
+   note:'1799年，美国首任总统和清朝的乾隆皇帝先后去世。一个是新生的共和国，一个是古老的帝国——18世纪末的两种命运。'}
+];
+
+// 地图图层。经纬度为示意位置；a 为标签方位（r 右、l 左、t 上、b 下）
+const MAP_LAYERS = [
+{
+  id:'cradle', name:'文明的摇篮', color:'#b23a26',
+  cap:'底图：Natural Earth 1:110m 陆地轮廓（公有领域）。等距圆柱投影，高纬度地区的面积被放大了。',
+  intro:{kicker:'图 层 一', title:'六座文明的摇篮', sub:'彼此独立起源', p:'“文明的摇篮”指最早独立发展出城市、文字和社会分层的地区。前四座都在旧大陆，彼此很早就有交流；中美洲和安第斯则完全独立发展，直到1492年才与旧大陆相遇。',
+    b:['流行的“四大文明古国”说法并不完整——它漏掉了美洲。','“摇篮”之间并非隔绝：作物、技术和思想一直在传播。','判断“文明”的常见标志：城市、文字、公共建筑、社会分层。']},
+  routes:[], legend:[],
+  markers:[
+    {lon:45, lat:33, a:'t', n:'两河流域', s:'美索不达米亚 · 约前3500年起', d:'希腊语“美索不达米亚”意为“两河之间的土地”。底格里斯河与幼发拉底河每年泛滥，孕育了最早的城市乌鲁克。这里的苏美尔人发明了楔形文字和车轮，用60进制计时——我们今天的一小时60分钟、一度60分，都是他们的遗产。', b:['楔形文字、车轮、60进制','最早的成文法典','苏美尔、巴比伦、亚述相继崛起']},
+    {lon:31, lat:27, a:'l', n:'尼罗河流域', s:'埃及 · 约前3100年统一', d:'尼罗河每年夏天泛滥，退水后留下肥沃的淤泥，埃及人称之为“黑土地”。统一的王国管理灌溉和粮仓，建造了金字塔，发明了象形文字和365天的太阳历。古埃及延续约三千年，是古代世界最稳定的国家之一。', b:['象形文字与莎草纸','金字塔与木乃伊','太阳历与几何测量']},
+    {lon:70, lat:28, a:'b', n:'印度河流域', s:'哈拉帕文化 · 约前2600—前1900年', d:'哈拉帕与摩亨佐-达罗是古代世界规划最整齐的城市：网格街道、统一尺寸的砖、遍布全城的排水系统。这里没有明显的宫殿和王陵，印章文字至今未被破译。约公元前1900年文明衰落，但其影响可能延续到了后来的印度文化中。', b:['网格城市与排水系统','尚未破译的印章文字','与两河流域的海上贸易']},
+    {lon:112, lat:34.5, a:'t', n:'黄河 · 长江流域', s:'中国 · 约前2000年起', d:'黄河流域驯化了粟和黍，长江流域驯化了水稻。二里头、商、周的青铜礼器与甲骨文，奠定了此后三千多年中国文明的基本面貌。汉字从甲骨文一路演变至今，是世界上唯一沿用至今的古老文字体系。', b:['粟、稻分别驯化','青铜礼器与甲骨文','绵延不断的文明传承']},
+    {lon:-99, lat:18, a:'l', n:'中美洲', s:'奥尔梅克 · 玛雅 · 阿兹特克', d:'在今天的墨西哥和中美洲，奥尔梅克（约前1500年起）、玛雅、阿兹特克等文明先后兴起。他们培育了玉米、番茄、辣椒、可可和南瓜，玛雅人独立发明了文字和“零”，阿兹特克人建起了湖上都市特诺奇蒂特兰。', b:['玉米、番茄、辣椒、可可','玛雅文字、历法与“零”','湖上都市特诺奇蒂特兰']},
+    {lon:-77, lat:-10.5, a:'r', n:'安第斯山脉', s:'北奇科 · 印加', d:'秘鲁沿海的北奇科地区，在约公元前3000年就出现了大型石砌平台。后来的印加帝国没有铁器、车轮和文字，却建立起纵贯安第斯山脉约四万公里的道路网，用结绳记事管理庞大的帝国。土豆和藜麦就驯化于这片高原。', b:['土豆、藜麦的故乡','四万公里的印加道路网','马丘比丘与结绳记事']}
+  ]
+},
+{
+  id:'human', name:'智人走出非洲', color:'#c2552a',
+  cap:'路线是根据考古与基因证据绘制的示意方向，并非精确路径；年代为目前较通行的估计。',
+  intro:{kicker:'图 层 二', title:'从非洲到每一块大陆', sub:'示意路线 · 约7万年前起', p:'今天非洲以外的所有人，都是约6万—7万年前离开非洲的一小群智人的后代。地图上的箭头是大致的迁徙方向：先沿印度洋海岸到达东南亚和澳大利亚，再进入欧洲、东亚，最后经白令陆桥踏入美洲。',
+    b:['约6.5万—5万年前：抵达澳大利亚','约4.5万年前：进入欧洲','至少约1.5万年前（可能更早）：到达美洲']},
+  routes:[
+    {color:'#c2552a', pts:[[42,6],[48,14],[52,22],[58,25],[66,24],[72,19],[76,10],[80,13],[86,20],[94,16],[99,8],[103,1],[110,-6],[117,-8],[125,-8],[131,-2],[140,-4],[138,-20],[134,-25]]},
+    {color:'#b8892b', pts:[[42,6],[47,15],[48,25],[44,33],[38,39],[30,41],[23,45],[18,48],[12,48],[4,47],[-2,43]]},
+    {color:'#b8892b', pts:[[44,33],[52,36],[60,40],[70,42],[82,44],[94,45],[105,41],[112,35],[108,22],[105,12],[103,2]]},
+    {color:'#b8892b', pts:[[82,46],[100,54],[120,60],[145,62],[165,66],[180,66.5]]},
+    {color:'#5b4b9e', pts:[[-180,66.5],[-165,64],[-150,60],[-135,57],[-122,49],[-110,47],[-104,41],[-100,30],[-92,18],[-85,11],[-77,0],[-73,-12],[-70,-25],[-71,-40],[-71,-47]]}
+  ],
+  legend:[['#c2552a','沿海路线：南亚 → 东南亚 → 澳大利亚'],['#b8892b','内陆路线：中东 → 欧洲 / 东亚'],['#5b4b9e','经白令陆桥进入美洲']],
+  markers:[
+    {lon:40, lat:6, a:'r', n:'非洲：起点', s:'智人约30万年前在此出现', d:'目前已知最早的智人化石发现于摩洛哥，距今约31.5万年。约7万年前，一小群智人从东非出发，跨过红海进入阿拉伯半岛。'},
+    {lon:46, lat:33, a:'l', n:'中东：十字路口', s:'约7万—5万年前', d:'阿拉伯半岛和黎凡特是走出非洲的第一站。从这里，一部分人转向西面的欧洲，另一部分人沿着海岸向东，进入南亚和东南亚。'},
+    {lon:20, lat:48, a:'t', n:'欧洲', s:'约4.5万年前', d:'智人约4.5万年前进入欧洲，与已在那里生活了几十万年的尼安德特人相遇。数千年后尼安德特人消失，但在我们的基因里留下了痕迹。'},
+    {lon:108, lat:34, a:'t', n:'东亚', s:'约5万—4万年前', d:'另一支智人经中亚和南亚进入东亚。北京周口店附近的田园洞，出土了约4万年前的现代人类化石。'},
+    {lon:134, lat:-25, a:'b', n:'澳大利亚', s:'约6.5万—5万年前', d:'智人沿着印度洋海岸一路向东，渡过岛屿之间的海峡到达澳大利亚。这是人类最早的长距离跨海迁徙之一。'},
+    {lon:-150, lat:62, a:'r', n:'白令陆桥 → 阿拉斯加', s:'约2万年前或更早', d:'冰期海面下降，亚洲东北端与阿拉斯加之间露出一片陆地——“白令陆桥”，人类由此进入美洲。地图上的阿拉斯加紧贴左侧边缘，它与右端的西伯利亚其实只隔一道窄窄的海峡。'},
+    {lon:-71, lat:-47, a:'r', n:'南美洲南端', s:'至少约1.5万年前', d:'智利南部的蒙特贝尔德遗址距今约1.45万年，证明人类很快贯穿了整个美洲。从白令陆桥到南美洲南端，直线距离超过一万五千公里。'}
+  ]
+},
+{
+  id:'voyage', name:'大航海航线', color:'#245d86',
+  cap:'航线为示意，省略了中途停靠与曲折；实际航路受季风与洋流影响很大。',
+  intro:{kicker:'图 层 三', title:'把世界连成一体', sub:'1492 — 1522', p:'三十年间，三支从伊比利亚半岛出发的船队永久地改变了世界：哥伦布到达美洲，达·伽马开辟通往印度的新航路，麦哲伦的船队完成第一次环球航行。',
+    b:['1492年：哥伦布抵达美洲','1498年：达·伽马抵达印度','1522年：麦哲伦船队完成环球航行']},
+  routes:[
+    {color:'#245d86', pts:[[-7,37],[-18,28],[-32,31],[-48,30],[-61,25],[-72,22]]},
+    {color:'#3f7a4a', pts:[[-9,38],[-18,29],[-25,15],[-12,2],[4,-14],[14,-28],[20,-35],[27,-33],[36,-22],[40,-10],[40,-3],[58,3],[70,8],[76,11]]},
+    {color:'#7a4a99', pts:[[-6,37],[-18,27],[-30,15],[-35,-5],[-39,-15],[-48,-27],[-57,-36],[-65,-47],[-70,-52],[-71,-54],[-74,-52],[-75,-45],[-76,-37],[-78,-33],[-88,-20],[-105,-8],[-125,0],[-140,7],[144,13.5],[130,10],[125,11]]},
+    {color:'#7a4a99', pts:[[125,11],[120,4],[125,-8],[105,-18],[80,-30],[50,-37],[20,-36],[2,-18],[-16,4],[-25,15],[-14,32],[-9,37]]}
+  ],
+  legend:[['#245d86','哥伦布：1492年'],['#3f7a4a','达·伽马：1497—1498年'],['#7a4a99','麦哲伦—埃尔卡诺环球航行：1519—1522年']],
+  markers:[
+    {lon:-8, lat:40, a:'t', n:'伊比利亚半岛', s:'西班牙 · 葡萄牙', d:'西班牙和葡萄牙位于欧洲西南角，面向大西洋。15世纪初起，葡萄牙人沿着非洲西岸一步步向南探索；1492年，哥伦布代表西班牙向西出发。'},
+    {lon:-74, lat:22, a:'t', n:'哥伦布：加勒比海', s:'1492年10月', d:'1492年10月12日，哥伦布在巴哈马群岛登陆，随后到达古巴和伊斯帕尼奥拉岛。他至死都相信自己到的是亚洲的边缘。'},
+    {lon:20, lat:-35, a:'r', n:'好望角', s:'1488年 · 1498年', d:'1488年，迪亚士绕过非洲南端；十年后，达·伽马循着这条路进入印度洋。这个风浪险恶的海角最初被称为“风暴角”，后来改称“好望角”。'},
+    {lon:76, lat:11, a:'b', n:'卡利卡特，印度', s:'1498年5月', d:'达·伽马的船队抵达印度西南海岸的卡利卡特。葡萄牙人由此掌握了香料贸易的海上通道，并用舰炮建立起海洋帝国。'},
+    {lon:-70, lat:-53.5, a:'r', n:'麦哲伦海峡', s:'1520年11月', d:'麦哲伦船队用了一个多月，才穿过南美洲尖端这条曲折的海峡。走出海峡，眼前是一片前所未见的辽阔海洋——太平洋。'},
+    {lon:125, lat:11, a:'t', n:'菲律宾', s:'1521年3月', d:'1521年3月，船队抵达菲律宾。4月，麦哲伦在马克坦岛介入当地冲突时被杀。剩下的船员继续西行，穿过印度洋，绕过好望角回到西班牙。'}
+  ]
+}
+];
+
+// 概念速查
+const TERMS = [
+  {t:'史前史', e:'pre', d:'文字出现之前的历史。因为没有文字记载，主要依靠考古遗存、基因和语言学研究。各地的“史前”结束时间不同：两河流域约在公元前3200年，中国约在商代。'},
+  {t:'新石器革命', e:'pre', d:'又称农业革命。约1万年前，人类从采集狩猎转向种植畜牧的过程。它带来了定居、人口增长和社会分化，是城市、文字和国家出现的前提。'},
+  {t:'文明', e:'anc', d:'历史学上通常指同时拥有城市、文字、社会分层和公共建筑的复杂社会。它是一个描述性的词，不等于“进步”或“善良”。'},
+  {t:'轴心时代', e:'anc', d:'约公元前800—前200年，中国、印度、以色列、希腊等地几乎同时出现思想突破的时期。概念由德国哲学家雅斯贝尔斯于1949年提出。'},
+  {t:'丝绸之路', e:'anc', d:'连接中国与地中海的贸易网络的总称，1877年由德国地理学家李希霍芬命名。它并非一条固定的路，也不只运丝绸：宗教、技术和疾病都沿此传播。'},
+  {t:'中世纪', e:'mid', d:'欧洲约500年至1450年之间的时期。这个词是文艺复兴时期学者创造的，带有“夹在中间”的意味；今天的历史学家更强调它在制度、农业和学术上的成就。'},
+  {t:'文艺复兴', e:'em', d:'14—16世纪发源于意大利的文化运动。它重新发掘希腊罗马遗产，强调人的价值、理性与创造力，拉开了近代欧洲的序幕。'},
+  {t:'大航海时代', e:'em', d:'又称地理大发现。15—17世纪，欧洲人开辟通往亚洲和美洲的海上航路、绘制世界地图的时期。“发现”一词是欧洲视角——对原住民来说，那里本来就是家园。'},
+  {t:'哥伦布大交换', e:'em', d:'哥伦布到达美洲后，新旧大陆之间动植物、疾病和人口的大规模交流。玉米、土豆、番茄、辣椒传入旧大陆；马、牛、小麦和天花传入美洲。'},
+  {t:'宗教改革', e:'em', d:'1517年由马丁·路德引发的基督教改革运动。它导致新教诞生，打破了西欧教会的一体化，并推动了民族国家和识字率的增长。'},
+  {t:'科学革命', e:'em', d:'16—17世纪，以哥白尼、伽利略、牛顿为代表的科学方法变革：用观察、实验和数学去解释自然，而不依赖古代权威。'},
+  {t:'启蒙运动', e:'em', d:'18世纪欧洲的思想运动，提倡理性、科学、宽容和人权，反对专制与迷信。美国宪法和法国大革命都深受它影响。'},
+  {t:'工业革命', e:'ind', d:'18世纪后期始于英国的生产方式变革：机器取代手工，工厂取代作坊，蒸汽与煤炭取代人力畜力。人均收入从此开始持续增长。'},
+  {t:'民族国家', e:'ind', d:'由一个民族（或宣称代表一个民族）组成、拥有主权的国家。1648年《威斯特伐利亚和约》确立主权原则，法国大革命后民族国家逐渐成为常态。'},
+  {t:'帝国主义', e:'ind', d:'一国通过征服、殖民或经济控制支配他国领土和资源的政策。19世纪末达到顶峰，当时非洲、亚洲大部被少数欧洲帝国瓜分。'},
+  {t:'冷战', e:'con', d:'1947—1991年，美苏两个超级大国之间除直接战争以外的全面对抗：军备竞赛、太空竞赛、代理人战争和意识形态宣传。'},
+  {t:'去殖民化', e:'con', d:'第二次世界大战后，亚非殖民地纷纷独立成为主权国家的过程。仅1960年一年，就有17个非洲国家独立。'},
+  {t:'全球化', e:'con', d:'各国经济、文化、人员日益相互依赖的过程。它并非始于20世纪——丝绸之路、白银贸易和殖民扩张都是它的早期阶段。'}
+];
+
+// 破除迷思
+const MYTHS = [
+  {m:'中世纪是“黑暗时代”', d:'“黑暗”是文艺复兴时期意大利学者彼特拉克对夹在古典时代与自己时代之间的那段历史的贬称。但现代研究表明：这一千年里，拜占庭和阿拉伯世界学术繁荣，欧洲建立了最早的大学，农业技术（重犁、三圃制、水磨）大幅进步，哥特式大教堂拔地而起。同期的唐宋中国更是当时世界上最繁荣的社会之一。如今多数历史学家已避免使用“黑暗时代”这个词。'},
+  {m:'中世纪的人认为地球是平的', d:'中世纪欧洲受过教育的人普遍知道地球是球形的：大学里讲授的托勒密天文学就建立在球形大地上，神学家也这样认为。这个迷思主要来自19世纪作家华盛顿·欧文为哥伦布写的传记，以及“宗教与科学相冲突”论调的渲染。哥伦布与人争论的不是地球的形状，而是它的大小——他把地球的周长估小了。'},
+  {m:'维京人戴着有角头盔', d:'考古学家从未发现过任何一顶带角的维京头盔。唯一完整出土的维京头盔（发现于挪威的耶尔蒙德布）是圆顶的，没有任何角。“角盔”的形象主要来自19世纪瓦格纳歌剧《尼伯龙根的指环》（1876年首演）的服装设计，此后被画册和电影不断复制。'},
+  {m:'哥伦布“发现”了美洲', d:'在哥伦布到达之前，美洲已经有人居住了至少一万五千年（最新研究认为可能超过两万年）。约公元1000年，维京人也到过北美洲——加拿大纽芬兰岛的兰塞奥兹牧草地遗址就是证据。更准确的说法是：哥伦布的航行开启了旧大陆与新大陆之间持续的联系，从此两个半球被连在了一起。'},
+  {m:'埃及金字塔是奴隶建造的', d:'自1990年代起，考古学家在吉萨金字塔附近发掘出工人的村落、面包房、啤酒坊和墓地。建造者主要是领报酬的农民和工匠，报酬是面包和啤酒；他们按班组轮换服役，有人骨折后得到了良好的治疗，还被安葬在金字塔旁边的墓地里。“奴隶造金字塔”主要来自希罗多德的记载和后世小说、电影的想象。'},
+  {m:'拿破仑个子很矮', d:'拿破仑身高约1.69米（5法尺2法寸）。法国的“寸”比英寸长，英国人按英寸换算他的身高，于是得出了一个偏矮的数字；他年轻时担任准将，士兵们亲昵地叫他“小下士”，这个绰号又被外人当真。加上英国讽刺漫画家吉尔雷把他画成暴躁的小个子，印象就流传了下来。实际上，他的身高在当时属于平均水平。'},
+  {m:'从太空能用肉眼看到长城', d:'包括中国航天员杨利伟在内的多位宇航员都证实，在太空中用肉眼很难看到长城——它虽然长，宽度却只有几米。相比之下，机场跑道、高速公路和城市灯光更容易被看到。这个说法早在人类进入太空之前就已经流传开了。'}
+];
+
+// 小测验
+const QUIZ = [
+  {q:'智人（现代人类）最早出现在哪个大洲？', o:['非洲','欧洲','亚洲','美洲'], a:0,
+   e:'化石与基因证据都指向非洲。目前已知最古老的智人化石发现于摩洛哥，距今约31.5万年。'},
+  {q:'通常认为，最早的文字出现在哪里？', o:['两河流域','印度河流域','中美洲','北欧'], a:0,
+   e:'约公元前3200年，苏美尔人发明了楔形文字，埃及的圣书字几乎同时出现。印度河流域的印章文字至今未被破译，玛雅文字则晚得多。'},
+  {q:'秦统一中国发生在公元前221年，它属于哪个世纪？', o:['公元前3世纪','公元前2世纪','公元前4世纪','公元3世纪'], a:0,
+   e:'公元前的世纪数要加 1，而且是“倒着数”的：公元前300年—前201年是公元前3世纪，公元前221年已接近这个世纪的尾声。'},
+  {q:'下列哪一位不属于“轴心时代”（约前800—前200年）？', o:['凯撒','孔子','释迦牟尼','苏格拉底'], a:0,
+   e:'孔子、释迦牟尼、苏格拉底大致同时代（公元前6—前5世纪）。凯撒生于公元前100年，比他们晚了约四百年。'},
+  {q:'中世纪的欧洲学者普遍相信地球是平的吗？', o:['不是，他们大多知道地球是球形的','是，直到哥伦布证明地球是圆的','只有教会人士相信地球是平的','他们完全没有想过这个问题'], a:0,
+   e:'中世纪的大学里讲授的托勒密天文学，就建立在球形大地上。哥伦布与人争论的不是地球的形状，而是它的大小。'},
+  {q:'玉米、土豆、辣椒传入中国，主要得益于哪个历史事件？', o:['哥伦布到达美洲','丝绸之路的开通','郑和下西洋','工业革命'], a:0,
+   e:'这些作物原产美洲。16世纪，西班牙的大帆船把它们经马尼拉带到中国，在明清时期广泛种植，促进了人口增长。'},
+  {q:'工业革命最早发生在哪个国家？', o:['英国','法国','德国','美国'], a:0,
+   e:'18世纪60年代起，英国的棉纺织业率先使用机器；瓦特的蒸汽机让工厂摆脱了对水力的依赖。'},
+  {q:'第一次世界大战的导火线是什么？', o:['萨拉热窝事件','德国入侵波兰','日军偷袭珍珠港','普法战争'], a:0,
+   e:'1914年6月28日，奥匈帝国皇储斐迪南大公在萨拉热窝遇刺。德国入侵波兰（1939年）和日军偷袭珍珠港（1941年），分别是第二次世界大战欧洲战场和太平洋战争爆发的标志。'},
+  {q:'“冷战”主要指哪两方之间的对抗？', o:['美国与苏联','美国与日本','英国与德国','中国与苏联'], a:0,
+   e:'1947—1991年，美苏两个超级大国在军备、太空、意识形态和代理人战争中全面对抗，却从未直接开战。'},
+  {q:'下列哪一组人物是同时代的人？', o:['牛顿与康熙皇帝','秦始皇与拿破仑','孔子与华盛顿','凯撒与爱因斯坦'], a:0,
+   e:'牛顿（1643—1727）与康熙（1654—1722）几乎同龄，两人去世只相隔五年。'}
+];
+// 正确答案统一写在 a 中，页面每次开始测验时会打乱选项顺序。
+
+// 书单与建议
+const BOOKS = [
+  {t:'世界小史', a:'恩斯特·贡布里希', d:'原本是写给青少年听的，文笔优美流畅，是最好的第一本世界史。'},
+  {t:'全球通史', a:'斯塔夫里阿诺斯', d:'经典的世界史著作，以全球而非国别的视角组织材料，体系完整。'},
+  {t:'人类简史', a:'尤瓦尔·赫拉利', d:'用“三次革命”串起人类历史，观点鲜明、极易阅读。观点有争议，适合作为思考的起点。'},
+  {t:'枪炮、病菌与钢铁', a:'贾雷德·戴蒙德', d:'解释为什么是欧亚大陆的文明更早发展出技术，地理视角的经典之作。'},
+  {t:'极简欧洲史', a:'约翰·赫斯特', d:'几堂课讲清欧洲文明的几个特征，篇幅短小，适合快速建立框架。'},
+  {t:'丝绸之路：一部全新的世界史', a:'彼得·弗兰科潘', d:'把目光从西方移向中亚，用丝绸之路重述两千年的世界史。'},
+  {t:'大国的兴衰', a:'保罗·肯尼迪', d:'从经济与军事的关系入手，分析1500年以来大国的起落。'},
+  {t:'万古江河', a:'许倬云', d:'把中国历史放进世界文明的框架里观察，帮助打通中国史与世界史。'},
+  {t:'海洋与文明', a:'林肯·佩恩', d:'从海洋的视角讲述世界史，弥补以大陆为中心的叙事。'}
+];
+
+const TIPS = [
+  {t:'先搭框架，再填细节', d:'先记住六大时代和几条主线——技术与生产、国家与制度、思想与信仰、交流与冲突——再往里面填人物和事件，就不会迷路。'},
+  {t:'手边放一张地图', d:'每读到一个事件，先在地图上找到它的位置。很多问题——为什么是这里？他们为什么打仗？——看一眼地形和距离就明白了。'},
+  {t:'做同时代对照', d:'学中国史时，想一想同一年的欧洲、中东在发生什么。你会发现“同时代”常常出人意料，时间线里的“同一时期的世界”就是为此设计的。'},
+  {t:'区分史实与解释', d:'“公元前221年秦统一”是史实，“秦为什么能统一”是解释。解释会随着新证据和新时代而变化。读史要分清作者是在陈述事实，还是在表达观点。'},
+  {t:'警惕“必然性”', d:'史书上说“某某导致了某某”，仿佛一切都是注定的。但当时的人并不知道结局，历史中充满偶然。多问一句“还有没有别的可能”，你会读出更多东西。'}
+];
+
+// 名著导读
+// 字段：t 书名 | orig 原文名 | a 作者 · 地区 | y 年代 | e 所属时代 | k 排序年份 | ex 片段 | o 外文原文 | src 出处 | s 简介 | d 详细解说 | ev 相关事件
+// 片段说明：中文古籍为原文；和合本《圣经》为公版译文；其余非中文著作的译文为通俗意译（已注明者除外）
+const WORKS=[
+  {t:'汉谟拉比法典', a:'汉谟拉比 · 古巴比伦', y:'约前1754年', e:'anc', k:-1754,
+   ex:'让正义普行于国土，铲除恶人与恶行，使强者不致欺压弱者，使孤儿寡妇得到公正。',
+   src:'石柱铭文的序言与结语（据楔形文字英译本转述大意）',
+   s:'世界上最早、保存最完整的成文法典之一。这段宗旨刻在石柱上，出自近四千年前的国王之手。',
+   d:['法典共282条，处理租地、借贷、婚姻、伤害和偷窃。它的核心原则是“以眼还眼”，但同样的伤害落在贵族、平民或奴隶身上，惩罚和赔偿并不相同——在法律面前，人生来并不平等。',
+      '它的意义在于把法律写下来公之于众：判案有了可以引用的条文，国王再也不能随口立法。石柱顶端的浮雕上，国王正从太阳神兼正义之神沙玛什手中接过权杖。石柱现藏于卢浮宫。'],
+   ev:'anc-6'},
+  {t:'圣经', orig:'The Bible', a:'几十位作者 · 古以色列等地', y:'约前10世纪—公元2世纪陆续成书', e:'anc', k:-1000,
+   ex:'起初，神创造天地。地是空虚混沌，渊面黑暗；神的灵运行在水面上。神说：“要有光”，就有了光。',
+   src:'《创世记》第一章（和合本）',
+   s:'世界上被翻译、印刷、阅读得最多的书。开篇这句话，是无数文学、绘画和音乐的源头。',
+   d:['《圣经》其实是一部文集，由几十位作者在一千多年里陆续写成。《旧约》主要是古以色列人的宗教、历史、律法和诗歌，后来被基督教承袭；《新约》记载耶稣的言行和早期基督教的历史。',
+      '它的影响远超宗教范围：“公元前 / 公元”的纪年、一周七天的星期制度、替罪羊与以眼还眼这样的成语，都来自这里。欧洲中世纪的识字与教育，基本围绕着阅读它展开。'],
+   ev:'anc-19'},
+  {t:'荷马史诗', orig:'《伊利亚特》《奥德赛》', a:'相传荷马所作 · 古希腊', y:'约前8世纪定型', e:'anc', k:-800,
+   ex:'女神啊，请歌唱佩琉斯之子阿喀琉斯的愤怒——那毁灭性的愤怒，给阿开亚人带来了无穷的苦难，把众多英雄的英魂送进了哈迪斯……',
+   src:'《伊利亚特》第一卷开篇（据古希腊文意译）',
+   s:'西方文学的起点。两部史诗讲的是特洛伊战争，以及一位英雄十年归乡的历险。',
+   d:['《伊利亚特》并没有讲完整的特洛伊战争，只写战争第十年里的五十来天，聚焦阿喀琉斯的愤怒如何酿成灾难。战争传统上定在公元前12世纪前后，史诗则在公元前8世纪左右逐渐定型，此前一直靠吟游诗人背诵流传。',
+      '对古希腊人来说，荷马就是教科书，亚历山大大帝出征时床头就放着一部《伊利亚特》。19世纪，德国人谢里曼依据史诗的描述发掘出特洛伊遗址，证明这部史诗并非纯粹的虚构。'],
+   ev:'anc-8'},
+  {t:'论语', orig:'共20篇 · 语录体', a:'孔子弟子及再传弟子 编 · 中国', y:'约前400年成书', e:'anc', k:-400,
+   ex:'子贡问曰：“有一言而可以终身行之者乎？”子曰：“其恕乎！己所不欲，勿施于人。”',
+   src:'《论语·卫灵公》',
+   s:'儒家最重要的经典，记录孔子及其弟子的言行。这短短一问一答，被看作孔子思想最凝练的表达。',
+   d:['《论语》由孔子弟子和再传弟子编纂，成书于战国初期，共20篇。它没有严密的体系，只是一段段对话。孔子生活在“礼崩乐坏”的春秋末期，周游列国十四年推行自己的政治主张，却处处碰壁。',
+      '“己所不欲，勿施于人”后来被称为道德的“金规则”，在世界各大文明里几乎都能找到类似的说法。汉武帝以后，儒家思想成为中国的官方学说，并传入朝鲜半岛、日本和越南。'],
+   ev:'anc-11'},
+  {t:'薄伽梵歌', orig:'Bhagavad Gita', a:'古印度 · 史诗《摩诃婆罗多》中的一章', y:'约前2世纪—公元2世纪', e:'anc', k:-200,
+   ex:'你的权利只在于行动，而不在行动的成果；不要让行动的果实成为你的动机，也不要执着于无所作为。',
+   src:'《薄伽梵歌》第二章第47颂（据英译本意译）',
+   s:'印度教最神圣的经典。大战在即，勇士阿周那不愿与亲族为敌，黑天向他讲述人生的意义。',
+   d:['这段话回答的正是阿周那的犹疑。黑天告诉他：尽到自己应尽的职责，但不要计较成败得失。这种“行动而不执着于结果”的态度，成为印度教“行动瑜伽”的基石。',
+      '《薄伽梵歌》只有700颂，在印度的地位与《论语》在中国相当。甘地说过，每当疑惑缠身、失望当前，他就翻阅《薄伽梵歌》。'],
+   ev:null},
+  {t:'史记', orig:'130篇 · 纪传体', a:'司马迁 · 中国', y:'约前91年', e:'anc', k:-91,
+   ex:'且壮士不死即已，死即举大名耳，王侯将相宁有种乎！',
+   src:'《史记·陈涉世家》',
+   s:'中国第一部纪传体通史，从传说中的黄帝一直写到司马迁自己的时代，共五十二万余字。',
+   d:['这段话出自《陈涉世家》。司马迁把一位只当了六个月王的农民起义领袖，放进只有诸侯才能享有的“世家”，理由是“天下之端，自涉发难”——秦朝的崩溃，是从陈胜开始的。这种按自己的判断褒贬人物、讲述历史的写法，他称之为“成一家之言”。',
+      '司马迁因替李陵辩护而遭受宫刑，为了完成这部书忍辱活了下来。此后两千年，历朝的正史都沿用他创立的纪传体。西方也有一位“历史之父”：比他早约四百年的希罗多德，写下了记录希波战争的《历史》。'],
+   ev:'anc-17'},
+  {t:'古兰经', a:'穆罕默德 · 阿拉伯半岛', y:'公元650年前后定本', e:'mid', k:650,
+   ex:'众人啊！我确已从一男一女创造你们，我使你们成为许多民族和宗族，以便你们互相认识。在真主看来，你们中最尊贵者，是你们中最敬畏者。',
+   src:'《古兰经》第49章第13节（马坚 译）',
+   s:'伊斯兰教的根本经典。穆斯林相信它是真主通过天使启示给穆罕默德的话语，共114章。',
+   d:['穆罕默德约40岁时开始接受启示，此后23年里，启示由弟子们背诵、记录，在他去世后由第三任哈里发奥斯曼整理成定本。今天世界各地的《古兰经》文本基本一致，规范的书面阿拉伯语也由此确立。',
+      '这段经文常被用来说明伊斯兰教对多样性的态度：人类被分成不同的民族和部落，为的是彼此认识；衡量人的标准不是出身、财富或种族。在讲究门第的7世纪阿拉伯社会，这是相当激进的平等宣言。'],
+   ev:'mid-4'},
+  {t:'神曲', orig:'La Divina Commedia', a:'但丁 · 意大利', y:'1308—1320年', e:'mid', k:1320,
+   ex:'在人生旅程的中途，我发现自己置身于一片幽暗的森林，因为正路已经迷失。',
+   o:'Nel mezzo del cammin di nostra vita / mi ritrovai per una selva oscura / ché la diritta via era smarrita.',
+   src:'《地狱篇》第一歌开篇（意大利语原文，译文为意译）',
+   s:'但丁的长诗，写“但丁”本人在地狱、炼狱、天堂三界的游历。它是中世纪文学的总结，也被看作近代文学的起点。',
+   d:['《神曲》写于1308—1320年间，共一百歌、一万四千多行。但丁被故乡佛罗伦萨放逐，在流放中写成这部作品。开篇的“幽暗森林”象征人生的迷途，整首诗则是一趟从黑暗走向光明的旅程。',
+      '最重要的选择是语言：当时的学者写作用拉丁语，但丁却用意大利的托斯卡纳方言写作，这个方言因此成了标准意大利语的基础。恩格斯称他为“中世纪的最后一位诗人，同时又是新时代的最初一位诗人”。'],
+   ev:'em-1'},
+  {t:'君主论', orig:'Il Principe', a:'马基雅维利 · 佛罗伦萨', y:'1513年', e:'em', k:1513,
+   ex:'一位君主如果想保住自己的地位，就必须学会不做善良的事，并根据实际需要来决定是否这样做。',
+   src:'第十五章（据英译本意译）',
+   s:'马基雅维利最有名的著作，常被视为现代政治学的开端。它不讨论君主“应该”怎样，而讨论“实际上”怎样才能保住权力。',
+   d:['马基雅维利是佛罗伦萨的外交官。1512年共和国覆灭后，他被罢官、下狱，在乡间隐居时写成此书，题献给新上台的美第奇家族。书中的经验大多来自古罗马的历史，以及教皇亚历山大六世和他的儿子切萨雷·博尔贾。',
+      '这本书让“马基雅维利主义”成了不择手段的代名词。但也有人认为他是被误解的：他不过是第一个把政治当作事实来研究的人——不问君主应不应该善良，只问什么做法能让他活下去。'],
+   ev:'em-1'},
+  {t:'哈姆雷特', orig:'Hamlet', a:'莎士比亚 · 英国', y:'约1600年', e:'em', k:1600,
+   ex:'生存还是毁灭，这是一个值得考虑的问题。',
+   o:'To be, or not to be, that is the question.',
+   src:'第三幕第一场（朱生豪 译）',
+   s:'莎士比亚“四大悲剧”之一。丹麦王子在为父复仇之前，先问出了这个关于存在本身的问题。',
+   d:['《哈姆雷特》约写于1600年。父王的鬼魂说自己是被叔父毒死的，哈姆雷特却迟迟不动手——他怀疑、试探、装疯，在犹豫中思考生与死、思想与行动。这段独白正出现在他最摇摆的时刻。',
+      '这句台词问的不只是“活还是死”，更是：默默忍受命运的暴虐，还是挺身反抗？同时代的观众习惯看到悲剧人物果断行动，哈姆雷特的犹疑却塑造出一种全新的人物——用思想来行动的“现代人”。'],
+   ev:null},
+  {t:'社会契约论', orig:'Du Contrat social', a:'卢梭 · 日内瓦', y:'1762年', e:'em', k:1762,
+   ex:'人生来就是自由的，却处处被套上枷锁。',
+   o:'L’homme est né libre, et partout il est dans les fers.',
+   src:'第一卷第一章（法语原文，译文为意译）',
+   s:'卢梭的政治学名著。开篇这一句是全书最著名的话，也是法国大革命前最响亮的思想宣言之一。',
+   d:['全书1762年出版，讨论一个根本问题：政治权力的依据是什么？卢梭的回答是“社会契约”：每个人把自己交给整个共同体，服从全体成员共同意志形成的“公意”。因为服从的是自己参与制定的法则，人依然是自由的。',
+      '卢梭主张主权属于人民，法律必须是公意的表达。这些思想在1789年的法国大革命中化为行动，《人权宣言》就写着“法律是公意的表现”。卢梭出身日内瓦的钟表匠家庭，一生颠沛，晚年隐居孤独。'],
+   ev:'em-17'},
+  {t:'独立宣言', orig:'The Declaration of Independence', a:'杰斐逊 起草 · 北美十三州', y:'1776年', e:'em', k:1776,
+   ex:'我们认为这些真理是不言而喻的：人人生而平等，造物主赋予他们若干不可剥夺的权利，其中包括生命权、自由权和追求幸福的权利。',
+   o:'We hold these truths to be self-evident, that all men are created equal…',
+   src:'1776年7月4日（英文原文，译文为意译）',
+   s:'美国建国的文献。在这句话之后，宣言逐条列举英王的暴政，宣告十三个殖民地成为自由独立的国家。',
+   d:['1776年6月，33岁的杰斐逊受大陆会议委托起草宣言，7月4日获得通过。开头关于“天赋人权”的段落借鉴了英国哲学家洛克的思想，后面的主体则是一份对英王的控诉清单。',
+      '“人人生而平等”当时并不包括奴隶：宣言的许多签署者，包括杰斐逊本人，都是奴隶主。这句话因此更像一笔尚未兑现的承诺——此后两百多年里，废奴运动、女权运动、民权运动都回到这句话来要求兑现。'],
+   ev:'em-20'},
+  {t:'共产党宣言', orig:'Manifest der Kommunistischen Partei', a:'马克思、恩格斯', y:'1848年', e:'ind', k:1848,
+   ex:'一个幽灵，共产主义的幽灵，在欧洲游荡。……全世界无产者，联合起来！',
+   src:'全书开头与结尾（人民出版社译本）',
+   s:'历史上传播最广、影响最大的政治小册子之一。开头一句和结尾一句，几乎人人皆知。',
+   d:['1848年2月在伦敦出版，作者是29岁的马克思和27岁的恩格斯，受“共产主义者同盟”委托写成。全书只有二十几页，却勾勒出一幅宏大的历史图景：至今一切社会的历史都是阶级斗争的历史。',
+      '它出版时几乎没有引起注意，此后却随工人运动传遍世界，成为20世纪许多国家革命的思想旗帜。在中国，陈望道翻译的首个中文全译本于1920年出版，留下了“真理的味道非常甜”的佳话。'],
+   ev:'ind-6'},
+  {t:'物种起源', orig:'On the Origin of Species', a:'达尔文 · 英国', y:'1859年', e:'ind', k:1859,
+   ex:'从如此简单的开端，无数最美丽、最奇妙的生命形式已经演化出来，并且还在继续演化着。',
+   o:'… from so simple a beginning endless forms most beautiful and most wonderful have been, and are being, evolved.',
+   src:'全书最后一句（英文原文，译文为意译）',
+   s:'生物学史上最重要的著作。全书以这句气势磅礴的话作结。',
+   d:['1859年11月24日出版，首印1250册当天售罄。达尔文用大量证据说明：物种不是被分别创造、永恒不变的，而是从共同祖先一步步演化而来，驱动力是自然选择。书中几乎没有直接讨论人类，但结论不言自明。',
+      '达尔文原本学的是神学，随“小猎犬号”环球航行近五年后，又花了二十多年收集证据才出版此书。初版的这最后一句里并没有“造物主”，第二版才加上——常被看作一种谨慎的姿态。'],
+   ev:'ind-7'}
+];
+
+/* ================= 通用工具 ================= */
+(function(){
+'use strict';
+const doc=document, root=doc.documentElement;
+root.classList.add('js');
+const $=(s,r)=> (r||doc).querySelector(s);
+const $$=(s,r)=> Array.from((r||doc).querySelectorAll(s));
+const reduceMotion=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+// ---------- 事件扁平化 ----------
+const timeOf=e=> e.ago ? -e.ago : e.y;
+const trim=n=> (Math.round(n*10)/10).toString().replace(/\.0$/,'');
+const yl=(y,a)=> (a?'约':'')+(y<0?'前'+(-y):y)+'年';
+function yearLabel(ev){
+  if(ev.ago) return '约'+trim(ev.ago/10000)+'万年前';
+  let s=yl(ev.y,ev.a);
+  if(ev.y2!==undefined && ev.y2!==ev.y) s+='—'+yl(ev.y2,false);
+  return s;
+}
+const EVENTS=[], byId={}, ERA={};
+ERAS.forEach(era=>{
+  ERA[era.id]=era;
+  era.events.slice().sort((a,b)=>timeOf(a)-timeOf(b)).forEach((ev,i)=>{
+    ev.era=era.id; ev.id=era.id+'-'+(i+1); ev.label=yearLabel(ev);
+    EVENTS.push(ev); byId[ev.id]=ev;
+  });
+});
+const center=ev=> ev.y2!==undefined ? (ev.y+ev.y2)/2 : ev.y;
+
+// ---------- 主题 ----------
+const themeColor=$('#theme-color');
+function syncThemeColor(){ if(themeColor) themeColor.setAttribute('content', root.getAttribute('data-theme')==='dark'?'#151310':'#f4eee2'); } // 让手机浏览器的地址栏配色与页面一致
+$('#theme-btn').addEventListener('click',()=>{
+  const next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+  root.setAttribute('data-theme',next);
+  try{ localStorage.setItem('wh-theme',next); }catch(e){}
+  syncThemeColor();
+});
+syncThemeColor();
+
+// ---------- 顶部进度条与导航状态 ----------
+const nav=$('#nav'), progress=$('#progress');
+let ticking=false;
+function onScroll(){
+  nav.classList.toggle('scrolled', scrollY>10);
+  const h=doc.documentElement.scrollHeight-innerHeight;
+  progress.style.width=(h>0? Math.min(100, scrollY/h*100):0)+'%';
+  ticking=false;
+}
+addEventListener('scroll',()=>{ if(!ticking){ requestAnimationFrame(onScroll); ticking=true; } },{passive:true});
+onScroll();
+
+const navLinks=$('#nav-links'), links=$$('a',navLinks);
+const spy=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(!en.isIntersecting) return;
+    links.forEach(l=>{
+      const on=l.getAttribute('href')==='#'+en.target.id;
+      l.classList.toggle('active',on);
+      if(on && navLinks.scrollWidth>navLinks.clientWidth){
+        try{ navLinks.scrollTo({left:l.offsetLeft-(navLinks.clientWidth-l.offsetWidth)/2, behavior:reduceMotion?'auto':'smooth'}); }catch(e){}
+      }
+    });
+  });
+},{rootMargin:'-45% 0px -50% 0px'});
+links.forEach(l=>{ const t=$(l.getAttribute('href')); if(t) spy.observe(t); });
+
+// ---------- 进场动画（浏览器不支持时直接全部显示） ----------
+let ro=null;
+if('IntersectionObserver' in window){
+  ro=new IntersectionObserver(es=>es.forEach(en=>{
+    if(en.isIntersecting){ en.target.classList.add('in'); ro.unobserve(en.target); }
+  }),{rootMargin:'0px 0px -6% 0px', threshold:0.04});
+}
+const reveal=el=>{ if(ro) ro.observe(el); else el.classList.add('in'); };
+$$('.reveal').forEach(reveal);
+
+// ---------- 陆地轮廓 ----------
+function landPath(){
+  let d='';
+  LAND.data.split('|').forEach(r=>{
+    const n=r.split(' ').map(Number);
+    let x=n[0], y=n[1], s='M'+x+' '+y;
+    for(let i=2;i<n.length;i+=2){ x+=n[i]; y+=n[i+1]; s+='l'+n[i]+' '+n[i+1]; }
+    d+=s+'z';
+  });
+  return d;
+}
+const LAND_D=landPath();
+$('#hero-bg').innerHTML='<svg viewBox="0 0 '+LAND.w+' '+LAND.h+'" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="'+LAND_D+'"/></svg>';
+
+// ---------- 首屏：数字与“一小时”圆环 ----------
+const statEv=$('#stat-ev'); statEv.dataset.count=EVENTS.length;
+$$('#hero-stats b').forEach(b=>{ const to=+b.dataset.count;
+  if(reduceMotion){ b.textContent=to; return; }
+  const t0=performance.now();
+  (function tick(t){ const p=Math.min(1,(t-t0)/1100), e=1-Math.pow(1-p,3); b.textContent=Math.round(to*e); if(p<1) requestAnimationFrame(tick); })(t0);
+});
+(function(){
+  const TOTAL=5225, since=y=> y<=0 ? 3200+y : 3199+y, R=132, C=2*Math.PI*R;
+  let acc=0, svg='';
+  ERAS.filter(e=>e.id!=='pre').forEach(era=>{
+    const len=(since(era.end)-since(era.start))/TOTAL*C, gap=2.5;
+    svg+='<circle cx="160" cy="160" r="'+R+'" style="stroke:var(--c-'+era.id+')" stroke-dasharray="'+(len-gap).toFixed(1)+' '+(C-len+gap).toFixed(1)+'" stroke-dashoffset="'+(-acc-gap/2).toFixed(1)+'"/>';
+    acc+=len;
+  });
+  const KEYS=[[-551,'孔子诞生'],[476,'西罗马帝国灭亡'],[1492,'哥伦布抵达美洲'],[1914,'第一次世界大战'],[1969,'互联网的前身诞生'],[2026,'现在']];
+  let legend='';
+  KEYS.forEach(k=>{
+    const f=since(k[0])/TOTAL, a=f*2*Math.PI;
+    svg+='<line x1="'+(160+Math.cos(a)*110).toFixed(1)+'" y1="'+(160+Math.sin(a)*110).toFixed(1)+'" x2="'+(160+Math.cos(a)*122).toFixed(1)+'" y2="'+(160+Math.sin(a)*122).toFixed(1)+'"/>';
+    const s=Math.round(f*3600), mm=String(Math.floor(s/60)).padStart(2,'0'), ss=String(s%60).padStart(2,'0');
+    legend+='<li><i></i><span>'+k[1]+'</span><b>'+mm+':'+ss+'</b></li>';
+  });
+  $('#ring-svg').innerHTML=svg;
+  $('#ring-legend').innerHTML=legend;
+})();
+
+// ---------- 世纪换算器 ----------
+(function(){
+  const inp=$('#conv-in'), out=$('#conv-out'), seg=$('#conv-era');
+  let sign=-1;
+  function calc(){
+    const y=parseInt(inp.value,10);
+    if(!y || y<1 || y>9999){ out.innerHTML='<b class="conv-big err">请输入 1 到 9999 之间的整数。注意：没有“公元 0 年”。</b>'; return; }
+    const bce=sign<0, c=Math.ceil(y/100), pos=bce ? c*100-y+1 : y-(c-1)*100;
+    const third=pos<=33?'初期':pos<=66?'中期':'末期';
+    let dLabel, dRange;
+    if(bce){ const d=Math.floor((y-1)/10)*10; dLabel='公元前'+d+'年代'; dRange='前'+(d+9)+'—前'+d+'年'; }
+    else{ const d=Math.floor(y/10)*10; dLabel=d+'年代'; dRange=d+'—'+(d+9)+'年'; }
+    const ago=bce ? 2025+y : 2026-y;
+    const agoTxt=ago>=0 ? '约 '+ago.toLocaleString('zh-CN')+' 年前' : '距今还有 '+(-ago).toLocaleString('zh-CN')+' 年';
+    out.innerHTML='<b class="conv-big">'+(bce?'公元前 ':'')+c+' 世纪<em>'+third+'</em></b>'+
+      '<div class="conv-meta"><span>年代：<b>'+dLabel+'</b>（'+dRange+'）</span><span>距今：<b>'+agoTxt+'</b></span></div>'+
+      '<div class="cbar" aria-hidden="true"><i style="left:'+pos+'%"></i><span>初期</span><span>中期</span><span>末期</span></div>';
+  }
+  function setSign(s){ sign=s; $$('button',seg).forEach(x=>x.classList.toggle('on',+x.dataset.sign===s)); }
+  seg.addEventListener('click',e=>{ const b=e.target.closest('button'); if(b){ setSign(+b.dataset.sign); calc(); } });
+  inp.addEventListener('input',calc);
+  $$('.conv-eg button').forEach(b=>b.addEventListener('click',()=>{ const v=+b.dataset.y; setSign(v<0?-1:1); inp.value=Math.abs(v); calc(); }));
+  calc();
+})();
+
+/* ================= 时间线 ================= */
+(function(){
+  const wrap=$('#tl-wrap'), track=$('#tl-track'), detail=$('#detail'), backdrop=$('#backdrop'),
+        bar=$('#tl-progress'), thumb=$('i',bar), count=$('#tl-count'), search=$('#tl-search'),
+        clearBtn=$('#search-clear'), wide=matchMedia('(min-width:1100px)'), shell=$('#tl-shell');
+  const SPAN={anc:130, mid:70, em:30, ind:10, con:7};
+  let P, pos={}, eraOffset={}, current=null, region=null, query='', narrow=null;
+
+  // 时代概览卡片
+  $('#ev-count').textContent=EVENTS.length;
+  $('#era-cards').innerHTML=ERAS.map(era=>'<button class="era-card" type="button" data-era="'+era.id+'" style="--c:var(--c-'+era.id+')"><b>'+esc(era.name)+'</b><small>'+esc(era.range)+'</small><span>'+esc(era.tagline)+'</span><i>'+era.events.length+' 个事件</i></button>').join('');
+
+  // 地区筛选
+  const chipsBox=$('#region-chips');
+  const regionCount={}; EVENTS.forEach(e=>{ regionCount[e.r]=(regionCount[e.r]||0)+1; });
+  function renderChips(){
+    chipsBox.innerHTML='<button class="chip'+(region===null?' on':'')+'" type="button" data-r="">全部地区</button>'+
+      REGIONS.map(r=>'<button class="chip'+(region===r[0]?' on':'')+'" type="button" data-r="'+r[0]+'">'+r[1]+'</button>').join('');
+  }
+  chipsBox.addEventListener('click',e=>{
+    const b=e.target.closest('.chip'); if(!b) return;
+    region=b.dataset.r||null; renderChips(); applyFilter();
+    const first=EVENTS.find(ev=>ev._ok); if(region && first) scrollToEvent(first.id, true);
+  });
+
+  // 时间比例位置
+  function tPos(era,ev){
+    let t;
+    if(era.log){ const s=Math.log(era.startAgo), e=Math.log(era.endAgo), ago=ev.ago||2025-ev.y; t=(s-Math.log(Math.max(ago,era.endAgo)))/(s-e); }
+    else t=(ev.y-era.start)/(era.end-era.start);
+    return Math.min(1,Math.max(0,t));
+  }
+
+  function build(){
+    const isNarrow=innerWidth<640;
+    P=isNarrow ? {padL:74,timeW:460,minGap:86,laneH:58,lw:128,head:46,lab:63}
+              : {padL:96,timeW:760,minGap:104,laneH:64,lw:162,head:52,lab:60};
+    const axisY=P.head+P.lab+P.laneH+13, H=axisY+9+P.lab+2*P.laneH+14;
+    track.style.setProperty('--tl-h',H+'px');
+    track.style.setProperty('--axis-y',axisY+'px');
+    track.style.setProperty('--lw',P.lw+'px');
+    pos={}; eraOffset={};
+    let offset=0;
+    const frag=doc.createDocumentFragment();
+    ERAS.forEach(era=>{
+      const sec=doc.createElement('section');
+      sec.className='era'; sec.dataset.era=era.id;
+      sec.innerHTML='<div class="era-head"><b>'+esc(era.name)+'</b><span>'+esc(era.range)+'</span></div><div class="axis"></div>';
+      let prev=-1e9;
+      eraOffset[era.id]=offset;
+      era.events.forEach((ev,j)=>{
+        let x=P.padL+tPos(era,ev)*P.timeW;
+        x=Math.max(x, prev+P.minGap); prev=x;
+        pos[ev.id]=offset+x;
+        const up=j%2===0, lane=((j>>1)%2===0)?1:2, off=(lane-1)*P.laneH;
+        const b=doc.createElement('button');
+        b.type='button'; b.className='ev '+(up?'up':'dn'); b.dataset.id=ev.id;
+        b.style.left=x+'px'; b.style.setProperty('--off',off+'px'); b.style.setProperty('--stem',(off+7)+'px');
+        b.setAttribute('aria-label',ev.label+' '+ev.t);
+        b.innerHTML='<span class="stem"></span><span class="dot"></span><span class="lb"><span class="yr">'+esc(ev.label)+'</span><span class="tt">'+esc(ev.t)+'</span></span>';
+        sec.appendChild(b);
+      });
+      sec.style.width=Math.ceil(prev+P.lw/2+P.padL*0.9)+'px';
+      frag.appendChild(sec);
+      offset+=parseFloat(sec.style.width);
+    });
+    track.innerHTML=''; track.appendChild(frag);
+    narrow=isNarrow;
+    applyFilter();
+    updateThumb(); updateFades();
+  }
+
+  // 筛选与搜索
+  function applyFilter(){
+    const q=query.trim().toLowerCase();
+    let n=0, first=null;
+    EVENTS.forEach(ev=>{
+      const ok=(!region||ev.r===region) && (!q || (ev.t+' '+ev.s+' '+ev.p+' '+ev.label).toLowerCase().indexOf(q)>=0);
+      ev._ok=ok; if(ok){ n++; if(!first) first=ev; }
+      const el=track.querySelector('.ev[data-id="'+ev.id+'"]');
+      if(el) el.classList.toggle('dim',!ok);
+    });
+    const filtering=!!(region||q);
+    count.innerHTML=filtering
+      ? '找到 <b>'+n+'</b> 个事件'+(region?' · '+esc(REGION_NAME[region]):'')+(q?' · “'+esc(query.trim())+'”':'')
+      : '共 <b>'+EVENTS.length+'</b> 个事件，按时间顺序排列';
+    if(filtering && n>0) count.innerHTML+=' <button class="text-btn" type="button" data-act="first">跳到第一个结果</button>';
+    if(filtering) count.innerHTML+=' <button class="text-btn" type="button" data-act="clear">清除筛选</button>';
+    else count.innerHTML+=' <button class="text-btn" type="button" data-act="random">随便看一个</button>';
+    clearBtn.classList.toggle('show',!!query);
+  }
+  count.addEventListener('click',e=>{
+    const b=e.target.closest('[data-act]'); if(!b) return;
+    if(b.dataset.act==='first'){ const f=EVENTS.find(ev=>ev._ok); if(f) select(f.id,{scroll:true}); }
+    else if(b.dataset.act==='clear'){ region=null; query=''; search.value=''; renderChips(); applyFilter(); }
+    else if(b.dataset.act==='random'){ select(EVENTS[Math.floor(Math.random()*EVENTS.length)].id); }
+  });
+  let timer;
+  search.addEventListener('input',()=>{ clearTimeout(timer); timer=setTimeout(()=>{ query=search.value; applyFilter(); },140); });
+  search.addEventListener('keydown',e=>{ if(e.key==='Enter'){ const f=EVENTS.find(ev=>ev._ok); if(f) select(f.id,{scroll:true}); } });
+  clearBtn.addEventListener('click',()=>{ search.value=''; query=''; applyFilter(); search.focus(); });
+
+  // 详情
+  function relatives(ev){
+    let arr;
+    if(ev.ago){ arr=EVENTS.filter(e=>e!==ev && e.ago && Math.abs(Math.log(e.ago/ev.ago))<=Math.log(1.5))
+        .sort((a,b)=>Math.abs(Math.log(a.ago/ev.ago))-Math.abs(Math.log(b.ago/ev.ago))); }
+    else{ const T=SPAN[ev.era]||60, c=center(ev);
+      arr=EVENTS.filter(e=>e!==ev && !e.ago && Math.abs(center(e)-c)<=T*1.6).sort((a,b)=>Math.abs(center(a)-c)-Math.abs(center(b)-c)); }
+    return arr.slice(0,5);
+  }
+  function renderEmpty(){
+    detail.innerHTML='<div class="d-empty"><div class="seal">史</div><h3>选一个时刻，开始漫游</h3><p>点击时间线上的任意圆点，这里会展开它的来龙去脉。不知道从哪里开始？</p><button class="btn accent sm" type="button" data-act="random">🎲 随便看一个</button></div>';
+  }
+  function renderDetail(ev){
+    const era=ERA[ev.era], rel=relatives(ev), idx=EVENTS.indexOf(ev);
+    detail.innerHTML='<div class="d-inner" style="--era-c:var(--c-'+era.id+')">'+
+      '<button class="d-close" type="button" aria-label="关闭详情">×</button>'+
+      '<div class="era-tag">'+esc(era.name)+'</div><h3 class="d-date">'+esc(ev.label)+'</h3><span class="d-place">'+esc(ev.p)+'</span>'+
+      '<h2 class="d-title">'+esc(ev.t)+'</h2><p class="d-lead">'+esc(ev.s)+'</p>'+
+      '<div class="d-body">'+ev.d.map(p=>'<p>'+esc(p)+'</p>').join('')+'</div>'+
+      '<div class="d-why"><b>为什么重要</b><p>'+esc(ev.w)+'</p></div>'+
+      (rel.length?'<div class="d-rel"><h4>同一时期的世界</h4><ul>'+rel.map(r=>'<li><button type="button" data-go="'+r.id+'"><b>'+esc(r.label)+'</b><span><i class="rc" style="--rc:var(--c-'+r.era+')"></i>'+esc(r.t)+'</span></button></li>').join('')+'</ul></div>':'')+
+      '<div class="d-nav"><button class="btn ghost sm" type="button" data-nav="-1"'+(idx===0?' disabled':'')+'>← 较早</button><span>'+(idx+1)+' / '+EVENTS.length+'</span><button class="btn ghost sm" type="button" data-nav="1"'+(idx===EVENTS.length-1?' disabled':'')+'>较晚 →</button></div>'+
+      '</div>';
+    detail.scrollTop=0;
+    const scroller=$('.d-inner',detail); if(scroller) scroller.scrollTop=0;
+  }
+  function select(id,o){
+    o=o||{}; current=id;
+    const ev=byId[id]; if(!ev) return;
+    $$('.ev.sel',track).forEach(n=>n.classList.remove('sel'));
+    const el=track.querySelector('.ev[data-id="'+id+'"]'); if(el) el.classList.add('sel');
+    renderDetail(ev);
+    if(!wide.matches){ detail.classList.add('open'); backdrop.classList.add('on'); lock(); }
+    if(o.scroll!==false) scrollToEvent(id, !!o.force);
+  }
+  function scrollToEvent(id, force){
+    const x=pos[id]; if(x===undefined) return;
+    const vw=wrap.clientWidth, left=wrap.scrollLeft;
+    if(!force && x>left+50 && x<left+vw-50) return;
+    const target=Math.min(Math.max(x-vw*0.35,0), wrap.scrollWidth-vw);
+    wrap.scrollTo({left:target, behavior:(reduceMotion||force)?'auto':'smooth'});
+  }
+  function close(){ detail.classList.remove('open'); backdrop.classList.remove('on'); unlock(); }
+  // 手机端抽屉打开时锁住背景页面：把 body 设为 fixed 并记住滚动位置，关闭后还原。
+  // （iPhone 上单靠 overflow:hidden 锁不住滚动）
+  let lockY=0, locked=false;
+  function lock(){
+    if(locked) return;
+    locked=true; lockY=scrollY;
+    doc.body.style.top=(-lockY)+'px'; doc.body.classList.add('locked');
+  }
+  function unlock(){
+    if(!locked) return;
+    locked=false;
+    doc.body.classList.remove('locked'); doc.body.style.top='';
+    const sb=root.style.scrollBehavior; root.style.scrollBehavior='auto'; scrollTo(0,lockY); root.style.scrollBehavior=sb;
+  }
+  // 手机端：在抽屉顶部继续往下拉，即可关闭抽屉
+  let tY=null;
+  detail.addEventListener('touchstart',e=>{
+    if(wide.matches||!detail.classList.contains('open')) return;
+    const scroller=$('.d-inner',detail);
+    tY=(scroller&&scroller.scrollTop<=0) ? e.touches[0].clientY : null;
+  },{passive:true});
+  detail.addEventListener('touchmove',e=>{
+    if(tY===null) return;
+    const dy=e.touches[0].clientY-tY;
+    if(dy>8){ detail.classList.add('dragging'); detail.style.transform='translateY('+Math.min(dy,200)+'px)'; }
+    else{ detail.style.transform=''; detail.classList.remove('dragging'); }
+  },{passive:true});
+  function endTouch(e){
+    if(tY===null) return;
+    const dy=e.changedTouches[0].clientY-tY; tY=null;
+    detail.style.transform=''; detail.classList.remove('dragging');
+    if(dy>90) close();
+  }
+  detail.addEventListener('touchend',endTouch);
+  detail.addEventListener('touchcancel',endTouch);
+  function go(d){
+    if(!current) return;
+    const i=EVENTS.indexOf(byId[current]), j=Math.min(EVENTS.length-1,Math.max(0,i+d));
+    if(j!==i) select(EVENTS[j].id);
+  }
+  function random(){ select(EVENTS[Math.floor(Math.random()*EVENTS.length)].id); }
+  // 供页面其他栏目（如名著导读）调用：跳到并展开某个事件
+  doc.addEventListener('wh:select',e=>{ if(e.detail&&byId[e.detail.id]) select(e.detail.id,{scroll:true,force:true}); });
+
+  track.addEventListener('click',e=>{ const b=e.target.closest('.ev'); if(b) select(b.dataset.id,{scroll:false}); });
+  detail.addEventListener('click',e=>{
+    if(e.target.closest('.d-close')){ close(); return; }
+    const g=e.target.closest('[data-go]'); if(g){ select(g.dataset.go); return; }
+    if(e.target.closest('[data-act="random"]')){ random(); return; }
+    const nv=e.target.closest('[data-nav]'); if(nv && !nv.disabled) go(+nv.dataset.nav);
+  });
+  backdrop.addEventListener('click',close);
+  $('#era-cards').addEventListener('click',e=>{
+    const b=e.target.closest('.era-card'); if(!b) return;
+    wrap.scrollTo({left:eraOffset[b.dataset.era]||0, behavior:reduceMotion?'auto':'smooth'});
+  });
+  doc.addEventListener('keydown',e=>{
+    if(!current) return;
+    const tag=(e.target.tagName||'').toLowerCase();
+    if(tag==='input'||tag==='textarea'||e.target.isContentEditable) return;
+    if(!wide.matches && !detail.classList.contains('open')) return;
+    if(e.key==='Escape' && !wide.matches){ close(); return; }
+    if(e.key==='ArrowLeft'){ go(-1); e.preventDefault(); }
+    else if(e.key==='ArrowRight'){ go(1); e.preventDefault(); }
+  });
+
+  // 鼠标拖动平移（触屏使用原生滚动）
+  let down=false, sx=0, sl=0, moved=false;
+  wrap.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse'||e.button!==0) return; down=true; moved=false; sx=e.clientX; sl=wrap.scrollLeft; });
+  wrap.addEventListener('pointermove',e=>{
+    if(!down) return;
+    const dx=e.clientX-sx;
+    if(Math.abs(dx)>4){ moved=true; wrap.classList.add('drag'); try{ wrap.setPointerCapture(e.pointerId); }catch(err){} }
+    if(moved) wrap.scrollLeft=sl-dx;
+  });
+  ['pointerup','pointercancel'].forEach(t=>wrap.addEventListener(t,()=>{ down=false; wrap.classList.remove('drag'); }));
+  wrap.addEventListener('click',e=>{ if(moved){ e.preventDefault(); e.stopPropagation(); moved=false; } },true);
+
+  // 底部缩略进度条与两端渐隐
+  function updateThumb(){
+    const sw=wrap.scrollWidth, vw=wrap.clientWidth, sl=wrap.scrollLeft;
+    thumb.style.left=(sw? sl/sw*100:0)+'%'; thumb.style.width=(sw? vw/sw*100:100)+'%';
+  }
+  function updateFades(){
+    const max=wrap.scrollWidth-wrap.clientWidth;
+    shell.classList.toggle('at-start', wrap.scrollLeft<=2);
+    shell.classList.toggle('at-end', wrap.scrollLeft>=max-2);
+  }
+  wrap.addEventListener('scroll',()=>{ updateThumb(); updateFades(); },{passive:true});
+  function jump(e){
+    const r=bar.getBoundingClientRect(), f=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));
+    wrap.scrollTo({left:f*wrap.scrollWidth-wrap.clientWidth/2});
+  }
+  bar.addEventListener('pointerdown',e=>{
+    e.preventDefault(); jump(e);
+    const mv=ev=>jump(ev), up=()=>{ removeEventListener('pointermove',mv); removeEventListener('pointerup',up); };
+    addEventListener('pointermove',mv); addEventListener('pointerup',up);
+  });
+
+  wide.addEventListener('change',()=>{ close(); if(current) renderDetail(byId[current]); });
+
+  let rt;
+  function onResize(){
+    clearTimeout(rt);
+    rt=setTimeout(()=>{
+      const isNarrow=innerWidth<640;
+      if(isNarrow!==narrow){ const ratio=wrap.scrollLeft/Math.max(1,wrap.scrollWidth); build(); wrap.scrollLeft=ratio*wrap.scrollWidth; updateFades(); }
+      else{ updateThumb(); updateFades(); }
+    },160);
+  }
+  addEventListener('resize',onResize);
+  // 旋转屏幕等场景下，媒体查询的变化比 resize 事件更可靠
+  matchMedia('(max-width: 639.98px)').addEventListener('change',onResize);
+
+  renderChips(); build(); renderEmpty();
+})();
+
+/* ================= 同时代的人 ================= */
+(function(){
+  const fmt=y=> y<0 ? '前'+(-y) : y;
+  $('#peer-grid').innerHTML=PEERS.map((p,i)=>{
+    const b=Math.min.apply(null,p.people.map(x=>x.b)), d=Math.max.apply(null,p.people.map(x=>x.d)), span=d-b;
+    return '<article class="card peer reveal"><h3>'+esc(p.t)+'</h3><div class="peer-bars">'+p.people.map((x,k)=>
+      '<div class="person"><b>'+esc(x.n)+'</b><div class="ptrack"><div class="pbar'+(k%2?' alt':'')+'" style="left:'+((x.b-b)/span*100).toFixed(1)+'%;width:'+((x.d-x.b)/span*100).toFixed(1)+'%"></div></div><em>'+fmt(x.b)+'—'+fmt(x.d)+'</em></div>').join('')+
+      '</div><p class="peer-note">'+esc(p.note)+'</p></article>';
+  }).join('');
+  $$('#peer-grid .reveal').forEach(reveal);
+})();
+
+/* ================= 文明地图 ================= */
+(function(){
+  const svg=$('#map-svg'), box=$('#map-box'), card=$('#map-card'), tabs=$('#layer-tabs'), cap=$('#map-cap'), shell=$('#map-shell'), mchips=$('#mk-chips'), hint=$('#map-hint');
+  const W=LAND.w, H=LAND.h, X=lon=>(lon+180)/360*W, Y=lat=>(85-lat)/360*W;
+  let layerId=MAP_LAYERS[0].id, sel=null;
+
+  // 经纬网 + 陆地
+  let g='<g class="grat">';
+  [0,23.4,-23.4,66.5,-66.5].forEach(lat=>{ g+='<line x1="0" y1="'+Y(lat).toFixed(1)+'" x2="'+1000+'" y2="'+Y(lat).toFixed(1)+'"/>'; });
+  for(let lon=-150;lon<=150;lon+=30){ g+='<line x1="'+X(lon).toFixed(1)+'" y1="0" x2="'+X(lon).toFixed(1)+'" y2="'+H.toFixed(1)+'"/>'; }
+  g+='</g>';
+  svg.innerHTML='<path class="land" fill-rule="evenodd" d="'+LAND_D+'"/>'+g+'<g id="map-routes"></g>';
+  const routesG=$('#map-routes');
+  const mkBox=doc.createElement('div'); box.appendChild(mkBox);
+
+  function curve(pts){
+    const p=pts.map(q=>[X(q[0]),Y(q[1])]);
+    if(p.length<3) return 'M'+p.map(q=>q[0]+' '+q[1]).join(' L');
+    let d='M'+p[0][0].toFixed(1)+' '+p[0][1].toFixed(1);
+    for(let i=0;i<p.length-1;i++){
+      const p0=p[i-1]||p[i], p1=p[i], p2=p[i+1], p3=p[i+2]||p2;
+      const c1=[p1[0]+(p2[0]-p0[0])/6, p1[1]+(p2[1]-p0[1])/6], c2=[p2[0]-(p3[0]-p1[0])/6, p2[1]-(p3[1]-p1[1])/6];
+      d+=' C'+c1[0].toFixed(1)+' '+c1[1].toFixed(1)+' '+c2[0].toFixed(1)+' '+c2[1].toFixed(1)+' '+p2[0].toFixed(1)+' '+p2[1].toFixed(1);
+    }
+    return d;
+  }
+  const layer=()=>MAP_LAYERS.find(l=>l.id===layerId);
+  // 窄屏下地图比可视区宽，需要横向滑动
+  const scroller=()=>box.parentElement;
+  const scrollable=()=>{ const sc=scroller(); return sc.scrollWidth>sc.clientWidth+4; };
+  function centerOn(x,smooth){
+    const sc=scroller(); if(!scrollable()) return;
+    const target=Math.min(Math.max(x/W*sc.scrollWidth-sc.clientWidth/2,0),sc.scrollWidth-sc.clientWidth);
+    sc.scrollTo({left:target,behavior:(reduceMotion||!smooth)?'auto':'smooth'});
+  }
+  function updateMapFades(){
+    const sc=scroller(), can=scrollable();
+    shell.classList.toggle('scrollable',can); mchips.hidden=!can; hint.hidden=!can;
+    shell.classList.toggle('at-start',sc.scrollLeft<=2);
+    shell.classList.toggle('at-end',sc.scrollLeft>=sc.scrollWidth-sc.clientWidth-2);
+  }
+  // 选中一个地点：地图上的圆点和下面的地名按钮共用
+  function pick(i,center){
+    const L=layer(), b=mkBox.children[i]; if(!b) return;
+    $$('.mk',mkBox).forEach(x=>x.classList.toggle('on',x===b));
+    $$('.chip',mchips).forEach(x=>x.classList.toggle('on',+x.dataset.i===i));
+    renderCard(L.markers[i]);
+    if(center) centerOn(X(L.markers[i].lon),true);
+  }
+  function renderCard(m){
+    const L=layer(), it=m||L.intro;
+    card.innerHTML='<p class="mc-kicker">'+esc(L.name)+'</p><h3>'+esc(it.n||it.title)+'</h3><span class="mc-sub">'+esc(it.s||it.sub)+'</span><p>'+esc(it.d||it.p)+'</p>'+
+      '<ul>'+(it.b||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+
+      (m?'':'<p class="note">点击地图上的标记，查看每个地点的故事。</p>');
+  }
+  function render(){
+    const L=layer();
+    cap.textContent=L.cap;
+    $$('button',tabs).forEach(b=>{ const on=b.dataset.layer===layerId; b.classList.toggle('on',on); b.setAttribute('aria-selected',on); });
+    routesG.innerHTML=L.routes.map(r=>'<path class="route" style="stroke:'+r.color+'" vector-effect="non-scaling-stroke" d="'+curve(r.pts)+'"/>').join('');
+    mkBox.innerHTML=L.markers.map((m,i)=>'<button class="mk '+m.a+'" type="button" style="left:'+(X(m.lon)/W*100).toFixed(3)+'%;top:'+(Y(m.lat)/H*100).toFixed(3)+'%;--mc:'+L.color+'" data-i="'+i+'" aria-label="'+esc(m.n)+'"><i></i><span>'+esc(m.n)+'</span></button>').join('');
+    mchips.innerHTML=L.markers.map((m,i)=>'<button class="chip" type="button" data-i="'+i+'">'+esc(m.n)+'</button>').join('');
+    sel=null; renderCard(null);
+    // 窄屏下地图可横向滑动：把视图对准标记最集中的区域
+    if(scrollable()) centerOn(L.markers.reduce((s,m)=>s+X(m.lon),0)/L.markers.length,false);
+    updateMapFades();
+  }
+  tabs.innerHTML=MAP_LAYERS.map(l=>'<button class="tab" type="button" role="tab" data-layer="'+l.id+'"><i style="--tc:'+l.color+'"></i>'+esc(l.name)+'</button>').join('');
+  tabs.addEventListener('click',e=>{ const b=e.target.closest('.tab'); if(b && b.dataset.layer!==layerId){ layerId=b.dataset.layer; render(); } });
+  mkBox.addEventListener('click',e=>{ const b=e.target.closest('.mk'); if(b) pick(+b.dataset.i,false); });
+  mchips.addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(b) pick(+b.dataset.i,true); });
+  scroller().addEventListener('scroll',updateMapFades,{passive:true});
+  let wasScrollable=scrollable();
+  addEventListener('resize',()=>{ // 从宽屏缩到窄屏时，同样把地图对准标记所在区域
+    if(scrollable()&&!wasScrollable){ const L=layer(); centerOn(L.markers.reduce((s,m)=>s+X(m.lon),0)/L.markers.length,false); }
+    wasScrollable=scrollable(); updateMapFades();
+  },{passive:true});
+  new IntersectionObserver((es,ob)=>{ if(es[0].isIntersecting){ mkBox.classList.add('in'); ob.disconnect(); } },{threshold:0.2}).observe(box);
+  render();
+})();
+
+/* ================= 概念 / 迷思 / 书单 / 建议 ================= */
+$('#term-count').textContent=TERMS.length;
+$('#term-grid').innerHTML=TERMS.map(t=>'<article class="term" style="--c:var(--c-'+t.e+')"><h3>'+esc(t.t)+'</h3><p>'+esc(t.d)+'</p><small>主要属于：'+esc(ERA[t.e].name)+'</small></article>').join('');
+
+$('#myth-list').innerHTML=MYTHS.map((m,i)=>'<details class="myth"'+(i===0?' open':'')+'><summary><span class="x">误</span><span>'+esc(m.m)+'</span><span class="chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></summary><div class="body"><p><span class="truth">事实：</span>'+esc(m.d)+'</p></div></details>').join('');
+
+$('#books').innerHTML=BOOKS.map(b=>'<article class="card book"><h3>《'+esc(b.t)+'》</h3><span class="au">'+esc(b.a)+'</span><p>'+esc(b.d)+'</p></article>').join('');
+$('#tips').innerHTML=TIPS.map(t=>'<li><div><b>'+esc(t.t)+'</b>'+esc(t.d)+'</div></li>').join('');
+
+/* ================= 名著导读 ================= */
+(function(){
+  const grid=$('#work-grid'), chips=$('#work-chips');
+  const list=WORKS.slice().sort((a,b)=>a.k-b.k);
+  const eras=[];
+  list.forEach(w=>{ if(eras.indexOf(w.e)<0) eras.push(w.e); });
+  let filter='';
+  const chev='<span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>';
+  $('#work-count').textContent=list.length;
+  grid.innerHTML=list.map(w=>
+    '<article class="work" data-era="'+w.e+'" style="--c:var(--c-'+w.e+')">'+
+      '<div class="work-h"><div class="work-meta"><span class="era-tag">'+esc(ERA[w.e].name)+'</span><span>'+esc(w.y)+'</span></div>'+
+      '<h3>《'+esc(w.t)+'》</h3>'+(w.orig?'<span class="orig">'+esc(w.orig)+'</span>':'')+
+      '<p class="au">'+esc(w.a)+'</p></div>'+
+      '<blockquote class="quote"><p>'+esc(w.ex)+'</p>'+(w.o?'<span class="o">'+esc(w.o).split(' / ').join('<br>')+'</span>':'')+'<cite>—— '+esc(w.src)+'</cite></blockquote>'+
+      '<p class="s">'+esc(w.s)+'</p>'+
+      '<details><summary>详细解说'+chev+'</summary><div class="d">'+w.d.map(p=>'<p>'+esc(p)+'</p>').join('')+'</div></details>'+
+      (w.ev?'<div class="work-f"><button class="text-btn" type="button" data-ev="'+w.ev+'">在时间线中查看：'+esc(byId[w.ev].t)+' →</button></div>':'<div class="work-f"></div>')+
+    '</article>').join('');
+  function renderChips(){
+    chips.innerHTML='<button class="chip'+(filter===''?' on':'')+'" type="button" data-e="">全部 '+list.length+' 部</button>'+
+      eras.map(e=>'<button class="chip'+(filter===e?' on':'')+'" type="button" data-e="'+e+'">'+esc(ERA[e].name)+' '+list.filter(w=>w.e===e).length+'</button>').join('');
+  }
+  chips.addEventListener('click',e=>{
+    const b=e.target.closest('.chip'); if(!b) return;
+    filter=b.dataset.e||''; renderChips();
+    $$('.work',grid).forEach(c=>{ c.hidden=!!filter&&c.dataset.era!==filter; });
+  });
+  const sheetMode=matchMedia('(max-width:1099.98px)');
+  // 立即滚到时间线（behavior:'auto' 仍会沿用 html 的 smooth，这里临时关掉）
+  function jumpNow(){
+    const sb=root.style.scrollBehavior; root.style.scrollBehavior='auto';
+    $('#timeline').scrollIntoView(); root.style.scrollBehavior=sb;
+  }
+  grid.addEventListener('click',e=>{
+    const b=e.target.closest('[data-ev]'); if(!b) return;
+    // 窄屏下详情是底部抽屉，打开时页面会被锁住，所以先把页面滚到时间线，再打开抽屉
+    if(sheetMode.matches) jumpNow();
+    doc.dispatchEvent(new CustomEvent('wh:select',{detail:{id:b.dataset.ev}}));
+    if(!sheetMode.matches) $('#timeline').scrollIntoView({behavior:reduceMotion?'auto':'smooth'});
+  });
+  renderChips();
+})();
+
+/* ================= 小测验 ================= */
+(function(){
+  const box=$('#quiz-box');
+  let i=0, score=0, answered=false, orders=[], results=[];
+  const shuffle=a=>{ for(let k=a.length-1;k>0;k--){ const r=Math.floor(Math.random()*(k+1)), t=a[k]; a[k]=a[r]; a[r]=t; } return a; };
+  function start(){ i=0; score=0; results=[]; orders=QUIZ.map(()=>shuffle([0,1,2,3])); render(); }
+  function render(){
+    const q=QUIZ[i]; answered=false;
+    box.innerHTML='<div class="q-top"><span>第 <b>'+(i+1)+'</b> / '+QUIZ.length+' 题 · 已答对 '+score+' 题</span><div class="q-dots">'+QUIZ.map((_,k)=>'<i class="'+(k<i?(results[k]?'ok':'no'):'')+(k===i?' cur':'')+'"></i>').join('')+'</div></div>'+
+      '<p class="q-text">'+esc(q.q)+'</p><div class="q-opts">'+orders[i].map((oi,k)=>'<button class="opt" type="button" data-oi="'+oi+'"><kbd>'+'ABCD'[k]+'</kbd><span>'+esc(q.o[oi])+'</span></button>').join('')+'</div><div class="q-slot"></div>';
+  }
+  function finish(){
+    const wrong=QUIZ.filter((_,k)=>!results[k]);
+    const msg=score>=9?['历史达人','你已经掌握了世界史的基本脉络，可以放心去读更深入的书了。']
+      : score>=6?['博览群书','框架已经搭起来了。回头看看答错的题涉及的时代，再补一补就更扎实了。']
+      : score>=3?['初窥门径','不错的第一步！建议从时间线的“古代文明”重新走一遍，很多线索会串起来。']
+      : ['刚刚出发','没关系，每个人都从这里开始。回到时间线，从第一个事件慢慢看起吧。'];
+    box.innerHTML='<div class="q-result"><div class="q-score">'+score+'<small> / '+QUIZ.length+'</small></div><h3>'+msg[0]+'</h3><p>'+msg[1]+'</p></div>'+
+      (wrong.length?'<div class="q-wrong"><p><b>回顾一下答错的题：</b></p><ol>'+wrong.map(q=>'<li>'+esc(q.q)+'<br><b style="color:var(--c-mid)">正确答案：'+esc(q.o[q.a])+'</b>　'+esc(q.e)+'</li>').join('')+'</ol></div>':'')+
+      '<div style="text-align:center"><button class="btn" type="button" id="q-restart">再来一次</button></div>';
+    box.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'nearest'});
+  }
+  box.addEventListener('click',e=>{
+    const b=e.target.closest('.opt');
+    if(b && !answered){
+      answered=true;
+      const oi=+b.dataset.oi, q=QUIZ[i], ok=oi===q.a;
+      results[i]=ok; if(ok) score++;
+      $$('.opt',box).forEach(o=>{ o.disabled=true; if(+o.dataset.oi===q.a) o.classList.add('ok'); else if(o===b) o.classList.add('no'); });
+      const last=i===QUIZ.length-1;
+      box.querySelector('.q-slot').innerHTML='<div class="q-fb"><b>'+(ok?'回答正确。':'回答错了。')+'</b> '+esc(q.e)+'</div><div class="q-next"><button class="btn sm'+(last?' accent':'')+'" type="button" data-next="'+(last?'end':'next')+'">'+(last?'查看成绩':'下一题 →')+'</button></div>';
+      const dots=$$('.q-dots i',box); dots[i].className=ok?'ok':'no';
+      return;
+    }
+    const n=e.target.closest('[data-next]');
+    if(n){ if(n.dataset.next==='next'){ i++; render(); } else finish(); return; }
+    if(e.target.closest('#q-restart')) start();
+  });
+  start();
+})();
+})();
+
+</script>
+</body>
+</html>
+
