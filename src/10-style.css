@@ -392,7 +392,13 @@ body.locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 @media (max-width:560px){.myth summary{padding:14px 14px;font-size:15.5px}.myth .body{padding:0 16px 16px 16px}}
 
 /* ============ 07 名著导读 ============ */
-.work-tools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:20px}
+.work-tools{display:grid;gap:10px;align-items:center;margin-bottom:12px}
+.work-tools .search{margin-left:0}
+.work-tools .search input{width:min(460px,100%)}
+.work-tools .chip span{color:var(--ink-3);font-weight:500}
+.work-tools .chip.on span{color:inherit;opacity:.75}
+.work-status{margin:0 0 16px;font-size:13.5px;line-height:1.6;color:var(--ink-3);min-height:1.5em}
+.work-status b{color:var(--ink-2);font-weight:600}
 .work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
 .work{display:flex;flex-direction:column;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;--era-c:var(--c);transition:transform .2s,box-shadow .2s}
 .work::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c)}
@@ -407,18 +413,40 @@ body.locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 .quote::before{content:"“";position:absolute;left:10px;top:-10px;font-family:var(--serif);font-size:62px;line-height:1;color:var(--c);pointer-events:none}
 .quote p{margin:0;font-family:var(--serif);font-size:17.5px;line-height:1.8;color:var(--ink)}
 .quote .o{display:block;margin-top:8px;font:italic 14px/1.55 Georgia,"Times New Roman",serif;color:var(--ink-3)}
+.quote .tr{display:block;margin-top:8px;font-size:14px;line-height:1.7;color:var(--ink-2)}
 .quote cite{display:block;margin-top:10px;font-style:normal;font-size:12.5px;line-height:1.5;color:var(--ink-3)}
+.quote.sm{margin:10px 0 0;padding:10px 12px 10px 36px}
+.quote.sm::before{font-size:46px;left:8px;top:-7px}
+.quote.sm p{font-size:15.5px;line-height:1.7}
+.work .genre{margin-left:auto;padding:1px 9px;border:1px solid var(--line);border-radius:999px;font-size:12px;line-height:1.6;color:var(--ink-3)}
 .work .s{margin:14px 20px 0;font-size:14.5px;line-height:1.7;color:var(--ink-2)}
 .work details{margin:12px 20px 0;border-top:1px dashed var(--line)}
 .work summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0 3px;font:600 14px/1.4 var(--sans);color:var(--ink)}
+.work summary small{display:block;margin-top:3px;font:400 12px/1.5 var(--sans);color:var(--ink-3)}
 .work summary::-webkit-details-marker{display:none}
-.work summary .chev{color:var(--ink-3);transition:transform .25s;display:grid}
+.work summary .chev{flex:none;color:var(--ink-3);transition:transform .25s;display:grid}
 .work details[open] .chev{transform:rotate(90deg)}
 .work .d{padding:8px 0 4px}
+.work details{scroll-margin-top:calc(var(--nav-h) + 14px)}
+/* 展开后的卡片占满一行；较宽的屏幕上，左边放名句，右边放正文 */
+@media (min-width:681px){
+  .work.open{grid-column:1 / -1;scroll-margin-top:calc(var(--nav-h) + 14px)}
+  .work.open>.quote,.work.open>.s{max-width:780px}
+}
+@media (min-width:1000px){
+  .work.open .d{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);column-gap:30px;align-items:start}
+  .work.open .dq{grid-column:1;grid-row:1 / span 2;padding-right:30px;border-right:1px solid var(--line)}
+  .work.open .ds{grid-column:2;grid-row:1}
+}
+.work .d h4{margin:16px 0 6px;font:600 13px/1.4 var(--sans);letter-spacing:.06em;color:var(--c)}
+.work .d h4:first-child{margin-top:6px}
 .work .d p{margin:0 0 10px;font-size:14px;line-height:1.75;color:var(--ink-2)}
 .work-f{margin-top:auto;padding:8px 20px 16px}
 .work-f .text-btn{color:var(--ink-2);text-decoration:none;cursor:pointer}
 .work-f .text-btn:hover{color:var(--accent-ink);text-decoration:underline}
+.work-more{display:flex;justify-content:center;margin:24px 0 0}
+.work-more[hidden]{display:none}
+@media (max-width:620px){.work summary .secs{display:none}}
 .work-note{margin:20px 0 0;font-size:13px;line-height:1.6;color:var(--ink-3)}
 @media (max-width:1100px){.work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:680px){.work-grid{grid-template-columns:1fr}}

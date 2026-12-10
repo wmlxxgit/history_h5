@@ -257,7 +257,7 @@ $$('#hero-stats b').forEach(b=>{ const to=+b.dataset.count;
     detail.innerHTML='<div class="d-empty"><div class="seal">史</div><h3>选一个时刻，开始漫游</h3><p>点击时间线上的任意圆点，这里会展开它的来龙去脉。不知道从哪里开始？</p><button class="btn accent sm" type="button" data-act="random">🎲 随便看一个</button></div>';
   }
   function renderDetail(ev){
-    const era=ERA[ev.era], rel=relatives(ev), idx=EVENTS.indexOf(ev);
+    const era=ERA[ev.era], rel=relatives(ev), idx=EVENTS.indexOf(ev), bks=WORKS.filter(x=>x.ev===ev.id);
     detail.innerHTML='<div class="d-inner" style="--era-c:var(--c-'+era.id+')">'+
       '<button class="d-close" type="button" aria-label="关闭详情">×</button>'+
       '<div class="era-tag">'+esc(era.name)+'</div><h3 class="d-date">'+esc(ev.label)+'</h3><span class="d-place">'+esc(ev.p)+'</span>'+
@@ -265,6 +265,7 @@ $$('#hero-stats b').forEach(b=>{ const to=+b.dataset.count;
       '<div class="d-body">'+ev.d.map(p=>'<p>'+esc(p)+'</p>').join('')+'</div>'+
       '<div class="d-why"><b>为什么重要</b><p>'+esc(ev.w)+'</p></div>'+
       (rel.length?'<div class="d-rel"><h4>同一时期的世界</h4><ul>'+rel.map(r=>'<li><button type="button" data-go="'+r.id+'"><b>'+esc(r.label)+'</b><span><i class="rc" style="--rc:var(--c-'+r.era+')"></i>'+esc(r.t)+'</span></button></li>').join('')+'</ul></div>':'')+
+      (bks.length?'<div class="d-rel"><h4>写进了历史的书</h4><ul>'+bks.map(w=>'<li><button type="button" data-work="'+w._i+'"><b>《'+esc(w.t)+'》</b><span><i class="rc" style="--rc:var(--c-'+w.e+')"></i>'+esc(w.a)+'</span></button></li>').join('')+'</ul></div>':'')+
       '<div class="d-nav"><button class="btn ghost sm" type="button" data-nav="-1"'+(idx===0?' disabled':'')+'>← 较早</button><span>'+(idx+1)+' / '+EVENTS.length+'</span><button class="btn ghost sm" type="button" data-nav="1"'+(idx===EVENTS.length-1?' disabled':'')+'>较晚 →</button></div>'+
       '</div>';
     detail.scrollTop=0;
@@ -335,6 +336,8 @@ $$('#hero-stats b').forEach(b=>{ const to=+b.dataset.count;
   detail.addEventListener('click',e=>{
     if(e.target.closest('.d-close')){ close(); return; }
     const g=e.target.closest('[data-go]'); if(g){ select(g.dataset.go); return; }
+    // 跳到名著导读里对应的那本书
+    const bk=e.target.closest('[data-work]'); if(bk){ close(); doc.dispatchEvent(new CustomEvent('wh:work',{detail:{i:+bk.dataset.work}})); return; }
     if(e.target.closest('[data-act="random"]')){ random(); return; }
     const nv=e.target.closest('[data-nav]'); if(nv && !nv.disabled) go(+nv.dataset.nav);
   });
@@ -508,32 +511,84 @@ $('#tips').innerHTML=TIPS.map(t=>'<li><div><b>'+esc(t.t)+'</b>'+esc(t.d)+'</div>
 
 /* ================= 名著导读 ================= */
 (function(){
-  const grid=$('#work-grid'), chips=$('#work-chips');
+  const grid=$('#work-grid'), chips=$('#work-chips'), regions=$('#work-regions'), search=$('#work-search'), clearBtn=$('#work-clear'), status=$('#work-status'), more=$('#work-more'), moreBtn=$('#work-more-btn');
   const list=WORKS.slice().sort((a,b)=>a.k-b.k);
-  const eras=[];
-  list.forEach(w=>{ if(eras.indexOf(w.e)<0) eras.push(w.e); });
-  let filter='';
+  const PAGE=24; // 一百多张卡片一次铺开太长，先显示一批，其余点按钮再显示
+  let era='', region='', query='', shown=PAGE;
+  const count=(key,val)=>list.filter(w=>w[key]===val).length;
   const chev='<span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>';
+  // 一段名句：q 原文或译文；o 外文原文（多行用 " / " 分隔）；tr 文言的白话意译
+  const quote=(q,cls)=>'<blockquote class="quote'+(cls?' '+cls:'')+'"><p>'+esc(q.q)+'</p>'+
+    (q.o?'<span class="o">'+esc(q.o).split(' / ').join('<br>')+'</span>':'')+(q.tr?'<span class="tr">'+esc(q.tr)+'</span>':'')+
+    '<cite>—— '+esc(q.src)+'</cite></blockquote>';
   $('#work-count').textContent=list.length;
-  grid.innerHTML=list.map(w=>
-    '<article class="work" data-era="'+w.e+'" style="--c:var(--c-'+w.e+')">'+
-      '<div class="work-h"><div class="work-meta"><span class="era-tag">'+esc(ERA[w.e].name)+'</span><span>'+esc(w.y)+'</span></div>'+
+  list.forEach((w,i)=>{
+    w._hay=[w.t,w.orig||'',w.a,w.s,w.bg,w.ct,w.rd,w.im,w.tip].join(' ').toLowerCase();
+    w._min=Math.max(2,Math.round([w.bg,w.ct,w.rd,w.im,w.tip].join('').length/350));
+  });
+  grid.innerHTML=list.map((w,i)=>
+    '<article class="work" data-era="'+w.e+'" data-region="'+w.r+'" data-i="'+i+'" style="--c:var(--c-'+w.e+')">'+
+      '<div class="work-h"><div class="work-meta"><span class="era-tag">'+esc(ERA[w.e].name)+'</span><span>'+esc(w.y)+'</span>'+(WORK_GENRES[w.g]?'<span class="genre">'+esc(WORK_GENRES[w.g])+'</span>':'')+'</div>'+
       '<h3>《'+esc(w.t)+'》</h3>'+(w.orig?'<span class="orig">'+esc(w.orig)+'</span>':'')+
       '<p class="au">'+esc(w.a)+'</p></div>'+
-      '<blockquote class="quote"><p>'+esc(w.ex)+'</p>'+(w.o?'<span class="o">'+esc(w.o).split(' / ').join('<br>')+'</span>':'')+'<cite>—— '+esc(w.src)+'</cite></blockquote>'+
+      quote(w.ex[0])+
       '<p class="s">'+esc(w.s)+'</p>'+
-      '<details><summary>详细解说'+chev+'</summary><div class="d">'+w.d.map(p=>'<p>'+esc(p)+'</p>').join('')+'</div></details>'+
+      '<details><summary><span>详细解读<small><span class="secs">成书背景 · 内容结构 · 名段解读 · 影响评价 · 阅读建议 · </span>约 '+w._min+' 分钟</small></span>'+chev+'</summary>'+
+        '<div class="d"><div class="dq">'+
+          '<h4>更多名句</h4>'+w.ex.slice(1).map(q=>quote(q,'sm')).join('')+
+        '</div><div class="ds">'+
+          '<h4>成书背景</h4><p>'+esc(w.bg)+'</p>'+
+          '<h4>内容与结构</h4><p>'+esc(w.ct)+'</p>'+
+          '<h4>名段解读</h4><p>'+esc(w.rd)+'</p>'+
+          '<h4>影响与评价</h4><p>'+esc(w.im)+'</p>'+
+          '<h4>阅读建议</h4><p>'+esc(w.tip)+'</p>'+
+        '</div></div></details>'+
       (w.ev?'<div class="work-f"><button class="text-btn" type="button" data-ev="'+w.ev+'">在时间线中查看：'+esc(byId[w.ev].t)+' →</button></div>':'<div class="work-f"></div>')+
     '</article>').join('');
-  function renderChips(){
-    chips.innerHTML='<button class="chip'+(filter===''?' on':'')+'" type="button" data-e="">全部 '+list.length+' 部</button>'+
-      eras.map(e=>'<button class="chip'+(filter===e?' on':'')+'" type="button" data-e="'+e+'">'+esc(ERA[e].name)+' '+list.filter(w=>w.e===e).length+'</button>').join('');
+  const eras=[]; list.forEach(w=>{ if(eras.indexOf(w.e)<0) eras.push(w.e); });
+  chips.innerHTML='<button class="chip on" type="button" data-e="" aria-pressed="true">全部 '+list.length+' 部</button>'+
+    eras.map(e=>'<button class="chip" type="button" data-e="'+e+'" aria-pressed="false">'+esc(ERA[e].name)+' <span>'+count('e',e)+'</span></button>').join('');
+  regions.innerHTML=WORK_REGIONS.filter(r=>count('r',r[0])).map(r=>'<button class="chip" type="button" data-r="'+r[0]+'" aria-pressed="false">'+esc(r[1])+' <span>'+count('r',r[0])+'</span></button>').join('');
+  function apply(){
+    const hit=list.filter(w=>(!era||w.e===era)&&(!region||w.r===region)&&(!query||w._hay.indexOf(query)>=0));
+    const n=Math.min(shown,hit.length), ids=new Set(hit.slice(0,n).map(w=>list.indexOf(w)));
+    $$('.work',grid).forEach(c=>{ c.hidden=!ids.has(+c.dataset.i); });
+    $$('.chip',chips).forEach(b=>{ const on=(b.dataset.e||'')===era; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
+    $$('.chip',regions).forEach(b=>{ const on=b.dataset.r===region; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
+    if(!hit.length) status.textContent='没有找到相符的著作，换个关键词，或再点一次已选中的筛选取消它。';
+    else{
+      status.innerHTML=(hit.length===list.length?'共 <b>'+list.length+'</b> 部':'筛选出 <b>'+hit.length+'</b> 部')+(hit.length>n?'，已显示 '+n+' 部':'');
+    }
+    more.hidden=hit.length<=n;
+    if(!more.hidden) moreBtn.textContent='再显示 '+Math.min(PAGE,hit.length-n)+' 部（还有 '+(hit.length-n)+' 部）';
+    clearBtn.classList.toggle('show',!!query);
   }
-  chips.addEventListener('click',e=>{
-    const b=e.target.closest('.chip'); if(!b) return;
-    filter=b.dataset.e||''; renderChips();
-    $$('.work',grid).forEach(c=>{ c.hidden=!!filter&&c.dataset.era!==filter; });
+  // 展开的卡片占满一整行，内容分两栏（见样式）；toggle 事件不冒泡，所以在捕获阶段监听
+  grid.addEventListener('toggle',e=>{
+    const d=e.target; if(!d||d.tagName!=='DETAILS') return;
+    const card=d.closest('.work'), open=d.open;
+    card.classList.toggle('open',open);
+    // 展开时先让布局稳定（占满整行），再滚到视野顶部；折叠时滚回卡片头部
+    const target=()=>(open?d:card);
+    const go=()=>target().scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'});
+    if(open){ requestAnimationFrame(go); setTimeout(go,180); } else go();
+  },true);
+  // 再点一次已选中的筛选，等于取消筛选
+  chips.addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b) return; const v=b.dataset.e||''; era=(v&&era===v)?'':v; shown=PAGE; apply(); });
+  regions.addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b) return; const v=b.dataset.r; region=(region===v)?'':v; shown=PAGE; apply(); });
+  search.addEventListener('input',()=>{ query=search.value.trim().toLowerCase(); shown=PAGE; apply(); });
+  clearBtn.addEventListener('click',()=>{ search.value=''; query=''; shown=PAGE; apply(); search.focus(); });
+  moreBtn.addEventListener('click',()=>{ shown+=PAGE; apply(); });
+  // 从时间线的事件详情跳过来：清掉筛选，展开并滚到对应的那张卡片
+  doc.addEventListener('wh:work',e=>{
+    const i=+(e.detail&&e.detail.i), card=grid.children[i]; if(!card) return;
+    era=''; region=''; query=''; search.value=''; shown=Math.max(shown,Math.ceil((i+1)/PAGE)*PAGE); apply();
+    const go=()=>card.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'}); // 先滚到卡片，展开后 toggle 监听再对齐到小节
+    const d=card.querySelector('details');
+    if(d.open){ go(); setTimeout(()=>d.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'}),100); }
+    else{ go(); d.open=true; }
   });
+  apply();
   const sheetMode=matchMedia('(max-width:1099.98px)');
   // 立即滚到时间线（behavior:'auto' 仍会沿用 html 的 smooth，这里临时关掉）
   function jumpNow(){
@@ -547,7 +602,6 @@ $('#tips').innerHTML=TIPS.map(t=>'<li><div><b>'+esc(t.t)+'</b>'+esc(t.d)+'</div>
     doc.dispatchEvent(new CustomEvent('wh:select',{detail:{id:b.dataset.ev}}));
     if(!sheetMode.matches) $('#timeline').scrollIntoView({behavior:reduceMotion?'auto':'smooth'});
   });
-  renderChips();
 })();
 
 /* ================= 小测验 ================= */
