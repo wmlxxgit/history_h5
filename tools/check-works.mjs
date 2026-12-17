@@ -15,7 +15,7 @@ const code = files.map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n
 const ctx = {};
 vm.createContext(ctx);
 // const 声明不会挂在全局对象上，所以逐个用标识符取
-const pick = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'].map(g => `(typeof WORKS_${g}!=="undefined"?["WORKS_${g}",WORKS_${g}]:null)`).join(',');
+const pick = 'ABCDEFGHIJKLMNOPQR'.split('').map(g => `(typeof WORKS_${g}!=="undefined"?["WORKS_${g}",WORKS_${g}]:null)`).join(',');
 vm.runInContext(code + `\nthis.__x={ERAS:(typeof ERAS!=="undefined"?ERAS:[]),WORKS:(typeof WORKS!=="undefined"?WORKS:null),arrays:[${pick}].filter(Boolean)};`, ctx);
 const { ERAS, arrays } = ctx.__x;
 

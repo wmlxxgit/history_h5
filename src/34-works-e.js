@@ -2,8 +2,8 @@
 const WORKS_E=[
   {t:'哲学的慰藉', orig:'Consolatio Philosophiae', a:'波爱修斯 · 东哥特王国（意大利）', y:'约524年', e:'mid', k:524, r:'we', g:'phi',
    ex:[
-    {q:'我的本性就是这样：我把轮子转个不停，让低的升到高处，让高的落到低处——这，就是我的玩法。', src:'第二卷 命运女神的自辩（据拉丁文意译）'},
-    {q:'没有什么是真正不幸的，除非你把它想成不幸；反过来，凡是甘心承受的处境，都是幸运。', src:'第二卷（据拉丁文意译）'},
+    {o:'Nos ad constantiam nostris moribus alienam inexpleta hominum cupiditas alligabit? Haec nostra uis est, hunc continuum ludum ludimus: rotam uolubili orbe uersamus, infima summis, summa infimis mutare gaudemus.',q:'难道不许我一个人行使我的权利吗？上天能让白昼明亮、让黑夜深沉，大地能让一年时而开花结实、时而阴云严寒——难道唯独我，就得被人类无餍的贪欲拴在一种不合我本性的恒常上？这就是我的力量：我们玩的就是这场不停的戏——把轮子转个不停，让低的升到高处，让高的落到低处，乐此不疲。', src:'第二卷 命运女神的自辩（据拉丁文意译）'},
+    {o:'Adeo nihil est miserum nisi cum putes, contraque beata sors omnis est aequanimitate tolerantis.',q:'没有什么真正是不幸的，除非你把它想成不幸；反过来，凡是以平静之心承受住的处境，都是幸运。', src:'第二卷（据拉丁文意译）'},
     {q:'啊，你以永恒的法则驾驭这世界，你是天与地的播种者……', o:'O qui perpetua mundum ratione gubernas', src:'第三卷第九歌开篇（拉丁文原文，译文为意译）'}],
    s:'罗马贵族波爱修斯在死牢中写成的哲学对话录。它安慰过整个中世纪，是西方“狱中书”的源头。',
    bg:'波爱修斯（约477—524）出身罗马望族：祖父当过执政官，他本人三十多岁出任执政官，两个儿子后来也双双当上执政官。他是当时西方最有学问的人：把亚里士多德的逻辑学译成拉丁文，还写了算术、音乐的教科书，中世纪的学校用了近千年。西罗马亡后，他出仕统治意大利的东哥特国王狄奥多里克，官至宫廷大臣。约524年，他挺身为被控叛国的元老辩护，反被诬与东罗马勾结，锁进帕维亚的死牢，随后被处决。这本书就写在酷刑与死刑之间：一个受过最好教育的人被夺走一切，还能靠什么站起来？',
@@ -15,9 +15,9 @@ const WORKS_E=[
 
   {t:'大宪章', orig:'Magna Carta', a:'英格兰贵族与约翰王', y:'1215年', e:'mid', k:1215, r:'we', g:'pol',
    ex:[
-    {q:'任何自由人，非经其同侪之合法裁判或依国法，不得被逮捕、监禁、夺占财产、放逐或以任何方式加以伤害；我们也不得对他用兵，或派人加害于他。', o:'Nullus liber homo capiatur vel imprisonetur … nisi per legale iudicium suorum parium vel per legem terrae.', src:'第39条（拉丁文原文，译文为意译）'},
-    {q:'我们不向任何人出卖权利与正义，不拒绝任何人，也不拖延任何人。', o:'Nulli vendemus, nulli negabimus, nulli differemus, rectum aut justiciam.', src:'第40条（拉丁文原文，译文为意译）'},
-    {q:'如我们或我们的法官、官吏在任何事上违反了这些条款，二十五名男爵即可联合人民，以一切方式迫我们就范——夺取我们的城堡、土地与财产，只是不得加害我们本人、王后与子女。', src:'第61条“安全保障”条款（据拉丁文转述大意）'}],
+    {q:'任何自由人，非经其同侪之合法裁判或依国法，不得被逮捕、监禁、夺占财产、宣布不受法律保护、放逐或以任何方式加以伤害；我们也不得对他兴兵，或派人加害于他。', o:'Nullus liber homo capiatur, vel imprisonetur, aut disseisiatur, aut utlagetur, aut exuletur, aut aliquo modo destruatur, nec super eum ibimus, nec super eum mittemus, nisi per legale judicium parium suorum vel per legem terre.', src:'第39条（拉丁文原文，译文为意译）'},
+    {q:'我们不向任何人出卖权利与正义，不拒绝任何人，也不拖延任何人。', o:'Nulli vendemus, nulli negabimus, aut differemus rectum aut justiciam.', src:'第40条（拉丁文原文，译文为意译）'},
+    {o:'barones eligant viginti quinque barones de regno quos voluerint, qui debeant pro totis viribus suis observare, tenere, et facere observari, pacem et libertates quas eis concessimus, et hac presenti carta nostra confirmavimus. … illi viginti quinque barones cum communia tocius terre distringent et gravabunt nos modis omnibus quibus poterunt, scilicet per capcionem castrorum, terrarum, possessionum, et aliis modis quibus poterunt, donec fuerit emendatum secundum arbitrium eorum, salva persona nostra et regine nostre et liberorum nostrorum.',q:'男爵们得从王国中选出他们愿意的二十五名男爵，须竭尽全力遵守、维护我们以这张特许状确认给他们的和平与自由，并使人人遵守之……倘若我们或我们的法官、官吏在任何事上对任何人有所亏负，违犯了这些和平与安全条款，这二十五名男爵当联合全国民众，以一切可用之手段使我们服从改正——夺取我们的城堡、土地与财产——只是不得加害我们本人、王后与子女的身体。', src:'第61条“安全保障”条款（据拉丁文转述大意）'}],
    s:'被逼出来的停战文件：贵族把“国王不能做的事”列成清单。“王在法下”的观念由此写上羊皮纸。',
    bg:'约翰王（1167—1216）1199年即位，是英格兰史上最不得人心的国王之一：对法国的战争连吃败仗，1204年把祖传的诺曼底丢了；为筹军费横征暴敛；又与罗马教皇闹翻，全国一度被勒令停止宗教活动。1214年，他纠集的盟军在法国布汶惨败；回到英格兰再征“盾钱”时，贵族终于压不住怒火：他们结盟占领伦敦。1215年6月15日，双方在泰晤士河畔的兰尼米德草地上讨价还价，大主教斯蒂芬·兰顿居中调停，约翰在文件上加盖王印。他转身就反悔，教皇也宣布文件无效，内战重燃；次年约翰病死，九岁的亨利三世为换取支持重新颁布了它，此后又一再重颁。',
    ct:'1215年原件共63条，用拉丁文写在一张大羊皮纸上。与其说是宪法宣言，不如说是一份停战清单：未经“共同商议”不得征收盾钱；贵族继承只交定额税，不许勒索；不得强迫寡妇改嫁；伦敦等城市保住旧有的自由；统一度量衡；驱逐外国雇佣兵；还有后来名满天下的第39、40条，以及设立“二十五男爵委员会”监督国王的第61条。许多条款琐碎得像吵架（连酒桶的尺寸都管），合起来却回答了一个大问题：国王的权力有没有边界。',
@@ -28,9 +28,9 @@ const WORKS_E=[
 
   {t:'神学大全', orig:'Summa Theologiae', a:'托马斯·阿奎那 · 意大利', y:'1265—1274年', e:'mid', k:1273, r:'we', g:'rel',
    ex:[
-    {q:'凡在运动的事物，都是被别的事物推动的；如此层层上推，必有一个不被推动的第一推动者。这就是人人理解的神。', src:'第一集第二题第三条“五路”之一（据拉丁文意译）'},
+    {o:'Omne ergo quod movetur, oportet ab alio moveri. Si ergo id a quo movetur, moveatur, oportet et ipsum ab alio moveri et illud ab alio. Hic autem non est procedere in infinitum, quia sic non esset aliquod primum movens; et per consequens nec aliquod aliud movens, quia moventia secunda non movent nisi per hoc quod sunt mota a primo movente, sicut baculus non movet nisi per hoc quod est motus a manu. Ergo necesse est devenire ad aliquod primum movens, quod a nullo movetur, et hoc omnes intelligunt Deum.',q:'凡在运动的事物，都必须被别的事物推动。所以，若推动者自身也在动，它又须被别的东西推动，如此层层上推；但这不能推至无穷，否则就不会有第一个推动者，也就不会有任何后来的推动者——正如棍棒之所以能推动东西，只因它被手推动。所以，必然要到达某一个不受任何事物推动的第一推动者；而这个，人人理解为神。', src:'第一集第二题第三条“五路”之一（据拉丁文意译）'},
     {q:'恩典并不取消自然，而是成全自然。', o:'Gratia non tollit naturam, sed perficit.', src:'第一集第一题（拉丁文原文，译文为意译）'},
-    {q:'法律无非是理性的安排：为了共同善，由照管共同体的人公布出来。', src:'第二部分下编 论法律（据拉丁文意译）'}],
+    {o:'Unde promulgatio necessaria est ad hoc quod lex habeat suam virtutem. Et sic ex quatuor praedictis potest colligi definitio legis, quae nihil est aliud quam quaedam rationis ordinatio ad bonum commune, ab eo qui curam communitatis habet, promulgata.',q:'所以，颁布对于法律具有其效力是必不可少的。由上所述四点，便可以合成法律的定义：法律无非是理性的某种安排，为了共同的善，由照管共同体的人公布出来。', src:'第二部分下编 论法律（据拉丁文意译）'}],
    s:'中世纪神学的百科全书：用一个个问题搭起整座知识大厦。它把亚里士多德与基督教熔于一炉。',
    bg:'托马斯·阿奎那（约1225—1274）生在意大利南部近那不勒斯的贵族之家，家里人本盼他做体面的修道院长，他十九岁前后却入了新兴的多明我会——一个靠乞食为生、专心讲学的修会，家里觉得丢尽了脸，把他抓回去关了一年也没能让他回头。他后来师从大阿尔伯特，因沉默寡言被同学唤作“西西里哑牛”，相传阿尔伯特预言：这头牛的吼声有一天会让全世界听见。当时亚里士多德的著作正经阿拉伯译本涌入欧洲，教会一度视之为危险学说。1265年起他在罗马执教，开始写这部大书。1273年12月，他在望弥撒时得到一种难以言传的体验，从此搁笔，只说：与我看见的相比，我写下的都像稻草。次年他病逝于赴里昂会议的途中，不满五十岁。',
    ct:'全书分三大部分（第二部分又分上下两编）。第一部分论神：神的存在可以证明吗？他给出五条路（俗称“五路证明”）；其后论三位一体、天使、创世与人。第二部分论人与伦理：行为、情感、德性、法律——自然法思想是全书哲学分量最重的部分。第三部分论基督与圣事，写到一半戛然而止，由后人根据他早年的著作补齐。体例尤其特别：每个问题先摆出反方意见，再作正面解答，然后逐条回答反方，像一场永不下课的法庭辩论。他引用亚里士多德时尊称“那位哲学家”，也大量引用犹太与阿拉伯学者。',
@@ -41,9 +41,9 @@ const WORKS_E=[
 
   {t:'马可·波罗行纪', orig:'Devisement dou monde（古法语；别称 Il Milione）', a:'马可·波罗 口述 · 鲁斯蒂谦 笔录 · 威尼斯', y:'1298年', e:'mid', k:1298, r:'we', g:'his',
    ex:[
-    {q:'我还没有把自己看见的东西说出一半。', src:'马可·波罗临终一句名言（后世转述，非书中原文）'},
-    {q:'大汗境内用桑树皮造成的纸印成钱币，盖上朱印；从大汗本人直到所有百姓，谁也不敢拒收，用它随处可以买到天下一切货物。', src:'第二卷 记大汗的纸币（据古法语本意译）'},
-    {q:'契丹全境都挖出一种黑石头当柴烧，火比木柴更旺，从夜晚一直烧到天明。', src:'第二卷 记“黑石头”（据古法语本意译）'}],
+    {o:'Je ne vos en dirai que la moitié de ce que je vi.',q:'我还没有把自己看见的东西说出一半。', src:'马可·波罗临终一句名言（后世转述，非书中原文）'},
+    {o:'Seignors empereres et rois, dux et princes, cuens et chevaliers et borgeis et toutes gens qui voulez savoir les deverses jenerasions des homes et les deversités des regions dou monde, si prendrés ceste livre et le feites lire.',q:'皇帝们、国王们、公爵与侯爵、伯爵与骑士、市民们，还有一切愿意了解世上各族人民和各个地域风情的人们：请拿起这本书，让人读给你们听。', src:'序章（Proem）开篇'},
+    {o:'et si troverrés toutes les deversités et les grandes mervoilles qui sont as parties dou monde.',q:'在这本书里，你们将发现世间各地一切形形色色、最为神奇的事物。', src:'序章（Proem）开篇续句'}],
    s:'一个威尼斯商人在元朝东方的见闻录。它让欧洲第一次望向东方，哥伦布出海时就带着它的读后劲。',
    bg:'马可·波罗（1254—1324）生于威尼斯，父亲尼科洛和叔叔马费奥是珠宝商。1271年，17岁的他随父叔从威尼斯启程，取道波斯、翻越帕米尔，抵达上都，受到忽必烈汗接见。据书中的说法，他在元朝居留约十七年，多次奉命出使各地。约1291年，他奉命护送一位蒙古宗王之女由海路赴波斯完婚，顺道经印度洋归国，1295年回到威尼斯。1298年，他在威尼斯与热那亚的海上冲突中被俘，关进热那亚的监狱，在那里结识比萨人鲁斯蒂谦——一位写骑士传奇的作家，由他执笔记录马可的口述，成就了这本书。',
    ct:'全书先讲一家人的东游路线，再用几十节铺开忽必烈汗治下的世界：上都与大汗汗八里（今北京）的宫室、元朝的纸币、盐利、驿传，南北各地的物产与风俗；再往东讲日本——书中称“日本国”（Zipangu），说宫殿以黄金为顶；然后是东南亚、印度洋沿岸和非洲东部的诸邦，末尾附记归途与沿途见闻。它不是严密的游记：数字常有夸张，亲历与传闻混在一起；更像一个商人充满好奇的“情报汇编”，把欧洲人陌生的“契丹”（Cathay）讲得有鼻子有眼。此书别称“百万”（Il Milione），据说就是从马可口中常挂的“百万千万”来的。',
@@ -54,9 +54,9 @@ const WORKS_E=[
 
   {t:'坎特伯雷故事', orig:'The Canterbury Tales', a:'乔叟 · 英格兰', y:'约1387—1400年', e:'mid', k:1400, r:'we', g:'lit',
    ex:[
-    {q:'四月的甘霖穿透了三月枯旱的根，让每一条茎脉都得到滋润，催出花朵；东风拂过嫩林，年轻的太阳走完白羊宫的一半路程……这时节，人们渴望去朝圣。', src:'总引开篇（由中古英语意译）'},
+    {o:'Whan that Aprill with his shoures soote / The droghte of March hath perced to the roote, / And bathed every veyne in swich licour / Of which vertu engendred is the flour; / Whan Zephirus eek with his sweete breeth / Inspired hath in every holt and heeth / The tendre croppes, and the yonge sonne / Hath in the Ram his halve cours yronne, / And smale foweles maken melodye, / That slepen al the nyght with open ye / (So priketh hem nature in hir corages); / Thanne longen folk to goon on pilgrimages.',q:'当四月的甘霖穿透了三月的干旱，直抵根部，用那汁液浸润每一条茎脉，凭这力量催出花朵；当西风也带着香甜的气息吹遍每一片树林和荒野，唤出嫩芽，年轻的太阳已在白羊宫走完一半的路程，小鸟们唱起歌来——它们整夜睁着眼睛睡觉，因为是自然撩动着它们的心——这时，人们就渴望去朝圣。', src:'总引开篇（由中古英语意译）'},
     {q:'贪财是万恶之根。', o:'Radix malorum est cupiditas.', src:'赎罪券教士布道的题目（拉丁文即其口头禅，语出《新约·提摩太前书》）'},
-    {q:'这世上女人最大的愿望是什么？故事给出的答案是：在爱情和婚姻里当家作主，同时保有爱情。', src:'巴斯妇的故事（据故事给出的答案意译）'}],
+    {o:'Wommen desiren to have sovereynetee / As wel over hir housbond as hir love, / And for to been in maistrie hym above.',q:'女人渴望的是拥有主宰权：无论对丈夫还是对情人，都要占上风、居于他之上。', src:'巴斯妇的故事（据故事给出的答案意译）'}],
    s:'三十来个英国人结伴朝圣，轮流讲故事解闷。乔叟用这本未完成的大书，把英语第一次推上文学的位置。',
    bg:'杰弗里·乔叟（约1343—1400）生于伦敦一个殷实的酒商之家，少年时进贵族府邸当侍从，曾随军去过法国并被俘，后由王室出资赎回。此后他一辈子都在“上班”：海关关税稽核官、肯特郡治安官、西敏寺工程督造等，其间两次因公务赴意大利，在热那亚和佛罗伦萨，他很可能接触到但丁、彼特拉克和薄伽丘的作品。约1387年他开始写作本书，1400年去世时并未完成。因为他安葬在西敏寺，后来英国文人都爱葬在他附近，那里就成了著名的“诗人角”。',
    ct:'框架故事设在总引里：四月里，香客们聚在伦敦南郊一家客栈，结伴去坎特伯雷，拜谒12世纪殉道后封圣的主教圣托马斯的圣祠；店家提议：来去各讲两个故事，讲得最好的回来请吃晚饭。香客有骑士、女修道院长、修士、商人、律师、医生、磨坊主、农夫、巴斯妇等约三十人，几乎覆盖中世纪英格兰的各个阶层，各人带来各阶层的故事：骑士传奇、圣徒传、寓言、市井笑谈、动物史诗。全书的总设计约一百二十个故事，最后只写到约二十四个，但框架与人物群像已经足够完整。',
@@ -67,9 +67,9 @@ const WORKS_E=[
 
   {t:'乌托邦', orig:'Utopia', a:'托马斯·莫尔 · 英格兰', y:'1516年', e:'em', k:1516, r:'we', g:'pol',
    ex:[
-    {q:'你们的羊向来温驯听话，如今竟变得如此贪吃，连人也要吞下：它们推倒房屋，吞掉田地，毁掉整座村庄。', src:'第一部 希斯拉德评英格兰圈地运动（由拉丁文意译）'},
-    {q:'在那里，每人每天只需劳动六小时，就足够满足一切需要，甚至还有富余。', src:'第二部 记乌托邦的劳动制度（据拉丁文意译）'},
-    {q:'我承认，我倒愿意乌托邦的许多制度真的实行于我国；不过我也承认，我更愿意它实现，却不指望它能实现。', src:'全书结尾 “莫尔”的答话（据拉丁文意译）'}],
+    {o:'Oues, inquam, uestrae, quae tam mites esse, tamque exiguo solent ali, nunc (uti fertur) tam edaces atque indomitae esse coeperunt, ut homines deuorent ipsos, agros, domos, oppida uastent ac depopulentur.',q:'你们的羊——我答道——向来温驯听话，只需一点点饲料；如今，据说竟变得如此贪吃凶野，连人也要吞吃：把田地、房屋、城镇蹂躏践踏，毁为废墟。', src:'第一部 希斯拉德评英格兰圈地运动（由拉丁文意译）'},
+    {o:'cum in horas uigintiquattuor aequales, diem connumerata nocte diuidant, sex dumtaxat operi deputant, tres ante meridiem, a quibus prandium ineunt, atque a prandio duas pomeridianas horas, cum interquieuerint, tres deinde rursus labori datas, cena claudunt.',q:'乌托邦人把连夜间一起算的一天分成二十四个等份，只用六小时做工：午前三小时，做完工吃饭；饭后休息两小时，再做工三小时，然后晚餐。', src:'第二部 记乌托邦的劳动制度（据拉丁文意译）'},
+    {o:'interea quemadmodum haud possum omnibus assentiri quae dicta sunt, alioqui ab homine citra controuersiam eruditissimo simul et rerum humanarum peritissimo, ita facile confiteor permulta esse in Utopiensium republica, quae in nostris ciuitatibus optarim uerius, quam sperarim.',q:'不过，尽管那位学问与人世阅历都无可争议的人所说的，我不能一一赞同，我还是爽快承认：乌托邦共和国的许多东西，我倒愿意在我们的城市里见到它——与其说是盼望，不如说是愿望。', src:'全书结尾 “莫尔”的答话（据拉丁文意译）'}],
    s:'一位英国人文主义者虚构的海岛共和国。书名是希腊语“没有的地方”，从此世上多了一个词。',
    bg:'托马斯·莫尔（1478—1535）生于伦敦，父亲是法官；他少年时做过大主教莫顿的侍从，进牛津读古典，后改习法律，与欧洲头号人文学者伊拉斯谟是终生挚友。他做过伦敦副监督官、下院议长，官至大法官。1515年他出使佛兰德斯的间隙写下此书第二部，回国后补成第一部，1516年在卢万出版。全书用拉丁文写成——那是当时新思想的通行学术语言。莫尔自注书名：Utopia，希腊语意为“没有的地方”。1535年，他因拒绝承认国王兼任教会最高首脑而被处死；1935年被天主教会封为圣人。',
    ct:'全书以对话体展开：莫尔在书里与远航归来的水手拉斐尔·希斯拉德对谈。第一部针砭时弊——英格兰的圈地运动把佃农赶出土地，羊毛贵于人命；“羊吃人”一说由此传世；对盗窃处以死刑治标不治本；国王们忙于征伐，不求治国。第二部希斯拉德讲乌托邦岛：54座城市，首都阿马乌罗提；官员由各户层层选出；每日劳动六小时，业余时间读书习艺；没有私有财产，公共仓库、公共食堂，按需分配；老幼病弱得到照顾；信仰上不强制划一，人人凭理性说服。全书的细节环环相扣，像一份岛国的实地考察报告。',
@@ -80,9 +80,9 @@ const WORKS_E=[
 
   {t:'天体运行论', orig:'De revolutionibus orbium coelestium', a:'哥白尼 · 波兰', y:'1543年', e:'em', k:1543, r:'we', g:'sci',
    ex:[
-    {q:'在这一切的中央，端坐着太阳。在这座最美的殿堂里，谁还能把这盏明灯安放到更好的位置，让它同时照亮全体呢？', o:'In medio enim omnium residet Sol.', src:'第一卷第十章（拉丁文为该段首句，译文为意译）'},
-    {q:'地球携带着月球，像其他行星一样，环绕太阳运行，每年一周；所以地球并非宇宙的中心，太阳才是。', src:'第一卷第十章（据拉丁文意译）'},
-    {q:'首先应当看到，宇宙是球形的。理由是：在一切形体中，球是最完美的——它没有起点，也没有终点，浑然一体。', src:'第一卷第一章开篇（据拉丁文意译）'}],
+    {q:'而在这一切的中央，端坐着太阳。在这座最美的殿堂里，谁还能把这盏明灯安放到更好的位置，让它同时照亮全体呢？', o:'In medio uero omnium residet Sol. Quis enim in hoc pulcherrimo templo lampadem hanc in alio uel meliori loco poneret, quam unde totum simul possit illuminare?', src:'第一卷第十章（拉丁文为该段首句，译文为意译）'},
+    {o:'Quartum in ordine annua reuolutio locum obtinet, in quo terram cum orbe lunari tanquam epicyclo contineri diximus.',q:'第四位是每年运行一周的轨道：我们说过，地球连同月球的小轮就包含在其中——地球携带着月亮，像行星一样绕太阳运转，所以它并不是宇宙的中心。', src:'第一卷第十章'},
+    {o:'Primum nobis advertendum est, mundum esse globosum: sive quod ipsa forma perfectissima sit omnium, nulla indigens compagine, tota integra; sive quod ipsa capacissima sit figurarum, quae comprehendendum omnia, et conservandum maxime decet.',q:'首先应当看到，宇宙是球形的：要么因为它是一切形体中最完美的形状，不需要拼接，浑然一体；要么因为它是一切形状中最能容纳的，最适合把万物包笼在内。', src:'第一卷第一章开篇（据拉丁文意译）'}],
    s:'哥白尼临终出版的天文著作，提出地球绕太阳运转。它被公认为近代科学革命的起点。',
    bg:'尼古拉·哥白尼（1473—1543）生于维斯瓦河畔的托伦城，父亲是商人，父亲去世后由舅父抚养——舅父后来当了瓦尔米亚地区的主教。他先在克拉科夫大学读书，又赴意大利多年，在博洛尼亚随天文学家诺瓦拉学习，在帕多瓦读过医学，最后在费拉拉取得教会法博士学位。1503年回国后，他在弗龙堡大教堂担任教士，管教产、行医，天文是他在城楼上的业余事业。约1514年，他已把日心的初步设想写成一份小册子在友人中流传；正稿则写了近三十年。1539年，年轻数学家雷蒂库斯读到手稿，兴奋地抢先发表《首次报告》，又敦促他出版全书。哥白尼把书献给教皇保罗三世，1543年在纽伦堡印成。相传新书送到时他已卧床不起，5月24日摸过散发墨香的书页后当天去世。',
    ct:'全书用拉丁文写成，共六卷。第一卷是写给普通读者的总论：宇宙是球形的，天体做匀速圆周运动；地球有三重运动——昼夜自转、周年公转、地轴的摆动；然后按离太阳由近及远排出行星次序：水星、金星、地球、火星、木星、土星。第二卷讲球面天文，相当于星空的使用说明；第三卷论岁差；第四卷论月球；第五、六卷用大量观测和表格逐一推算五大行星的运行。今天读来最难的是：哥白尼仍沿用天球和本轮体系，只是把中心从地球换成了太阳——他的胜利首先是数学秩序的胜利，而不是观测精度的胜利。',
@@ -106,9 +106,9 @@ const WORKS_E=[
 
   {t:'堂吉诃德', orig:'Don Quijote', a:'塞万提斯 · 西班牙', y:'1605年（上卷）', e:'em', k:1605, r:'we', g:'lit',
    ex:[
-    {q:'不久以前，在拉曼却有个村子，名字我不想提；村里住着一位绅士。', o:'En un lugar de la Mancha, de cuyo nombre no quiero acordarme…', src:'上卷第一章开篇（西班牙语原文，译文为意译）'},
-    {q:'多么幸福的黄金时代啊！那时候的人，还不知道“你的”和“我的”这两个字眼；一切皆共有……公正和法律，全在良心里。', src:'上卷第十一章，堂吉诃德对牧羊人的演说（据西班牙语意译）'},
-    {q:'桑丘啊，自由是上天赐给人的最宝贵的礼物之一；为了自由，可以也应该像为了荣誉一样，拿性命去冒险。', src:'下卷第五十八章（据西班牙语意译）'}],
+    {q:'不久以前，在拉曼却有个地方，名字我不想提，那里住着一位绅士，他家有一支插在枪架上的长矛、一面古盾、一匹瘦马和一只猎狗。', o:'En un lugar de la Mancha, de cuyo nombre no quiero acordarme, no ha mucho tiempo que vivía un hidalgo de los de lanza en astillero, adarga antigua, rocín flaco y galgo corredor.', src:'上卷第一章开篇（西班牙语原文，译文为意译）'},
+    {o:'Dichosa edad y siglos dichosos aquellos, a quien los antiguos pusieron nombre de dorados, y no porque en ellos el oro (que en esta nuestra edad de hierro tanto se estima) se alcanzase en aquella venturosa sin fatiga alguna, sino porque entonces los que en ella vivían ignoraban estas dos palabras de tuyo y mío. Eran en aquella santa edad todas las cosas comunes.',q:'多么幸福的年代、多么幸福的世纪啊！古人把它们称作黄金时代，不是因为那时黄金得来毫不费力，而是因为那时候生活在其间的人还不知道“你的”和“我的”这两个字眼。在那个神圣的年代，一切都是公有的。', src:'上卷第十一章，堂吉诃德对牧羊人的演说（据西班牙语意译）'},
+    {o:'La libertad, Sancho, es uno de los más preciosos dones que a los hombres dieron los cielos; con ella no pueden igualarse los tesoros que encierra la tierra ni el mar encubre; por la libertad, así como por la honra, se puede y debe aventurar la vida.',q:'桑丘啊，自由是上天赐给人最珍贵的礼物之一；地下埋藏的宝藏和海底隐没的珍宝都不能与它相比；为了自由，正如为了荣誉，可以也应该拿性命去冒险。', src:'下卷第五十八章（据西班牙语意译）'}],
    s:'一个读骑士小说读疯了的老乡绅三次出游的笑史。它常被称为世界上第一部现代小说。',
    bg:'塞万提斯（1547—1616）生于马德里附近的小城，父亲是走方行医的外科理发师，一家人随父亲的营生常年迁徙，他的正式教育断断续续。二十来岁时他去了意大利，后来在舰队当兵，1571年在勤务中负伤，左手从此失去功能——这段经历他终生引以为荣。1575年回国途中，他的船在地中海被劫，他被掳到阿尔及尔做了五年俘虏，数次出逃不成，直到1580年才由教会人士募款赎回。此后他生活拮据，当过军需采购和税吏，几次因账目纠纷下狱——他在自序里说，这本书“孕育于狱中”。1605年上卷出版，一年之内连印数版；1614年有人化名出了歪曲人物的伪续书，塞万提斯加快写出真正的下卷，1615年出版，并在序言里回应了那部伪作。次年他与莎士比亚先后辞世。',
    ct:'主人公是拉曼却的穷乡绅，读骑士小说入了迷，改名“堂吉诃德”，把邻村农妇想成意中人杜尔西内娅，骑瘦马驽骍难得出游，还说服农夫桑丘·潘沙当侍从，许诺让他当海岛总督。上卷里，他把风车当巨人、羊群当军队、旅店当城堡，最后被同村人设计押回家。下卷笔法一变：他们遇到读过上卷的公爵夫妇，被请进城堡“款待”——书里的人物不但读过写他们的书，还痛骂那本伪续书。桑丘真的当上了“总督”，断案出人意料地高明。结尾，堂吉诃德被化装骑士打败，回乡后幡然醒悟，临终否认骑士道。上下两卷共126章，常被视为第一部现代小说：人物的成长、反讽的叙事者、小说与现实的互文，都在这里初次成形。',
@@ -120,8 +120,8 @@ const WORKS_E=[
   {t:'谈谈方法', orig:'Discours de la méthode', a:'笛卡尔 · 法国', y:'1637年', e:'em', k:1637, r:'we', g:'phi',
    ex:[
     {q:'我思想，所以我存在。', o:'Je pense, donc je suis.', src:'第四部分（笛卡尔原用法语；后文常引的拉丁文Cogito, ergo sum见于他后来的《哲学原理》）'},
-    {q:'良知是世上分配得最平均的东西：人人都觉得自己分得很足，连那些在其他方面最不容易满足的人也不例外。', o:'Le bon sens est la chose du monde la mieux partagée…', src:'第一部分开篇（法语原文，译文为意译）'},
-    {q:'第一条是：凡我没有明确认识到的东西，决不当作真的接受；也就是说，小心避免轻率与成见，只把清晰明白、毫无可疑的东西放进我的判断里。', src:'第二部分，方法的四条规则之首（据法文意译）'}],
+    {q:'良知是世上分配得最平均的东西：人人都觉得自己分得很足，连那些在其他方面最不容易满足的人也不例外。', o:'Le bon sens est la chose du monde la mieux partagée ; car chacun pense en être si bien pourvu, que ceux même qui sont les plus difficiles à contenter en toute autre chose n’ont point coutume d’en désirer plus qu’ils en ont.', src:'第一部分开篇（法语原文，译文为意译）'},
+    {o:'Le premier était de ne recevoir jamais aucune chose pour vraie, que je ne la connusse évidemment être telle ; c’est-à-dire, d’éviter soigneusement la précipitation et la prévention, et de ne comprendre rien de plus en mes jugements que ce qui se présenterait si clairement et si distinctement à mon esprit, que je n’eusse aucune occasion de le mettre en doute.',q:'第一条是：凡我没有明确认识到的东西，决不当作真的接受；也就是说，小心避免轻率与成见，只把清晰明白、毫无可疑的东西放进我的判断里。', src:'第二部分，方法的四条规则之首（据法文意译）'}],
    s:'笛卡尔用法语写的哲学小册子，讲他怎样怀疑一切、又怎样从怀疑里重建知识。近代哲学常由它开篇。',
    bg:'笛卡尔（1596—1650）生于法国西部的拉埃镇，今已改名“笛卡尔”。他幼年丧母，体弱多病，八岁进耶稣会的拉弗莱什学校，校长特许他早晨多睡，夜半醒来沉思的习惯从此跟随他一生。他遵家人之命读过法律，却不肯安分，先后在荷兰与中欧各地游历、从军，自认在“世界这本大书”里求学。1619年冬，他在多瑙河畔一间生着火炉的小屋里接连做了三个梦，醒来认定自己此生的任务是给全部知识找一个统一的方法。此后他迁居思想较为宽容的荷兰，隐姓埋名写作近二十年。1633年，他听说伽利略因天文学见解受罚，连忙压下已写好的《论世界》，改以这本更谨慎的书露面：1637年匿名出版，正文只有薄薄几十页，后附《折光学》《气象学》《几何学》三文，作他所讲方法的示范。',
    ct:'书名全称很长，直译是“正确运用理性、在各门学问里寻求真理的方法谈”。全书六部分：一、宣称理性人人均等，学问的分歧来自方法不同；二、提出方法的四条规则——只承认清晰明白的，把难题拆成小问题，由简入繁依次解决，最后全面清点；三、讲他为自己立下的几条“暂行行为守则”（遵守本国法律与宗教，在成见未除时先照常生活）；四、全书核心：怀疑一切可怀疑的东西，最后发现“正在怀疑的我”无可怀疑，由此推出心灵与物体的区分、上帝的存在；五、六部分简述他对自然的研究和今后的打算。附文《几何学》发明了把数与形挂钩的坐标方法，被称为解析几何的起点。',
@@ -132,9 +132,9 @@ const WORKS_E=[
 
   {t:'利维坦', orig:'Leviathan', a:'霍布斯 · 英格兰', y:'1651年', e:'em', k:1651, r:'we', g:'pol',
    ex:[
-    {q:'在这种状态下，人的生活孤独、贫困、卑污、残忍而短促。', o:'solitary, poor, nasty, brutish, and short', src:'第一部分第十三章，论“自然状态”下人的生活（英文原文，译文为意译）'},
-    {q:'没有刀剑作后盾的契约，只是一纸空文，完全不能约束任何人。', o:'Covenants, without the sword, are but words…', src:'第二部分第十七章（英文原文，译文为意译）'},
-    {q:'要走出这种境况只有一条路：把大家的权力都交给一个人或一个议会，由他把众人的意志合为一个意志——众人就把自己融入他，主权者由此诞生。', src:'第二部分第十七章，论国家的产生（据英文意译）'}],
+    {q:'在这种状况下，产业没有立足之地，因为它的果实靠不住；于是也就没有农耕，没有航海，也用不上海外运来的货物，没有宽敞的房屋，没有搬运重物的工具，没有地理知识，不计时间，没有技艺，没有文字，没有社会；而最糟糕的是，无休止的恐惧和横死的危险；于是人的生活孤独、贫困、卑污、残忍而短促。', o:'In such condition, there is no place for industry, because the fruit thereof is uncertain; and consequently no culture of the earth; no navigation, nor use of the commodities that may be imported by sea; no commodious building; no instruments of moving and removing such things as require much force; no knowledge of the face of the earth; no account of time; no arts; no letters; no society; and which is worst of all, continual fear, and danger of violent death; and the life of man, solitary, poor, nasty, brutish, and short.', src:'第一部分第十三章，论“自然状态”下人的生活（英文原文，译文为意译）'},
+    {q:'没有刀剑作后盾的契约，只是一纸空文，根本不能给人任何保障。', o:'Covenants, without the sword, are but words, and of no strength to secure a man at all.', src:'第二部分第十七章（英文原文，译文为意译）'},
+    {o:'This is more than consent, or concord; it is a real unity of them all, in one and the same person, made by covenant of every man with every man, in such manner, as if every man should say to every man, I authorise and give up my right of governing myself, to this man, or to this assembly of men, on this condition, that thou give up thy right to him, and authorise all his actions in like manner. This done, the multitude so united in one person, is called a COMMONWEALTH, in Latin CIVITAS.',q:'这不止是同意或协调一致，而是全体民众在同一个人格之中结成的真正统一，是每个人与每个人订立契约的结果；其方式就好比每个人对每个人说：我授权并放弃自己统治自己的权利，把它授予这个人或这个议会，条件是你也把自己的权利交给他，并以同样的方式授权他的一切行为。这样一来，如此统一于一个人格之中的群众，就叫做国家（COMMONWEALTH，拉丁文为 CIVITAS）。', src:'第二部分第十七章，论国家的产生（英文原文，译文为意译）'}],
    s:'英国内战期间流亡巴黎的思想家写的政治学巨著：国家是众人用契约造出来的“利维坦”——一头吓退一切人的巨兽。',
    bg:'霍布斯（1588—1679）生于英格兰南部的牧师家庭。据说他母亲受无敌舰队来犯消息的惊吓而早产，他后来爱说：恐惧和我是孪生的——这句玩笑恰是他哲学的钥匙。他15岁入牛津，毕业后终身受聘于卡文迪什家族，替贵族做导师，随主人遍游欧陆，晚年还与笛卡尔通信论战。1640年，英国内战阴云密布，他因一篇为王权张目的手稿在两派都不讨好，索性先去巴黎避风，一住11年，其间做过流亡王子的数学导师。《利维坦》正是在巴黎写成，1651年在伦敦出版。斯图亚特王朝复辟后，他的处境并未轻松多少：因这本书，晚年一度被禁止在国内发表政治言论。他活到91岁，相传临终前躺在床上还在演算几何。',
    ct:'“利维坦”是《圣经·约伯记》里力大无穷的海中巨兽，借指拥有绝对权力的国家。初版扉页是一幅著名的版画：无数小人层层叠起，拼成一个戴冠的巨人，右手持剑、左手持杖，脚下是城堡与教堂——国家由众人的契约拼成，同时压过世俗与宗教两界。全书四部分：一“论人”，从感觉、想象、推理一路推到人性的趋利避害；二“论国家”，自然状态、契约、主权者、法律与自由，是全书枢纽；三“论基督教体系的国家”，论证《圣经》的解释权也应归主权者；四“论黑暗的王国”，清算他心目中的经院哲学与教会擅权。他的国家观一以贯之：国家是“人工的人”——主权是灵魂，法律是关节，官员是肢体。',
@@ -145,9 +145,9 @@ const WORKS_E=[
 
   {t:'自然哲学的数学原理', orig:'Philosophiae Naturalis Principia Mathematica', a:'牛顿 · 英格兰', y:'1687年', e:'em', k:1687, r:'we', g:'sci',
    ex:[
-    {q:'我至今未能从现象中找出重力所以如此的原因；我不杜撰假设。凡不是从现象推出来的说法，都称不上自然哲学。', o:'Hypotheses non fingo.', src:'第三卷“总释”（拉丁文为名句原文，译文为意译）'},
-    {q:'使月亮保持在轨道上的那种力，也同样延伸到一切行星，并与其中所含的物质之量成比例；万物都因这种力而互相吸引。', src:'第三卷，论万有引力（据拉丁文意译）'},
-    {q:'对同一类自然效果，应尽可能归之于同一种原因。', src:'第三卷“哲学中的推理法则”第二条（据拉丁文意译）'}],
+    {q:'可是，重力的这些性质所由来的道理，我至今未能从现象中推求出来；我不杜撰假设。因为凡不是从现象推出来的东西，都应叫作假设；而假设——无论形而上学的还是物理学的，无论涉及隐性质的还是机械性的——在实验哲学中都没有位置。', o:'Rationem vero harum gravitatis proprietatum ex phaenomenis nondum potui deducere, & hypotheses non fingo. Quicquid enim ex phaenomenis non deducitur, hypothesis vocanda est; & hypotheses seu metaphysicae, seu physicae, seu qualitatum occultarum, seu mechanicae, in philosophia experimentali locum non habent.', src:'第三卷“总释”（拉丁文为名句原文，译文为意译）'},
+    {o:'Gravitatem in corpora universa fieri, eamque proportionalem esse quantitati materiae in singulis.',q:'重力存在于一切物体之中，并且与每一物体所含物质之量成比例。', src:'第三卷，论万有引力（据拉丁文意译）'},
+    {o:'Ideoque effectuum naturalium ejusdem generis eaedem assignandae sunt causae, quatenus fieri potest.',q:'所以，对同一类的自然效果，应当尽可能归之于同一种原因。', src:'第三卷“哲学中的推理法则”第二条（据拉丁文意译）'}],
    s:'牛顿用数学写成的力学全书。它把苹果落地与行星绕日纳入同一条定律，是科学革命的高峰。',
    bg:'牛顿（1643—1727；按英格兰当时旧历记为1642年）生于林肯郡的伍尔索普庄园，遗腹子，幼年由外祖母抚养。1661年他进剑桥大学三一学院。1665年伦敦大疫，学校停课，他回乡住了近两年，微分思想、光的颜色实验和引力的初步念头多出于这两年，即他自称的“奇迹之年”；晚年他向友人回忆起院中苹果落地引他思考引力的往事。1669年他26岁便接任卢卡斯数学讲座教授。1684年，天文学家哈雷专程到剑桥问他：若太阳的引力随距离平方递减，行星轨道是什么形状？牛顿答：椭圆，他已经算过。哈雷大为折服，两年后促成此书；皇家学会经费枯竭无力付印，哈雷自掏腰包督印，1687年7月在伦敦出版。全书用拉丁文写成，牛顿生前出过三版。',
    ct:'全书三编，外加开头的“定义”与“运动公理”。第一编论物体的运动：先定义质量、动量、力，给出著名的运动三定律，再用几何方法推演各种轨道；第二编论物体在受阻介质中的运动，研究流体阻力，顺手推翻当时流行的宇宙“涡旋”说；第三编题为“宇宙的体系”，把前两编的结果用于天上——月亮为何不坠、潮汐、彗星、地球的扁圆与岁差，一一算清。全书体例模仿欧几里得《几何原本》：命题、证明、推论，一环扣一环；三编合起来，是把天上地下一切运动纳入同一套数学的宏大工程。今天物理教科书上的“牛顿三定律”，就是从开篇那几页来的。',
@@ -158,9 +158,9 @@ const WORKS_E=[
 
   {t:'政府论', orig:'Two Treatises of Government', a:'洛克 · 英格兰', y:'1689年', e:'em', k:1689, r:'we', g:'pol',
    ex:[
-    {q:'每个人对自己的人身享有一种所有权：他的身体所从事的劳动、双手所做的成果，可以说是正当地属于他的。', src:'下篇第五章 论财产（据英文意译）'},
-    {q:'人人生而自由、平等而独立；未经本人同意，谁也不能把任何人置于这种状态之外，或使之从属于他人的政治权力。', o:'Men being … by nature, all free, equal, and independent', src:'下篇第九十五节（英文为名句片段，译文为意译）'},
-    {q:'哪里没有法律，哪里就没有自由。', o:'where there is no Law, there is no Freedom', src:'下篇第五十七节（英文原文，译文为意译）'}],
+    {o:'Though the earth, and all inferior creatures, be common to all men, yet every man has a property in his own person: this nobody has any right to but himself. The labour of his body, and the work of his hands, we may say, are properly his.',q:'虽然土地和一切低等动物为一切人所共有，但每个人在他自己的人身上都享有一项财产权，除他以外任何人都无权染指。可以说，他的身体所从事的劳动和双手所做的成果，正当地属于他。', src:'下篇第五章 论财产（据英文意译）'},
+    {q:'如前所述，人天生都是自由、平等而独立的，未经本人同意，谁也不能把他逐出这一状态，使他受制于另一个人的政治权力。', o:'Men being, as has been said, by nature, all free, equal, and independent, no one can be put out of this estate, and subjected to the political power of another, without his own consent.', src:'下篇第九十五节（英文为名句片段，译文为意译）'},
+    {q:'哪里没有法律，哪里就没有自由。因为自由就是不受他人的束缚和暴力侵害，而这在没有法律的地方是做不到的。但自由并不是像有人告诉我们的那样，是每个人想做什么就做什么（因为若是可以听任任何其他人的任性来支配自己，谁还能自由呢？），而是在他所受法律许可的范围内，随意处置和安排自己的人身、行动、财物和全部财产的自由；在这个范围内，他不受另一个人任意意志的支配，而自由地遵循自己的意志。', o:'Where there is no law, there is no freedom: for liberty is, to be free from restraint and violence from others; which cannot be, where there is no law: but freedom is not, as we are told, a liberty for every man to do what he lists: (for who could be free, when every other man’s humour might domineer over him?) but a liberty to dispose, and order as he lists, his person, actions, possessions, and his whole property, within the allowance of those laws under which he is, and therein not to be subject to the arbitrary will of another, but freely follow his own.', src:'下篇第五十七节（英文原文，译文为意译）'}],
    s:'洛克为“政府从哪里来、到哪里去”立论的哲学书。1689年匿名出版，与光荣革命同年，常被视为自由主义的奠基文献。',
    bg:'洛克（1632—1704）生于英格兰西部一个律师家庭，在威斯敏斯特学校和牛津受教育，所学为哲学与医学。他行医的名声带来一生的转折：他结识了权贵阿什利勋爵，即后来的沙夫茨伯里伯爵，成为其秘书与顾问。伯爵是当时反对宫廷政策的辉格党领袖，几度大起大落；1682年伯爵被迫流亡荷兰，次年洛克也辗转赴荷，一住五六年，与流亡的英国政治人物过从，直到光荣革命大局已定的1689年才动身回国。此书通常认定当年秋天在伦敦匿名出版，扉页印的年份是1690。写作年代至今仍有争论：通行说法是光荣革命的辩护书，也有学者考证主体写于流亡之前。',
    ct:'全书分上下两篇。上篇是破，逐条驳斥菲尔默的《先祖论》——当时“君权神授”一派最有力的论证，声称君主的权力是亚当父权的世代传承；洛克说：没有任何人能证明自己是亚当的长子长孙，整套大厦是空中楼阁。下篇是立，正面给出完整的政治理论：先描绘自然状态——人人自由平等，但受自然法约束，谁也不得侵害他人的生命、健康、自由与财产；接着讲财产怎样从共有物变成“我的”（掺进我的劳动即归我，以不糟蹋且给旁人留足为限）；再讲政治社会怎样由同意而产生——建立政府是为了更稳妥地保护每个人的生命、自由与产业；最后讲政府的解体：政府是一份信托，立法者侵犯财产、以强力对付人民时，信托即告终止，人民有权重建立法机关。',
@@ -171,9 +171,9 @@ const WORKS_E=[
 
   {t:'鲁滨逊漂流记', orig:'Robinson Crusoe', a:'笛福 · 英格兰', y:'1719年', e:'em', k:1719, r:'we', g:'lit',
    ex:[
-    {q:'我于1632年出生在约克市的一个体面人家。', o:'I was born in the Year 1632, in the City of York…', src:'开篇第一句（英文原文，译文为意译）'},
-    {q:'对危险的恐惧，比危险本身可怕一万倍。', o:'the fear of danger is ten thousand times more terrifying than danger itself', src:'荒岛上的自省（英文原文，译文为意译）'},
-    {q:'钱啊！你如今还有什么用处？你这一堆废物，放在原来的地方去吧——在这里你连一把铲子、一柄锄头都不值。', src:'从沉船中拾起一袋金币时的独白（据英文意译）'}],
+    {q:'我于1632年出生在约克市的一个体面人家，不过并不是当地人，因为我父亲是个外来人，从不来梅来，最先在赫尔落脚。', o:'I was born in the year 1632, in the city of York, of a good family, though not of that country, my father being a foreigner of Bremen, who settled first at Hull.', src:'开篇第一句（英文原文，译文为意译）'},
+    {q:'由此，当危险显现在眼前时，对危险的恐惧比危险本身可怕一万倍；而且我们发觉，忧虑的重担要比我们所忧虑的祸患沉重得多。', o:'Thus, fear of danger is ten thousand times more terrifying than danger itself, when apparent to the eyes; and we find the burden of anxiety greater, by much, than the evil which we are anxious about.', src:'荒岛上的自省（英文原文，译文为意译）'},
+    {o:'O drug! what art thou good for? Thou art not worth to me, no, not the taking off the ground; one of those knives is worth all this heap; I have no manner of use for thee; e’en remain where thou art, and go to the bottom as a creature whose life is not worth saving.',q:'哦，你这无用的东西！你有什么用处呢？你对我一文不值，连把你从地上捡起来都不值得；这儿的一把刀子就抵得上这一堆；我完全用不着你；你就待在原地，像一条不值得救的性命一样沉到海底去吧。', src:'从沉船中拾起一袋金币时的独白（据英文意译）'}],
    s:'一个人流落荒岛28年的求生故事。它通常被算作英国第一部真正的小说，也是“荒岛文学”的鼻祖。',
    bg:'笛福（1660—1731）生于伦敦一个商人之家，家中信奉当时不合国教的新教，因此无缘牛津剑桥，进的是为新教徒办的学院。他前半生是个跌撞的生意人，做过多种买卖，破产时负债累累；又办报刊、写政论，因文字开罪权贵下狱、戴枷示众，据说围观的市民反而为他叫好。年近六旬，他以长篇故事一举翻身：1719年此书面世，扉页不署作者名，伪装成主人公亲历的回忆录，当年即大为畅销。他晚年又接连写出多部长篇，在英国小说尚未成型的年代独自开路。素材方面，当时报上正流传水手塞尔柯克的真人故事：他因与船长不合被留在太平洋孤岛上，四年多后才获救；笛福取其骨架，换成自己大半生的闯荡经验与想象。',
    ct:'鲁滨逊不顾父亲劝阻出海，几番波折后在巴西安下身来；一次远航遇险，全船只他一人漂到南美洲附近的一座荒岛。他从搁浅的破船上抢救物资，围起栅栏，立起木柱刻痕记日；此后种大麦、驯山羊、烧陶罐、造小舟，病中写日记自省。多年后他从一批来岛上的人手中救下一个俘虏，因是星期五相遇，便唤他“星期五”；教他说话，两人相依为命。第28年，一艘船来到岛外，鲁滨逊帮助船长脱困，随船回国，靠在岛上经营多年的积累成了富翁。续集写他重返旧地的见闻。全书用第一人称，通篇是记账式的日记与清单：几桶火药、几只羊、第几千天的口粮。',

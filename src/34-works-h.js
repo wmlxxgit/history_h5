@@ -3,8 +3,8 @@ const WORKS_H=[
   {t:'梦的解析', orig:'Die Traumdeutung', a:'弗洛伊德 · 奥地利', y:'1900年', e:'ind', k:1900, r:'we', g:'sci',
    ex:[
     {q:'梦是愿望的满足。', o:'Der Traum ist eine Wunscherfüllung.', src:'第三章等处反复申说（德文原文，译文为意译）'},
-    {q:'释梦是认识无意识的一条康庄大道。', src:'书中论释梦价值的名言（意译）'},
-    {q:'人生有三分之一在睡眠中度过，而梦始终没有得到科学的认真对待。', src:'第一章（意译）'}],
+    {o:'Die Traumdeutung aber ist die Via regia zur Kenntnis des Unbewußten im Seelenleben.',q:'而释梦，正是认识心灵生活中无意识的一条康庄大道。', src:'书中论释梦价值的名言（意译）'},
+    {o:'Auf den folgenden Blättern werde ich den Nachweis erbringen, daß es eine psychologische Technik gibt, welche gestattet, Träume zu deuten, und daß bei Anwendung dieses Verfahrens jeder Traum sich als ein sinnvolles psychisches Gebilde herausstellt, welches an angebbarer Stelle in das seelische Treiben des Wachens einzureihen ist. Ich werde ferner versuchen, die Vorgänge klarzulegen, von denen die Fremdartigkeit und Unkenntlichkeit des Traumes herrührt, und aus ihnen einen Rückschluß auf die Natur der psychischen Kräfte ziehen, aus deren Zusammen- oder Gegeneinanderwirken der Traum hervorgeht.',q:'在接下来的篇章里，我将证明：存在一种让人能够释梦的心理学技术；运用这种方法时，每一个梦都会表明自己是一个有意义的心理结构，可以在指明的位置归入清醒时的心理活动。我还想进而阐明，梦为什么显得陌生而难以辨认，并由此推断那几种心理力量的性质——正是它们的共同作用或相互对抗，造出了梦。', src:'第一章开篇（据德文原文译）'}],
    s:'精神分析的奠基之作。它把梦从玄谈变成可以分析的对象，得出一个简单得惊人的结论。',
    bg:'西格蒙德·弗洛伊德（1856—1939）是维也纳的神经科医生，后来被尊为精神分析的创始人。1896年父亲去世后，他开始分析自己的梦，材料多半取自他本人的内心生活，这在当时是大胆的自剖。书在1899年11月印行，出版商把年份标为1900年，好沾上新世纪的光；首印只有约六百册，据说卖了八年才清完，远谈不上轰动。',
    ct:'全书七章。先回顾前人释梦的种种办法，指出他们大多把梦当作清醒心智的杂音；接着亮出核心命题：梦不是胡言乱语，而是一种有含义的心理活动，是愿望的满足。可梦为什么常面目全非？弗洛伊德的回答是：多数愿望与儿时的隐秘经验相连，见不得光，只好乔装改扮，骗过心里的“检查”，才得以入梦。这就是“梦的工作”：把愿望压缩、移置、改写成图像。最后一章给出心理学的总说明，并把梦的解释与神经症的解释接通。',
@@ -16,8 +16,8 @@ const WORKS_H=[
   {t:'就业、利息和货币通论', orig:'The General Theory of Employment, Interest and Money', a:'凯恩斯 · 英国', y:'1936年', e:'con', k:1936, r:'we', g:'soc',
    ex:[
     {q:'务实的人自以为不受任何思想的影响，却往往是某位已故经济学家的奴隶。', o:'Practical men, who believe themselves to be quite exempt from any intellectual influences, are usually the slaves of some defunct economist.', src:'第二十四章（英文原文，译文为意译）'},
-    {q:'多数“要做点什么”的决定，与其说出自冷静的计算，不如说出自一种自发的冲动——他称之为“动物精神”。', o:'as the result of animal spirits—a spontaneous urge to action rather than inaction', src:'第十二章（英文原文，译文为意译）'},
-    {q:'如果财政部把钞票装进旧瓶，埋进废弃的矿井，再让企业出钱雇人挖出来，失业问题就没有了。', src:'第十六章（意译）'}],
+    {q:'要去做一件积极的事，其全部后果要到许多天以后才显现出来；这种决定多半只能看作“动物精神”的结果，即一种自发的冲动——想行动而不想无所作为——而不是定量收益乘以定量概率所得出的加权平均结果。', o:'Most, probably, of our decisions to do something positive, the full consequences of which will be drawn out over many days to come, can only be taken as the result of animal spirits—a spontaneous urge to action rather than inaction, and not as the outcome of a weighted average of quantitative benefits multiplied by quantitative probabilities.', src:'第十二章（英文原文，译文为意译）'},
+    {o:'If the Treasury were to fill old bottles with banknotes, bury them at suitable depths in disused coalmines which are then filled up to the surface with town rubbish, and leave it to private enterprise on well-tried principles of laissez-faire to dig the notes up again (the right to do so being obtained, of course, by tendering for leases of the note-bearing territory), there need be no more unemployment and, with the help of the repercussions, the real income of the community, and its capital wealth also, would probably become a good deal greater than it actually is. It would, indeed, be more sensible to build houses and the like; but if there are political and practical difficulties in the way of this, the above would be better than nothing.',q:'假如财政部把钞票装进旧瓶子里，埋到适当深度的废弃煤矿中，再用城市垃圾把矿填到地面，然后放手让私人企业按照久经考验的自由放任原则把钞票重新挖出来（当然，得先投标租下藏钞的地盘才能取得开挖权），那就不会再有失业，而且由于连锁反应，社会的实际收入连同它的资本财富，也很可能比现在大得多。诚然，盖房子之类的事要更合理些；不过，要是有政治上和实际上的困难妨碍这样做，那么上述做法总比无所作为强。', src:'第十六章（意译）'}],
    s:'现代宏观经济学的奠基之作。大萧条年代，一位英国经济学家推翻了“市场会自己痊愈”的旧信条。',
    bg:'约翰·梅纳德·凯恩斯（1883—1946）出身剑桥，是当时最有名的英国经济学家。一战后他因反对过分苛酷的赔偿条款而辞去英国代表团的职务，所著《和约的经济后果》大获成功。1929年开始的大萧条让他坐不住：欧美工厂倒闭、工人成批失业，经济学却还在说，只要工资降得够低、时间够久，市场自会恢复。凯恩斯花几年时间在剑桥讲授并修改这套新理论，1936年2月出版此书。',
    ct:'全书分六编。先澄清收入、储蓄、投资、利息等概念，再提出核心命题：一国的就业和产量由“有效需求”决定，也就是社会总支出。消费习惯相对稳定，经济好坏主要看投资；投资取决于对未来的信心，而信心靠“动物精神”，天生起伏不定。萧条是投资不足造成的，单靠削减工资救不了，因为降薪等于砍掉别人的需求。他由此主张政府用公共支出和货币政策补上需求的缺口；利率由货币的“流动性偏好”决定，是他给出的一套新解释。',
@@ -30,7 +30,7 @@ const WORKS_H=[
    ex:[
     {q:'只有用心才能看得清，真正重要的东西，用眼睛是看不见的。', o:'On ne voit bien qu’avec le cœur. L’essentiel est invisible pour les yeux.', src:'第二十一章，狐狸临别的话（法语原文，译文为意译）'},
     {q:'正是你为你的玫瑰花费的时光，才使你的玫瑰变得如此重要。', o:'C’est le temps que tu as perdu pour ta rose qui fait ta rose si importante.', src:'第二十一章（法语原文，译文为意译）'},
-    {q:'所有的大人都曾经是孩子——可惜，记得这件事的大人没有几个。', src:'卷首题辞（意译）'}],
+    {o:'Toutes les grandes personnes ont d’abord été des enfants. (Mais peu d’entre elles s’en souviennent.)',q:'所有的大人都曾经是孩子——可惜，记得这件事的大人没有几个。', src:'卷首题辞（意译）'}],
    s:'一个金发小人儿的故事，也是世界上流传最广的童话之一。大人孩子都能读，只是读出来的东西不一样。',
    bg:'安托万·德·圣埃克苏佩里（1900—1944）是法国飞行员，早年为航空公司开辟经非洲、南美的航线，几次坠机脱险，曾在沙漠里靠游牧的贝都因人搭救。1940年法国战败，他流亡美国，寓居纽约，心情压抑，这本书就是他在那里写成的，插图也由他亲手绘制，1943年在纽约出版。同年他设法重返部队。1944年7月31日，他驾机从科西嘉岛起飞执行侦察任务，一去不返，终年44岁。',
    ct:'故事由一位飞行员讲述：他的飞机坏在撒哈拉沙漠，遇见一个不知从哪里来的小人儿，请他“画一只羊”。小人儿来自编号B-612的小行星，那里有一朵他爱过又闹过别扭的玫瑰。他先后访问六颗小行星，见到发号施令的国王、要人鼓掌的虚荣的人、借酒消愁的酒鬼、数星星的商人、守规矩点灯的人和老先生地理学家——每一个都是对大人的讽刺。最后他来到地球，遇到一只狐狸，学会了“驯养”这件事，也明白了他的玫瑰为什么独一无二。',
@@ -41,9 +41,9 @@ const WORKS_H=[
 
   {t:'安妮日记', orig:'Het Achterhuis', a:'安妮·弗兰克 · 德国犹太人，避居荷兰', y:'1947年', e:'con', k:1947, r:'we', g:'lit',
    ex:[
-    {q:'尽管发生了这一切，我仍然相信，人心说到底是善良的。', src:'1944年7月15日的日记（意译）'},
-    {q:'十三岁的我想要写，把埋在心里的话都倒出来——纸比人有耐心。', src:'1942年6月20日的日记（意译）'},
-    {q:'我不想像大多数人那样，过完一生不留一点痕迹。我想活得有用，给大家带来欢乐，哪怕是不相识的人。', src:'1944年4月5日的日记（意译）'}],
+    {o:'Het is een groot wonder dat ik niet al m’n verwachtingen op heb gegeven, want ze lijken absurd en onuitvoerbaar. Toch houd ik ze vast, ondanks alles omdat ik nog steeds aan de innerlijke goedheid van de mensen geloof.',q:'真是个奇迹，我竟然没有把这些期望全部放弃，尽管它们显得那么荒谬、那么不切实际。尽管发生了这一切，我依然坚守着它们，因为我始终相信人们内心的善良。', src:'1944年7月15日的日记（意译）'},
+    {o:'Ik heb zin om te schrijven en nog veel meer om m’n hart over allerlei dingen eens grondig en helemaal te luchten. Papier is geduldiger dan mensen, dit gezegde schoot me te binnen toen ik op een van m’n licht-melancholieke dagen, verveeld met m’n hoofd op m’n handen zat en van lamlendigheid niet wist of ik uit moest gaan, dan wel thuis blijven, en zo uiteindelijk op dezelfde plek bleef zitten piekeren.',q:'我想要写，更想把心里装着的种种事情痛痛快快、彻彻底底地倾吐出来。纸比人有耐心——在一个略带忧郁的日子里，我用手托着头百无聊赖地坐着，闲得发慌，不知道该出门还是留在家里，最后仍旧呆坐在老地方发愁，这句话忽然浮上了我的心头。', src:'1942年6月20日的日记（意译）'},
+    {o:'O ja, ik wil niet zoals de meeste mensen voor niets geleefd hebben. Ik wil van nut of plezier zijn voor de mensen, die om mij heen leven en die mij toch niet kennen, ik wil nog voortleven, ook na mijn dood!',q:'是啊，我不想像大多数人那样白白活一场。我想让生活在我周围、却还不认识我的人得到益处或快乐，而且，我想在死后也仍然活下去！', src:'1944年4月5日的日记（意译）'}],
    s:'一个躲藏中的少女写下的日记，后来成为大屠杀流传最广的证词之一。它的作者没能活到十六岁。',
    bg:'安妮·弗兰克（1929—1945）生于德国法兰克福的犹太家庭，1933年纳粹上台后随家人迁往荷兰阿姆斯特丹。1942年7月，为躲避搜捕，一家四口躲进父亲公司楼后的“密室”，同屋还有另一家人和一位牙医，一共八口，靠几位雇员偷偷接济。安妮刚过13岁生日，得到一个红格子日记本，此后向它倾诉心事，还给日记起名叫“吉蒂”。1944年8月4日，藏匿处被告发，同住八人被捕；安妮于次年年初死于贝尔根—贝尔森集中营，没能等到战争结束。八人中，只有父亲奥托活着回来。',
    ct:'日记从1942年6月写到1944年8月1日，最后一条写完第三天就被捕了。里面是密室生活的日常：分口粮、轮流用水、大人拌嘴、白天不敢出声；也有少女的心事：与母亲别扭、对姐姐的复杂心情、同屋男孩皮特的靠近、身体发育的困惑。越到后来笔越成熟，她开始写下自己对战争、人生和宗教的思考，多次表示想当作家，甚至动笔修改日记，准备战后出版。',
@@ -68,8 +68,8 @@ const WORKS_H=[
   {t:'第二性', orig:'Le Deuxième Sexe', a:'波伏瓦 · 法国', y:'1949年', e:'con', k:1949, r:'we', g:'phi',
    ex:[
     {q:'女人不是天生的，而是后天形成的。', o:'On ne naît pas femme : on le devient.', src:'第二卷开篇（法语原文，译文为意译）'},
-    {q:'他是主体，是绝对；而她，是他者。', src:'第一卷导言（意译）'},
-    {q:'男人从不打算写一本书，专门谈谈男性在人类之中的特殊处境。', src:'第一卷导言（意译）'}],
+    {o:'Il est le Sujet, il est l’Absolu : elle est l’Autre.',q:'他是主体，是绝对；而她，是他者。', src:'第一卷导言（意译）'},
+    {o:'Un homme n’aurait pas idée d’écrire un livre sur la situation singulière qu’occupent dans l’humanité les mâles.',q:'男人从不会想到要写一本书，专门谈谈男性在人类之中的特殊处境。', src:'第一卷导言（意译）'}],
    s:'女性主义思想的奠基之作。它问了一个看似平常的问题——什么是女人——并给出了那句著名的回答。',
    bg:'西蒙娜·德·波伏瓦（1908—1986）是法国哲学家和作家，1929年通过竞争激烈的全国哲学教师资格考试，与萨特结识，此后终身相伴。二战后她深感两性处境的极不公，起了写一本书的念头，说这念头一出就再放不下。她从神话、文学作品、历史、生物学和精神分析里收集材料，也留意自己和身边女性的经验；花了约两年写成，1949年分两卷出版，第一卷《事实与神话》，第二卷写女性的实际经历。',
    ct:'先立靶子：古今学问家常把“女人是什么”当成现成答案——子宫、激素、神秘天性。波伏瓦的回答是：女人没有天生的本质，是文明一步一步把人造成“女人”的。第一卷清理生物学、精神分析和历史神话；第二卷按童年、少女、恋爱、婚姻、母职等阶段写下来，每一处都追问：她有多少是不得不，有多少是被安排。全书的核心工具是一对概念——“超越”与“内在”：人本要筹划、要超越，把女人固定在家务里，等于把她按进日复一日的“内在”之中。',
@@ -93,9 +93,9 @@ const WORKS_H=[
 
   {t:'科学革命的结构', orig:'The Structure of Scientific Revolutions', a:'库恩 · 美国', y:'1962年', e:'con', k:1962, r:'we', g:'sci',
    ex:[
-    {q:'世界并不随范式的更替而改变，可是从那以后，科学家就在一个不同的世界里工作了。', o:'… though the world does not change with a change of paradigm, the scientist afterwards works in a different world.', src:'第十章（英文原文，译文为意译）'},
+    {q:'比如说，当我们说亚里士多德和伽利略看摆动的石头时，前者看到的是受约束的下落，后者看到的是单摆，我很清楚这样的说法会带来怎样的困难。本节开头的几句话把同样的困难以更根本的形式摆了出来：世界并不随范式的更替而改变，可是从那以后，科学家就在一个不同的世界里工作了。', o:'I am, for example, acutely aware of the difficulties created by saying that when Aristotle and Galileo looked at swinging stones, the first saw constrained fall, the second a pendulum. The same difficulties are presented in an even more fundamental form by the opening sentences of this section: though the world does not change with a change of paradigm, the scientist afterward works in a different world.', src:'第十章（英文原文，译文为意译）'},
     {q:'发现始于对反常的觉察——也就是发现自然界不知怎么违反了范式所引导的预期。', o:'Discovery commences with the awareness of anomaly, i.e. the recognition that nature has somehow violated the paradigm-induced expectations that govern normal science.', src:'第六章（英文原文，译文为意译）'},
-    {q:'一个人看到什么，既取决于他在看什么，也取决于他以往的经验教会他去看什么。', src:'第十章，谈“鸭兔图”知觉实验（意译）'}],
+    {o:'What a man sees depends both upon what he looks at and also upon what his previous visual-conceptual experience has taught him to see.',q:'一个人看到什么，既取决于他在看什么，也取决于他以往由视觉和概念交织而成的经验教会了他去看什么。', src:'第十章，谈“鸭兔图”知觉实验（意译）'}],
    s:'一本讲科学发展规律的小书，震动了几乎所有学科。“范式”“范式转换”这两个词，如今各处都在用。',
    bg:'托马斯·库恩（1922—1996）生于美国辛辛那提，在哈佛大学读物理，拿到博士学位后转向科学史。给学生讲科学史时，他重读亚里士多德的《物理学》，大惑不解：这样聪明的头脑，怎么满纸都是荒唐的力学？一天他忽然想通了——亚里士多德不是不懂，而是按另一套范畴在看世界。这次“顿悟”成了他一生学术的起点。1950年代末，他在斯坦福大学的行为科学高级研究中心访学，把多年思考整理成这本小书，1962年由芝加哥大学出版社出版，同时作为《国际统一科学百科全书》的一篇分册印行。',
    ct:'全书篇幅不大，结构像一出戏。第一步是“常规科学”：科学共同体公认一套“范式”，也就是大家共同信奉的范例、标准和世界观，日常科研就是照着它“解难题”。解着解着，总会冒出对不上的“反常”；起初总被当作误差，反常越积越多，旧范式陷入危机。于是有人提出新范式，说服同行改换门庭，这就是“科学革命”；革命之后又进入新一段常规科学。他特别强调，新旧范式之间往往“不可通约”：连“质量”“时间”这样的基本概念，两边都不再是一个意思，争论的双方其实没有共同的立足点。',
@@ -104,10 +104,10 @@ const WORKS_H=[
    tip:'全书不长，适合一口气读完再回头看第二遍。读时抓住那条主线：常规科学—反常—危机—革命。中文有北京大学出版社的译本（金吾伦、胡新和译），早年上海科学技术出版社的译本流传也广。',
    ev:null},
 
-  {t:'百年孤独', orig:'Cien años de soledad', a:'马尔克斯 · 哥伦比亚', y:'1967年', e:'con', k:1967, r:'we', g:'lit',
+  {t:'百年孤独', orig:'Cien años de soledad', a:'马尔克斯 · 哥伦比亚', y:'1967年', e:'con', k:1967, r:'ot', g:'lit',
    ex:[
     {q:'许多年以后，当奥雷里亚诺·布恩迪亚上校面对行刑队时，他还会想起父亲带他去看冰块的那个遥远的下午。', o:'Muchos años después, frente al pelotón de fusilamiento, el coronel Aureliano Buendía había de recordar aquella tarde remota en que su padre lo llevó a conocer el hielo.', src:'开篇第一句（西班牙语原文，译文为意译）'},
-    {q:'时间不是在流逝，而是在原地打转。', src:'乌尔苏拉的感慨（意译）'},
+    {o:'Es como si el tiempo diera vueltas en redondo y hubiéramos vuelto al principio.',q:'仿佛时间在原地打转，我们又回到了起点。', src:'乌尔苏拉的感慨（意译）'},
     {q:'遭受百年孤独的家族，不会在大地上再有第二次机会。', o:'…porque las estirpes condenadas a cien años de soledad no tenían una segunda oportunidad sobre la tierra.', src:'全书最后一句（西班牙语原文，译文为意译）'}],
    s:'布恩迪亚家族七代人和小镇马孔多的百年兴衰。拉美文学由此走向世界，“魔幻现实主义”一词也由此为人熟知。',
    bg:'加夫列尔·加西亚·马尔克斯（1927—2014）生于哥伦比亚北部的阿拉卡塔卡镇，由外祖父母带大，听了一肚子鬼魂和预言的故事。他后来做记者，1965年时一家人住在墨西哥城，日子清贫。那年他开车去海边度假的路上，整部小说的开头忽然自己跑进脑子，他当即调头回家。此后一年半闭门写作，据说家里一度全靠妻子典当度日；书写完，连把稿子全部寄往布宜诺斯艾利斯的邮费都凑不齐。1967年6月，小说由那里的南美出版社出版。',
@@ -119,9 +119,9 @@ const WORKS_H=[
 
   {t:'全球通史', orig:'A Global History（初版两卷：The World to 1500 / The World Since 1500）', a:'斯塔夫里阿诺斯 · 美国', y:'1970年', e:'con', k:1970, r:'we', g:'his',
    ex:[
-    {q:'不妨设想一位栖身月球的观察者俯瞰地球：从那里望去，看不见国界，人类是一个整体。', src:'前言（意译）'},
-    {q:'每一代人都必须自己来写历史，不是因为先人写得不对，而是因为每个时代都要面对新的问题，提出新的疑问，寻找新的答案。', src:'前言（意译）'},
-    {q:'1500年是人类历史上的一道分水岭。', src:'全书结构所本的判断（意译）'}],
+    {o:'It is as though you, the reader, were perched upon the moon looking down on our whole vast planet. From there your viewpoint would be different from that of an observer living in London or Paris, Beijing or New Delhi.',q:'这就仿佛是你——本书的读者——栖身月球，俯瞰着我们整个广阔的行星。从那里望去，你的视角将不同于住在伦敦或巴黎、北京或新德里的观察者。', src:'前言（意译）'},
+    {o:'Each age writes its own history. Not because the earlier history is wrong, but because each age faces new problems, asks new questions, and seeks new answers.',q:'每个时代都在书写它自己的历史。不是因为早先的历史写得不对，而是因为每个时代都要面对新的问题，提出新的疑问，寻找新的答案。', src:'前言（意译）'},
+    {o:'By contrast, the many human communities prior to 1500 had existed in varying degrees of isolation.',q:'相比之下，1500年以前，众多的人类共同体是在不同程度的相互隔绝中生活过来的。', src:'论1500年前后人类共同体由隔绝走向联系（英文原文，译文为意译）'}],
    s:'把人类文明当作一个整体来写的通史，从史前一直讲到当代。它最要紧的一点，是换了看历史的位置。',
    bg:'斯塔夫里阿诺斯（1913—2004）生于加拿大温哥华一个希腊移民家庭，后入美国籍，长期在加州的圣地亚哥州立大学教历史。他早年的本行是巴尔干史，写成过一部《1453年以来的巴尔干》；后来他决心把尺度放大，不再以一国一洲为单位，而以整个人类为单位。教材先写成两卷——《1500年以后的世界》1966年问世，《1500年以前的世界》1970年出版——随后合为一卷本《全球史》，此后不断修订，出过七版，成为美国许多大学的通行教材。',
    ct:'全书以1500年为界分成两半：这之前，人类散居各洲，各文明基本各自发展；这之后，随着航海大发现和商业革命，世界逐渐连成一体。书里以文明为单位铺开，从新石器时代的村落讲到两河流域、中国、印度、伊斯兰和欧洲，处处做跨文明的比较：同样面对游牧民族的冲击，不同文明的结局为什么不一样？为什么率先把全球连成一张网的，是欧亚大陆西端的边缘？王朝兴替之外，技术、贸易、疾病和普通人的生计也占很大篇幅，这在此前的通史里很少见。',
@@ -132,9 +132,9 @@ const WORKS_H=[
 
   {t:'枪炮、病菌与钢铁', orig:'Guns, Germs, and Steel: The Fates of Human Societies', a:'贾雷德·戴蒙德 · 美国', y:'1997年', e:'con', k:1997, r:'we', g:'his',
    ex:[
-    {q:'为什么你们白人制造了那么多货物，把它们运到新几内亚来，而我们黑人却几乎造不出属于自己的货物？', src:'开篇，耶利向他提出的问题（意译）'},
+    {o:'Why is it that you white people developed so much cargo and brought it to New Guinea, but we black people had little cargo of our own?',q:'为什么是你们白人制造出这么多货物，把它们运到新几内亚来，而我们黑人却几乎没有属于自己的货物？', src:'开篇，耶利向他提出的问题（意译）'},
     {q:'各族群的历史循着不同的道路展开，原因在于环境的差异，而不是各族群之间的生物差异。', o:'History followed different courses for different peoples because of differences among peoples’ environments, not because of biological differences among peoples themselves.', src:'第一章，全书的中心命题（英文原文，译文为意译）'},
-    {q:'能驯化的动物都是相似的，驯化不了的动物，各有各的驯化不了的原因。', src:'第九章，所谓“安娜·卡列尼娜原则”（意译）'}],
+    {o:'Domesticable animals are all alike; every undomesticable animal is undomesticable in its own way.',q:'可以驯化的动物都是相似的，每一种不可驯化的动物，则有它各自不可驯化的原因。', src:'第九章，所谓“安娜·卡列尼娜原则”（意译）'}],
    s:'为什么是欧亚大陆的人征服了美洲和澳洲，而不是相反？这本书给出的答案不是人种，而是地理。',
    bg:'贾雷德·戴蒙德1937年生，本行是生理学，后来在美国加州大学洛杉矶分校教书，同时又长期在野外研究新几内亚等地的鸟类演化，和当地人有深交。1972年，当地政治家耶利在海边向他发问——问的就是全书开篇的那个问题。这个问题他放了二十五年，最后写成这本书作答，1997年出版，次年获得普利策奖。',
    ct:'全书开篇先排除两个现成答案——人种有优劣，个人有英明——然后摆出中心命题：各大洲的地理和生态差异，决定了各社会起步的“家底”和发展道路。论证一环扣一环：世界上可驯化的野生动植物本就集中在少数地区，两河流域、中国等地率先种上庄稼、养上牲口；粮食养活了密集的人口，也养活了病菌——天花、麻疹这些传染病，多数是从家畜身上跳到人身上的；稠密的定居社会又孕育出专业分工、技术和政治组织。所谓枪炮、病菌与钢铁，正是1492年后欧亚大陆压过美洲的三个关键因素，其中最致命的常常是病菌。',

@@ -412,12 +412,15 @@ body.locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 .quote{position:relative;margin:16px 20px 0;padding:14px 16px 12px 44px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
 .quote::before{content:"“";position:absolute;left:10px;top:-10px;font-family:var(--serif);font-size:62px;line-height:1;color:var(--c);pointer-events:none}
 .quote p{margin:0;font-family:var(--serif);font-size:17.5px;line-height:1.8;color:var(--ink)}
-.quote .o{display:block;margin-top:8px;font:italic 14px/1.55 Georgia,"Times New Roman",serif;color:var(--ink-3)}
+/* 外国著作：外文原文在上、中文译文在下，对照排列；行首的小标签写明哪行是原文、哪行是译文 */
+.quote p.o{margin:0 0 8px;padding-bottom:8px;border-bottom:1px dashed var(--line);font:15px/1.65 Georgia,"Times New Roman","Segoe UI",serif;color:var(--ink-2)}
+.quote p bdi{font:700 11.5px/1 var(--sans);letter-spacing:.08em;color:var(--c);margin-right:8px;vertical-align:2px;white-space:nowrap}
 .quote .tr{display:block;margin-top:8px;font-size:14px;line-height:1.7;color:var(--ink-2)}
 .quote cite{display:block;margin-top:10px;font-style:normal;font-size:12.5px;line-height:1.5;color:var(--ink-3)}
 .quote.sm{margin:10px 0 0;padding:10px 12px 10px 36px}
 .quote.sm::before{font-size:46px;left:8px;top:-7px}
 .quote.sm p{font-size:15.5px;line-height:1.7}
+.quote.sm p.o{font-size:13.5px;line-height:1.6}
 .work .genre{margin-left:auto;padding:1px 9px;border:1px solid var(--line);border-radius:999px;font-size:12px;line-height:1.6;color:var(--ink-3)}
 .work .s{margin:14px 20px 0;font-size:14.5px;line-height:1.7;color:var(--ink-2)}
 .work details{margin:12px 20px 0;border-top:1px dashed var(--line)}
@@ -529,7 +532,8 @@ body.locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
   .hint .sp{display:inline}
   .tl-progress{height:10px}
   .work-h{padding:18px 18px 0}
-  .quote{margin:14px 18px 0}
+  .quote{margin:14px 18px 0;padding:12px 12px 10px 34px}
+  .quote::before{left:4px;font-size:52px}
   .work .s{margin:12px 18px 0}
   .work details{margin:10px 18px 0}
   .work-f{padding:8px 18px 14px}

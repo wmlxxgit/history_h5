@@ -511,31 +511,35 @@ $('#tips').innerHTML=TIPS.map(t=>'<li><div><b>'+esc(t.t)+'</b>'+esc(t.d)+'</div>
 
 /* ================= 名著导读 ================= */
 (function(){
-  const grid=$('#work-grid'), chips=$('#work-chips'), regions=$('#work-regions'), search=$('#work-search'), clearBtn=$('#work-clear'), status=$('#work-status'), more=$('#work-more'), moreBtn=$('#work-more-btn');
+  const grid=$('#work-grid'), chips=$('#work-chips'), regions=$('#work-regions'), genres=$('#work-genres'), search=$('#work-search'), clearBtn=$('#work-clear'), status=$('#work-status'), more=$('#work-more'), moreBtn=$('#work-more-btn');
   const list=WORKS.slice().sort((a,b)=>a.k-b.k);
-  const PAGE=24; // 一百多张卡片一次铺开太长，先显示一批，其余点按钮再显示
-  let era='', region='', query='', shown=PAGE;
+  const PAGE=24; // 两百来张卡片一次铺开太长，先显示一批，其余点按钮再显示
+  let era='', region='', genre='', query='', shown=PAGE;
   const count=(key,val)=>list.filter(w=>w[key]===val).length;
   const chev='<span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>';
-  // 一段名句：q 原文或译文；o 外文原文（多行用 " / " 分隔）；tr 文言的白话意译
-  const quote=(q,cls)=>'<blockquote class="quote'+(cls?' '+cls:'')+'"><p>'+esc(q.q)+'</p>'+
-    (q.o?'<span class="o">'+esc(q.o).split(' / ').join('<br>')+'</span>':'')+(q.tr?'<span class="tr">'+esc(q.tr)+'</span>':'')+
+  // 一段名句：外国著作是「外文原文 + 中文译文」对照（o 在上、q 在下，多行原文用 " / " 分隔）；
+  // 中国古籍是「原文 + 白话意译」（q 在上、tr 在下）。ol 是原文行的标签（如「阿卡德文转写」），默认写「原文」
+  const quote=(q,cls,ol)=>'<blockquote class="quote'+(cls?' '+cls:'')+'">'+
+    (q.o?'<p class="o" dir="auto"><bdi>'+esc(ol||'原文')+'</bdi>'+esc(q.o).split(' / ').join('<br>')+'</p>':'')+
+    '<p>'+(q.o?'<bdi>译文</bdi>':'')+esc(q.q)+'</p>'+
+    (q.tr?'<span class="tr">'+esc(q.tr)+'</span>':'')+
     '<cite>—— '+esc(q.src)+'</cite></blockquote>';
   $('#work-count').textContent=list.length;
   list.forEach((w,i)=>{
-    w._hay=[w.t,w.orig||'',w.a,w.s,w.bg,w.ct,w.rd,w.im,w.tip].join(' ').toLowerCase();
+    w._hay=[w.t,w.orig||'',w.a,w.s,w.bg,w.ct,w.rd,w.im,w.tip,...w.ex.map(q=>q.o||'')].join(' ').toLowerCase();
     w._min=Math.max(2,Math.round([w.bg,w.ct,w.rd,w.im,w.tip].join('').length/350));
   });
   grid.innerHTML=list.map((w,i)=>
     '<article class="work" data-era="'+w.e+'" data-region="'+w.r+'" data-i="'+i+'" style="--c:var(--c-'+w.e+')">'+
       '<div class="work-h"><div class="work-meta"><span class="era-tag">'+esc(ERA[w.e].name)+'</span><span>'+esc(w.y)+'</span>'+(WORK_GENRES[w.g]?'<span class="genre">'+esc(WORK_GENRES[w.g])+'</span>':'')+'</div>'+
-      '<h3>《'+esc(w.t)+'》</h3>'+(w.orig?'<span class="orig">'+esc(w.orig)+'</span>':'')+
+      // 书名里已带《》（如同名著作加作者区分）就原样显示，不再套一层书名号
+      '<h3>'+(w.t.indexOf('《')>=0?esc(w.t):'《'+esc(w.t)+'》')+'</h3>'+(w.orig?'<span class="orig">'+esc(w.orig)+'</span>':'')+
       '<p class="au">'+esc(w.a)+'</p></div>'+
-      quote(w.ex[0])+
+      quote(w.ex[0],'',w.ol)+
       '<p class="s">'+esc(w.s)+'</p>'+
       '<details><summary><span>详细解读<small><span class="secs">成书背景 · 内容结构 · 名段解读 · 影响评价 · 阅读建议 · </span>约 '+w._min+' 分钟</small></span>'+chev+'</summary>'+
         '<div class="d"><div class="dq">'+
-          '<h4>更多名句</h4>'+w.ex.slice(1).map(q=>quote(q,'sm')).join('')+
+          '<h4>更多名句</h4>'+w.ex.slice(1).map(q=>quote(q,'sm',w.ol)).join('')+
         '</div><div class="ds">'+
           '<h4>成书背景</h4><p>'+esc(w.bg)+'</p>'+
           '<h4>内容与结构</h4><p>'+esc(w.ct)+'</p>'+
@@ -549,12 +553,14 @@ $('#tips').innerHTML=TIPS.map(t=>'<li><div><b>'+esc(t.t)+'</b>'+esc(t.d)+'</div>
   chips.innerHTML='<button class="chip on" type="button" data-e="" aria-pressed="true">全部 '+list.length+' 部</button>'+
     eras.map(e=>'<button class="chip" type="button" data-e="'+e+'" aria-pressed="false">'+esc(ERA[e].name)+' <span>'+count('e',e)+'</span></button>').join('');
   regions.innerHTML=WORK_REGIONS.filter(r=>count('r',r[0])).map(r=>'<button class="chip" type="button" data-r="'+r[0]+'" aria-pressed="false">'+esc(r[1])+' <span>'+count('r',r[0])+'</span></button>').join('');
+  genres.innerHTML=Object.keys(WORK_GENRES).filter(g=>count('g',g)).map(g=>'<button class="chip" type="button" data-g="'+g+'" aria-pressed="false">'+esc(WORK_GENRES[g])+' <span>'+count('g',g)+'</span></button>').join('');
   function apply(){
-    const hit=list.filter(w=>(!era||w.e===era)&&(!region||w.r===region)&&(!query||w._hay.indexOf(query)>=0));
+    const hit=list.filter(w=>(!era||w.e===era)&&(!region||w.r===region)&&(!genre||w.g===genre)&&(!query||w._hay.indexOf(query)>=0));
     const n=Math.min(shown,hit.length), ids=new Set(hit.slice(0,n).map(w=>list.indexOf(w)));
     $$('.work',grid).forEach(c=>{ c.hidden=!ids.has(+c.dataset.i); });
     $$('.chip',chips).forEach(b=>{ const on=(b.dataset.e||'')===era; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
     $$('.chip',regions).forEach(b=>{ const on=b.dataset.r===region; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
+    $$('.chip',genres).forEach(b=>{ const on=b.dataset.g===genre; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
     if(!hit.length) status.textContent='没有找到相符的著作，换个关键词，或再点一次已选中的筛选取消它。';
     else{
       status.innerHTML=(hit.length===list.length?'共 <b>'+list.length+'</b> 部':'筛选出 <b>'+hit.length+'</b> 部')+(hit.length>n?'，已显示 '+n+' 部':'');
@@ -576,13 +582,14 @@ $('#tips').innerHTML=TIPS.map(t=>'<li><div><b>'+esc(t.t)+'</b>'+esc(t.d)+'</div>
   // 再点一次已选中的筛选，等于取消筛选
   chips.addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b) return; const v=b.dataset.e||''; era=(v&&era===v)?'':v; shown=PAGE; apply(); });
   regions.addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b) return; const v=b.dataset.r; region=(region===v)?'':v; shown=PAGE; apply(); });
+  genres.addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b) return; const v=b.dataset.g; genre=(genre===v)?'':v; shown=PAGE; apply(); });
   search.addEventListener('input',()=>{ query=search.value.trim().toLowerCase(); shown=PAGE; apply(); });
   clearBtn.addEventListener('click',()=>{ search.value=''; query=''; shown=PAGE; apply(); search.focus(); });
   moreBtn.addEventListener('click',()=>{ shown+=PAGE; apply(); });
   // 从时间线的事件详情跳过来：清掉筛选，展开并滚到对应的那张卡片
   doc.addEventListener('wh:work',e=>{
     const i=+(e.detail&&e.detail.i), card=grid.children[i]; if(!card) return;
-    era=''; region=''; query=''; search.value=''; shown=Math.max(shown,Math.ceil((i+1)/PAGE)*PAGE); apply();
+    era=''; region=''; genre=''; query=''; search.value=''; shown=Math.max(shown,Math.ceil((i+1)/PAGE)*PAGE); apply();
     const go=()=>card.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'}); // 先滚到卡片，展开后 toggle 监听再对齐到小节
     const d=card.querySelector('details');
     if(d.open){ go(); setTimeout(()=>d.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'}),100); }

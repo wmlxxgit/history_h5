@@ -5,7 +5,7 @@ const WORKS_I=[
    ex:[
     {q:'手段好比种子，目的好比树；手段与目的之间的联系，就像种子和树一样，不容分割。', o:'The means may be likened to a seed, the end to a tree; and there is just the same inviolable connection between the means and the end as there is between the seed and the tree.', src:'结论章（据英译本意译）'},
     {q:'心是一只不肯安静下来的鸟：得到的越多，想要的越多，永远不能安定。', o:'The mind is a restless bird; the more it gets the more it wants, and still remains unsatisfied.', src:'论“真正的自治”的对话（据英译本意译）'},
-    {q:'不用身体的力量去对抗，而是用灵魂的力量去承受；不仇恨对手，而以甘愿受苦去感化对手。', src:'论“消极抵抗”的一章（据英译本意译）'}],
+    {o:'Passive resistance is a method of securing rights by personal suffering; it is the reverse of resistance by arms. When I refuse to do a thing that is repugnant to my conscience, I use soul-force.',q:'消极抵抗是一种靠自身受苦来争取权利的方法，它与武力抵抗正好相反。当我拒绝去做一件违背良心的事时，我运用的就是灵魂的力量。', src:'第十七章《消极抵抗》，编者给“消极抵抗”下的定义（据英文原文意译）'}],
    s:'薄薄一本对话体小册子，成了20世纪非暴力运动的思想源头。甘地在这里说：手段就是一切。',
    bg:'莫罕达斯·甘地（1869—1948）出生在印度西部一个官僚家庭，祖上几代担任土邦的宰相。他在伦敦读过法律，1893年起去南非当律师，为受歧视的印度侨民打官司，渐渐成了当地印度人的领袖。1909年，他为南非印度人的权益去伦敦交涉，往返都坐轮船，就在船上用古吉拉特文写成了这本小书，先在他自办的报纸上连载，1910年出了单行本。',
    ct:'全书很短，采用一问一答的对话体：提问的“读者”代表主张以暴力赶走英国人的印度青年，回答的“编者”是甘地。二十来章问答都围绕一个问题：印度怎样才能真正自治？甘地的答案出人意料——自治首先是管住自己，而不是换一批统治者；他批评西方工业文明刺激欲望，认为铁路、律师、现代医院这些“文明利器”反而使印度人失去自立；由此引出他的方法：不服从不公正的法律，同时拒绝暴力、不怀恨意。他后来领导的不合作运动，路数都能在这本小书里找到源头。',
